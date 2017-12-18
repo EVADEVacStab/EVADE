@@ -9,10 +9,10 @@
  * @param  vec Input vektor.
  * @return     real or not
  */
-bool is_real_vector(std::vector<std::complex<double> > vec);
+bool IsRealVector(std::vector<std::complex<double> > vec);
 
-std::vector<double> real_part(std::vector<std::complex<double> > vec);
+std::vector<double> RealPart(std::vector<std::complex<double> > vec);
 
-void normalize(std::vector<double>& vec);
+void Normalize(std::vector<double>& vec);
 
 #endif

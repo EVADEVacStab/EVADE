@@ -110,8 +110,8 @@ std::vector<std::vector<double> > Hom4ps2::ReadResult(const std::vector<std::str
         ifile >> point[order[i]];
       }
       // if point is real write it to a vev configuration...
-      if (is_real_vector(point)) {
-        result.push_back(real_part(point));
+      if (IsRealVector(point)) {
+        result.push_back(RealPart(point));
       }
       // skip over the remaining lines for this point
       while (ifile >> temp) {
