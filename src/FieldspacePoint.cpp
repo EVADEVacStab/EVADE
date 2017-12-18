@@ -61,6 +61,12 @@ std::vector<double>::const_iterator FieldspacePoint::end() const noexcept {
 
 
 
+size_t FieldspacePoint::size() const noexcept {
+  return fields_.size();
+}
+
+
+
 bool operator<(
     const FieldspacePoint& lhs,
     const FieldspacePoint& rhs) {

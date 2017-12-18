@@ -41,6 +41,8 @@ public:
 
   std::vector<double>::const_iterator end() const noexcept;
 
+  size_t size() const noexcept;
+
   static void set_compEps(double compPotRel,
                           double compPotAbs,
                           double compFieldRel,
