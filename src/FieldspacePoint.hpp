@@ -6,10 +6,8 @@
 
 /**
  * A utility class containing a vector of fields with a corresponding value of the potential at that point.
- * This defines an operator< which orders them by V first the fields second and also includes a check for approximate equality.
- * This way FieldspacePoints can be put into an std::set wich eliminated duplicates (in the physical sense) and sorts them deepest first.
- * @param fields_in Vector of fields specifying the point in Fieldspace.
- * @param V_in      Value of the potential at the point.
+ * This defines an operator< which orders them by V first, the fields second and includes a check for approximate equality.
+ * This way FieldspacePoints can be put into an std::set wich eliminates duplicates (in the physical sense) and sorts them deepest first.
  */
 class FieldspacePoint
 {
@@ -22,40 +20,82 @@ class FieldspacePoint
   static double compFieldAbs_;
 
 public:
-  friend bool operator<(const FieldspacePoint& lhs,
-                        const FieldspacePoint& rhs); // needs acess to the comp... static members
 
-  FieldspacePoint(
+  /**
+   * Compares two fieldspace points. Uses Approx for the comparisons and sorts by the value of the potential first
+   * and (inverted) lexicographically by the field values second.
+   * This imposes a deepest potential value and positive field values first ordering.
+   */
+  friend bool operator<(const FieldspacePoint& lhs,
+                        const FieldspacePoint& rhs);
+
+  /**
+   * Constructs a FieldspacePoint.
+   * @param  fields field values
+   * @param  pot    corresponding value of the potential
+   */
+  explicit FieldspacePoint(
     const std::vector<double>& fields,
     double                     pot);
 
-  FieldspacePoint(
+  /**
+   * Constructs a FieldspacePoint.
+   * @param  fields field values
+   * @param  pot    corresponding value of the potential
+   */
+  explicit FieldspacePoint(
     std::vector<double>&& fields,
     double                pot);
 
+  /**
+   * Get the value of the potential.
+   * @return value at this FieldspacePoint
+   */
   double get_pot() const noexcept;
 
+  /**
+   * Get the fields.
+   * @return field values for this FieldspacePoint.
+   */
   const std::vector<double>& get_fields() const noexcept;
 
+  /**
+   * Allow iteration over the field values.
+   * @return iterator to the first field
+   */
   std::vector<double>::const_iterator begin() const noexcept;
 
+  /**
+   * Allow iteration over the field values.
+   * @return iterator past the last field
+   */
   std::vector<double>::const_iterator end() const noexcept;
 
+  /**
+   * Dimensionality of the Fieldspace
+   * @return number of fields
+   */
   size_t size() const noexcept;
 
+  /**
+   * Set the tolerances used in the Approx comparison of FieldspacePoints.
+   * @param compPotRel   relative tolerance for comparisons of potential values
+   * @param compPotAbs   absolute tolerance for comparisons of potential values
+   * @param compFieldRel relative tolerance for comparisons of field values
+   * @param compFieldAbs absolute tolerance for comparisons of field values
+   */
   static void set_compEps(double compPotRel,
                           double compPotAbs,
                           double compFieldRel,
                           double compFieldAbs);
 };
 
-
-bool operator<(const FieldspacePoint& lhs,
-               const FieldspacePoint& rhs);
-
+/** \relates FieldspacePoint
+ * Stream operator to print a FieldspacePoint.
+ * Prints the potential value first and the fields second all seperated by tabs.
+ * @param obj the FieldspacePoint to print
+ */
 std::ostream& operator<<(std::ostream&          os,
                          const FieldspacePoint& obj);
-
-
 
 #endif
