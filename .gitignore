@@ -35,4 +35,8 @@
 # Tag files
 .tag*
 
+# CMake
+build
+
+
 ## Custom
