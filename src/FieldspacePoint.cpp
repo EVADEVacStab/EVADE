@@ -3,7 +3,7 @@
 #include <ostream>
 #include <iomanip>
 #include <numeric>
-#include "AlmostEqualRelAbs.hpp"
+#include "Approx.hpp"
 
 double FieldspacePoint::compPotRel_   = 1e-10;
 double FieldspacePoint::compPotAbs_   = 100.;
@@ -70,13 +70,16 @@ size_t FieldspacePoint::size() const noexcept {
 bool operator<(
     const FieldspacePoint& lhs,
     const FieldspacePoint& rhs) {
-  if (!AlmostEqualRelAbs<double>(FieldspacePoint::compPotRel_, FieldspacePoint::compPotAbs_)(lhs.get_pot(), rhs.get_pot())) {
-    return lhs.get_pot() < rhs.get_pot();
+  if (lhs.get_pot() < Approx(rhs.get_pot()).Rel(FieldspacePoint::compPotRel_).Abs(FieldspacePoint::compPotAbs_)) {
+    return true;
   }
+  auto fieldComp = [](double a, double b) -> bool {
+                     return a > Approx(b).Rel(FieldspacePoint::compFieldRel_).Abs(FieldspacePoint::compFieldAbs_);
+                   };
   return std::lexicographical_compare(
     lhs.begin(), lhs.end(),
     rhs.begin(), rhs.end(),
-    StrictLargerRelAbs<double>(FieldspacePoint::compFieldRel_, FieldspacePoint::compFieldAbs_));
+    fieldComp);
 }
 
 
