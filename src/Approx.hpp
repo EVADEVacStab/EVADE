@@ -2,81 +2,138 @@
 #define APPROX_H
 
 #include <type_traits>
-class Approx {
-private:
-  bool EqualityImplementation(double other) const;
 
+
+/**
+ * This class provides approximate comparisons of floating point values.
+ * Implements all relaltional operators with anything convertible to double.
+ * e.g.
+ * ```
+ * Approx(1.) == 1. -> true
+ * Approx(1.) == 1.1  -> false
+ * Approx(1.).Abs(0.1) == 1.1 -> true
+ * Approx(1.).Rel(0.1) == 1.1 -> true
+ * Approx(-1.).Rel(1.) < 1. -> true
+ * ```
+ * The Approx object can be either the first or second object in the comparison.
+ */
+class Approx {
 public:
+
+  /**
+   * Constructor from double.
+   * @param  value
+   */
   explicit Approx(double value);
 
-  template<typename T, typename = typename std::enable_if<std::is_constructible<double, T>::value>::type>
-  explicit Approx(T const& value) : Approx(static_cast<double>(value))
-  {}
-
-  // sets relative and absulute tolerance for an approx object
-  Approx& Rel(double relTol);
-
+/**
+ * Sets the absolute tolerance of the Approx object.
+ * @param  absTol absolute tolerance
+ * @return        reference to the Approx object to allow for chaining: `Approx.Abs(1.).Rel(1e-3)`.
+ */
   Approx& Abs(double absTol);
 
-  // nontrivial operator< and operator==
+/**
+ * Sets the relative tolerance of the Approx object. It is always applied to the std::max of the compared objects.
+ * @param  relTol relative tolerance
+ * @return        reference to the Approx object to allow for chaining: `Approx.Rel(1e-3).Abs(1.)`.
+ */
+  Approx& Rel(double relTol);
+
+
+  /**
+   * Implements lhs < rhs.value && lhs != rhs (i.e. implemented in terms of operator!=).
+   */
   friend bool operator <(double        lhs,
                          const Approx& rhs);
 
+  /**
+   * Implements lhs.value < rhs && lhs != rhs (i.e. implemented in terms of operator!=).
+   */
   friend bool operator <(const Approx& lhs,
                          double        rhs);
 
+  /**
+   * Implements the AlmostEqualRelativeAndAbs algorithm from [here](https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/) (with improved handling of infinities).
+   */
   friend bool operator ==(double        lhs,
                           const Approx& rhs);
 
-  // canonical form for the other relational operators
+  /**
+   * Trivial overload for swapped arguments.
+   */
   friend bool operator ==(
       const Approx& lhs,
       double        rhs) {
     return rhs == lhs;
   }
 
+  /**
+   * Canonical implementation in terms of operator==.
+   */
   friend bool operator !=(
       double        lhs,
       const Approx& rhs) {
     return !(lhs == rhs);
   }
 
+  /**
+   * Canonical implementation in terms of operator==.
+   */
   friend bool operator !=(
       const Approx& lhs,
       double        rhs) {
     return !(lhs == rhs);
   }
 
+  /**
+   * Canonical implementation in terms of operator<.
+   */
   friend bool operator >(
       double        lhs,
       const Approx& rhs) {
     return rhs < lhs;
   }
 
+  /**
+   * Canonical implementation in terms of operator<.
+   */
   friend bool operator >(
       const Approx& lhs,
       double        rhs) {
     return rhs < lhs;
   }
 
+  /**
+   * Canonical implementation in terms of operator>.
+   */
   friend bool operator <=(
       double        lhs,
       const Approx& rhs) {
     return !(lhs > rhs);
   }
 
+  /**
+   * Canonical implementation in terms of operator>.
+   */
   friend bool operator <=(
       const Approx& lhs,
       double        rhs) {
     return !(lhs > rhs);
   }
 
+  /**
+   * Canonical implementation in terms of operator<.
+   */
   friend bool operator >=(
       double        lhs,
       const Approx& rhs) {
     return !(lhs < rhs);
   }
 
+  /**
+   * Canonical implementation in terms of operator<.
+   */
   friend bool operator >=(
       const Approx& lhs,
       double        rhs) {
@@ -84,6 +141,8 @@ public:
   }
 
 private:
+  bool EqualityImplementation(double other) const;
+
   double relTol_;
   double absTol_;
   double value_;

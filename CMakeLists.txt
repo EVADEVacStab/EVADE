@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.1)
 project(EVADE)
+set(VERSION_MAJOR   0   CACHE STRING "Project major version number.")
+set(VERSION_MINOR   0   CACHE STRING "Project minor version number.")
+set(VERSION_PATCH   1   CACHE STRING "Project patch version number.")
+
 include(CTest)
 set(CMAKE_CXX_STANDARD 11)
 
@@ -8,3 +12,19 @@ include_directories (${CMAKE_CURRENT_SOURCE_DIR})
 add_subdirectory(src)
 
 add_subdirectory(tests)
+
+find_package(Doxygen
+						 REQUIRED dot)
+
+if(DOXYGEN_FOUND)
+		set(doxyfile_in ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.in)
+		set(doxyfile ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
+		configure_file(${doxyfile_in} ${doxyfile} @ONLY)
+
+
+		add_custom_target(doc ALL
+			COMMAND ${DOXYGEN_EXECUTABLE} ${doxyfile}
+			WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+			COMMENT "Generating Documentation with Doxygen")
+
+endif()
