@@ -1,6 +1,8 @@
 #ifndef FIELDSPACEPOINT_H
 #define FIELDSPACEPOINT_H
 
+/** @file */
+
 #include <vector>
 #include <iosfwd>
 

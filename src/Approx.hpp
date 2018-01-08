@@ -1,6 +1,8 @@
 #ifndef APPROX_H
 #define APPROX_H
 
+/** @file */
+
 #include <type_traits>
 
 
@@ -42,13 +44,13 @@ public:
 
 
   /**
-   * Implements lhs < rhs.value && lhs != rhs (i.e. implemented in terms of operator!=).
+   * Implements lhs < rhs.value && lhs != rhs. Implemented in terms of operator!=.
    */
   friend bool operator <(double        lhs,
                          const Approx& rhs);
 
   /**
-   * Implements lhs.value < rhs && lhs != rhs (i.e. implemented in terms of operator!=).
+   * Implements lhs.value < rhs && lhs != rhs. Implemented in terms of operator!=.
    */
   friend bool operator <(const Approx& lhs,
                          double        rhs);
@@ -62,7 +64,7 @@ public:
   /**
    * Trivial overload for swapped arguments.
    */
-  friend bool operator ==(
+  inline friend bool operator ==(
       const Approx& lhs,
       double        rhs) {
     return rhs == lhs;
@@ -71,7 +73,7 @@ public:
   /**
    * Canonical implementation in terms of operator==.
    */
-  friend bool operator !=(
+  inline friend bool operator !=(
       double        lhs,
       const Approx& rhs) {
     return !(lhs == rhs);
@@ -80,7 +82,7 @@ public:
   /**
    * Canonical implementation in terms of operator==.
    */
-  friend bool operator !=(
+  inline friend bool operator !=(
       const Approx& lhs,
       double        rhs) {
     return !(lhs == rhs);
@@ -89,7 +91,7 @@ public:
   /**
    * Canonical implementation in terms of operator<.
    */
-  friend bool operator >(
+  inline friend bool operator >(
       double        lhs,
       const Approx& rhs) {
     return rhs < lhs;
@@ -98,7 +100,7 @@ public:
   /**
    * Canonical implementation in terms of operator<.
    */
-  friend bool operator >(
+  inline friend bool operator >(
       const Approx& lhs,
       double        rhs) {
     return rhs < lhs;
@@ -107,7 +109,7 @@ public:
   /**
    * Canonical implementation in terms of operator>.
    */
-  friend bool operator <=(
+  inline friend bool operator <=(
       double        lhs,
       const Approx& rhs) {
     return !(lhs > rhs);
@@ -116,7 +118,7 @@ public:
   /**
    * Canonical implementation in terms of operator>.
    */
-  friend bool operator <=(
+  inline friend bool operator <=(
       const Approx& lhs,
       double        rhs) {
     return !(lhs > rhs);
@@ -125,7 +127,7 @@ public:
   /**
    * Canonical implementation in terms of operator<.
    */
-  friend bool operator >=(
+  inline friend bool operator >=(
       double        lhs,
       const Approx& rhs) {
     return !(lhs < rhs);
@@ -134,7 +136,7 @@ public:
   /**
    * Canonical implementation in terms of operator<.
    */
-  friend bool operator >=(
+  inline friend bool operator >=(
       const Approx& lhs,
       double        rhs) {
     return !(lhs < rhs);
