@@ -11865,7 +11865,7 @@ int main (int argc, char * const argv[]) {
 #define THEN( desc )     SECTION( std::string("    Then: ") + desc )
 #define AND_THEN( desc ) SECTION( std::string("     And: ") + desc )
 
-using Catch::Detail::Approx;
+using CatchApprox = Catch::Detail::Approx;
 
 #else
 //////
@@ -11989,7 +11989,7 @@ using Catch::Detail::Approx;
 #define THEN( desc )
 #define AND_THEN( desc )
 
-using Catch::Detail::Approx;
+using CatchApprox = Catch::Detail::Approx;
 
 #endif
 
@@ -12009,4 +12009,3 @@ using Catch::Detail::Approx;
 // end catch_reenable_warnings.h
 // end catch.hpp
 #endif // TWOBLUECUBES_SINGLE_INCLUDE_CATCH_HPP_INCLUDED
-
