@@ -6,7 +6,8 @@ set(VERSION_PATCH   1   CACHE STRING "Project patch version number.")
 
 include(CTest)
 set(CMAKE_CXX_STANDARD 11)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -pedantic -Wextra")
+set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -pedantic -Wall -Wextra -Wmissing-declarations -Wmissing-include-dirs -Wshadow -Wconversion -Wuseless-cast")
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -pedantic -Wall -Wextra -Werror")
 
 include_directories (${CMAKE_CURRENT_SOURCE_DIR})
 
