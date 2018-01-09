@@ -1,4 +1,4 @@
-#include "Hom4ps2.hpp"
+#include "SolverHom4ps2.hpp"
 
 #include <fstream>
 #include <limits>
@@ -9,7 +9,7 @@
 
 #include "src/Utilities.hpp"
 
-std::vector<std::vector<double> > Hom4ps2::Call(
+std::vector<std::vector<double> > SolverHom4ps2::Call(
     const std::vector<Polynomial>&  equations,
     const std::vector<std::string>& varnames) {
   WriteInput(equations, varnames);
@@ -22,7 +22,7 @@ std::vector<std::vector<double> > Hom4ps2::Call(
 
 
 
-void Hom4ps2::WriteInput(
+void SolverHom4ps2::WriteInput(
     const std::vector<Polynomial>&  equations,
     const std::vector<std::string>& varnames) {
   std::ofstream ofile;
@@ -49,14 +49,14 @@ void Hom4ps2::WriteInput(
 
 
 
-int Hom4ps2::Run() {
+int SolverHom4ps2::Run() {
   std::string command = "cd " + path_ + ";echo '" + std::to_string(static_cast<int>(homtype_)) + "\\n' | ./hom4ps2 test.sym >/dev/null";
   return std::system(command.c_str());
 }
 
 
 
-std::vector<std::vector<double> > Hom4ps2::ReadResult(const std::vector<std::string>& varnames) {
+std::vector<std::vector<double> > SolverHom4ps2::ReadResult(const std::vector<std::string>& varnames) {
   auto names_to_ids = [&varnames](std::string name) -> size_t { return static_cast<size_t>(std::find(varnames.begin(), varnames.end(), name) - varnames.begin()); };
 
   std::vector<std::vector<double> > result;
