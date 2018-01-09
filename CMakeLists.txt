@@ -17,12 +17,12 @@ add_subdirectory(tests)
 
 find_package(Doxygen
 						 REQUIRED dot)
+find_program(HOM4PS2 hom4ps2 PATHS ${HOM4PS2_DEFAULT_PATH} )
 
 if(DOXYGEN_FOUND)
 		set(doxyfile_in ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.in)
 		set(doxyfile ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
 		configure_file(${doxyfile_in} ${doxyfile} @ONLY)
-
 
 		add_custom_target(doc
 			COMMAND ${DOXYGEN_EXECUTABLE} ${doxyfile}

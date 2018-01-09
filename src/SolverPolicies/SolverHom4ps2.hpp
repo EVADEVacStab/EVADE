@@ -35,7 +35,8 @@ public:
                                          const std::vector<std::string>& varnames);
 
   /**
-   * Constructor to set the path to the HOM4PS2 executable.
+   * Constructor to set the path *to the folder* containing the hom4ps2 executable.
+   * The path has to end with a `/`.
    * Can also be used to change the homotopy type from the default if needed.
    * @param  path    path to the HOM4PS2 executable
    * @param  homtype homotopy type

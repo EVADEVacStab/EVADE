@@ -9,6 +9,12 @@
 
 #include "src/Utilities.hpp"
 
+SolverHom4ps2::SolverHom4ps2(
+  std::string path,
+  HomType     homtype) : path_{std::move(path)}, homtype_{homtype} {}
+
+
+
 std::vector<std::vector<double> > SolverHom4ps2::Call(
     const std::vector<Polynomial>&  equations,
     const std::vector<std::string>& varnames) {
