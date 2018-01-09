@@ -86,10 +86,10 @@ public:
    * @param compFieldRel relative tolerance for comparisons of field values
    * @param compFieldAbs absolute tolerance for comparisons of field values
    */
-  static void set_compEps(double compPotRel,
-                          double compPotAbs,
-                          double compFieldRel,
-                          double compFieldAbs);
+  static void set_compEps(double compPotRel = 1e-10,
+                          double compPotAbs = 100.,
+                          double compFieldRel = 1e-3,
+                          double compFieldAbs = 0.1);
 };
 
 /** \relates FieldspacePoint

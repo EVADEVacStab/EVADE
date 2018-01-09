@@ -8,7 +8,7 @@
 double FieldspacePoint::compPotRel_   = 1e-10;
 double FieldspacePoint::compPotAbs_   = 100.;
 double FieldspacePoint::compFieldRel_ = 1e-3;
-double FieldspacePoint::compFieldAbs_ = 1.;
+double FieldspacePoint::compFieldAbs_ = 0.1;
 
 void FieldspacePoint::set_compEps(
     double compPotRel,
