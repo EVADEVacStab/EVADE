@@ -2,7 +2,6 @@
 #define TUNNELINGCALCULATOR_H
 
 #include "FieldspacePoint.hpp"
-#include "Utilities.hpp"
 
 std::vector<double> ToDirection(const FieldspacePoint& from,
                                 const FieldspacePoint& to);
