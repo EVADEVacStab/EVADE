@@ -8,11 +8,11 @@
 
 #include "Polynomial.hpp"
 
-class GenericScaling;
-class HOM4PS2;
+class ScalingGeneric;
+class SolverHom4ps2;
 class FieldConfiguration;
 
-template<class Model, class ScalingPolicy = GenericScaling, class SolverPolicy = HOM4PS2>
+template<class Model, class ScalingPolicy = ScalingGeneric, class SolverPolicy = SolverHom4ps2>
 class StationarityConditions {
   ScalingPolicy scaling_;
   SolverPolicy solver_;

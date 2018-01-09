@@ -16,7 +16,7 @@ bool Approx::EqualityImplementation(double other) const {
     return true;
   }
 
-  // all infs in values are handles by the absolute comparison
+  // all infs in values are handled by the absolute comparison
   if (std::isinf(value_) || std::isinf(other)) {
     return false;
   }
@@ -30,7 +30,7 @@ bool Approx::EqualityImplementation(double other) const {
 
 
 Approx& Approx::Rel(double relTol) {
-  // a relative tolerance of 2. contains the whole range (both signs)
+  // a relative tolerance of 2.0 contains the whole range (both signs)
   relTol_ = std::min(std::abs(relTol), 2.);
   return *this;
 }
