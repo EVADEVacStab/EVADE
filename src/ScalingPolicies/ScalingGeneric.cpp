@@ -1,4 +1,4 @@
-#include "GenericScaling.hpp"
+#include "ScalingGeneric.hpp"
 
 #include <cassert>
 #include <cmath>
@@ -6,18 +6,10 @@
 #include <eigen3/Eigen/Core>
 #include <eigen3/Eigen/Dense>
 
-GenericScaling::GenericScaling() : varscale_{} {}
+ScalingGeneric::ScalingGeneric() : varscale_{} {}
 
-/**
- * Implements the SCLGEN algorithm described in Morgan.
- * (This is equivalent to the SCLGNP subroutine from HOMPACK.)
- * Rescales the conditions to minimize coefficient variability.
- * The scaling factors for the variables are stored in scaleV.
- * The function StationarityConditions::unscale_field uses those
- * to reobtain the original scaling after solving the system.
- * @param zero_eps zero_eps to ignore terms with smaller coefficients for the scaling
- */
-void GenericScaling::ScaleSystem(std::vector<Polynomial>& equations) {
+
+void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
   assert(equations.size() == equations[0].begin()->first.size()); // number of variables == number of equations
 
   std::vector<Polynomial> tmpEq(equations.size());
@@ -114,7 +106,7 @@ void GenericScaling::ScaleSystem(std::vector<Polynomial>& equations) {
 
 
 
-void GenericScaling::UnscaleSolutions(std::vector<std::vector<double> >& solutions) {
+void ScalingGeneric::UnscaleSolutions(std::vector<std::vector<double> >& solutions) {
   assert(varscale_.size() == solutions.size());
   for (auto& fields : solutions) {
     std::transform(fields.begin(), fields.end(),

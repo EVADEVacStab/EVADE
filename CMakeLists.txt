@@ -23,7 +23,7 @@ if(DOXYGEN_FOUND)
 		configure_file(${doxyfile_in} ${doxyfile} @ONLY)
 
 
-		add_custom_target(doc ALL
+		add_custom_target(doc
 			COMMAND ${DOXYGEN_EXECUTABLE} ${doxyfile}
 			WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
 			COMMENT "Generating Documentation with Doxygen")
