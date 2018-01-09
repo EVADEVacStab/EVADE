@@ -1,18 +1,28 @@
 #ifndef UTILITIES_H
 #define UTILITIES_H
-
+/** @file */
 #include <vector>
 #include <complex>
 
 /**
- * Checks if the given vector is real
- * @param  vec Input vektor.
+ * Checks if the given vector is real.
+ * @param  vec complex input vektor
  * @return     real or not
  */
 bool IsRealVector(std::vector<std::complex<double> > vec);
 
+/**
+ * Returns the real part of a comples vector.
+ * @param  vec complex input vektor
+ * @return     real part vector
+ */
 std::vector<double> RealPart(std::vector<std::complex<double> > vec);
 
+/**
+ * Normalizes a vector to 1.
+ * I.e. scales the vector by a prefactor such that \f$\vec{\mathrm{vec}} \cdot \vec{\mathrm{vec}}=1\f$.
+ * @param vec the vector to normalize
+ */
 void Normalize(std::vector<double>& vec);
 
 #endif
