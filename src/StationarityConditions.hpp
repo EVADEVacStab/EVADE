@@ -24,7 +24,7 @@ public:
   explicit StationarityConditions(SolverPolicy&& solver) : scaling_{}, solver_{std::move(solver)} {}
 
   std::set<FieldConfiguration> SolveForFields(
-      const std::vector<double>       parameters,
+      const std::vector<double>&      parameters,
       const std::vector<std::string>& nonZeroFields) {
     std::vector<Polynomial> statConds = Model::StatCondsForFields(parameters, nonZeroFields);
     scaling_.ScaleSystem(statConds);
