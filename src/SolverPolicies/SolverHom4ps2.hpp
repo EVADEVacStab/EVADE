@@ -28,7 +28,7 @@ public:
    * It takes a system of equations and names for the variables (ordered as they are in the polynomial)
    * and returns a vector of solutions (where the fields are orderes as in varnames).
    * @param equations the system of equations to solve
-   * @param varnames  the variable names corresponding to equations
+   * @param varnames  the variable names corresponding to equations, **must not contain any whitespace**
    * @return the solutions of the system ordered as varnames
    */
   std::vector<std::vector<double> > Call(const std::vector<Polynomial>&  equations,

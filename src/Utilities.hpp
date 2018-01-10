@@ -9,14 +9,14 @@
  * @param  vec complex input vektor
  * @return     real or not
  */
-bool IsRealVector(std::vector<std::complex<double> > vec);
+bool IsRealVector(const std::vector<std::complex<double> >& vec);
 
 /**
  * Returns the real part of a comples vector.
  * @param  vec complex input vektor
  * @return     real part vector
  */
-std::vector<double> RealPart(std::vector<std::complex<double> > vec);
+std::vector<double> RealPart(const std::vector<std::complex<double> >& vec);
 
 /**
  * Normalizes a vector to 1.
@@ -24,5 +24,12 @@ std::vector<double> RealPart(std::vector<std::complex<double> > vec);
  * @param vec the vector to normalize
  */
 void Normalize(std::vector<double>& vec);
+
+
+size_t FindStringLocationIn(
+  const std::string&             target,
+  const std::vector<std::string> storage);
+
+
 
 #endif

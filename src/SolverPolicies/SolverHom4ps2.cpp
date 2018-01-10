@@ -63,8 +63,6 @@ int SolverHom4ps2::Run() {
 
 
 std::vector<std::vector<double> > SolverHom4ps2::ReadResult(const std::vector<std::string>& varnames) {
-  auto names_to_ids = [&varnames](std::string name) -> size_t { return static_cast<size_t>(std::find(varnames.begin(), varnames.end(), name) - varnames.begin()); };
-
   std::vector<std::vector<double> > result;
   std::ifstream ifile;
   ifile.open(path_ + std::string("data.roots"));
@@ -80,7 +78,7 @@ std::vector<std::vector<double> > SolverHom4ps2::ReadResult(const std::vector<st
     // extract order of variables
     std::vector<size_t> order;
     while (ifile >> temp && temp.compare("===============>") != 0) {
-      order.push_back(names_to_ids(temp));
+      order.push_back(FindStringLocationIn(temp, varnames));
     }
     // get the total number of solutions and the number of real solutions
     while (ifile >> temp && temp.compare("=") != 0) { // jump to next single =
@@ -110,10 +108,10 @@ std::vector<std::vector<double> > SolverHom4ps2::ReadResult(const std::vector<st
     ifile.seekg(0, ifile.beg);
 
     size_t n_read = 0;
-    while (ifile >> point[order[0]]) {
+    while (ifile >> point.at(order[0])) {
       // read remainder of point into buffer
-      for (size_t i = 1; i != order.size(); ++i) {
-        ifile >> point[order[i]];
+      for (size_t i = 1; i < order.size(); ++i) {
+        ifile >> point.at(order[i]);
       }
       // if point is real write it to a vev configuration...
       if (IsRealVector(point)) {

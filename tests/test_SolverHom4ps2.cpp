@@ -8,7 +8,7 @@
 
 #include "test_SolverHom4ps2.h"
 
-TEST_CASE("HOM4PS2 ", "[hom4ps2] ") {
+TEST_CASE("HOM4PS2", "[hom4ps2]") {
   Polynomial eq1;
 
   eq1[{ 2, 0 }] = 1.;
@@ -23,10 +23,10 @@ TEST_CASE("HOM4PS2 ", "[hom4ps2] ") {
   eq2[{ 0, 2 }] = 2.;
 
   std::vector<std::string> varnames{
-    "x1 ", "x2 "
+    "x1", "x2"
   };
 
-  SECTION("solve simple example with linear homotopy ") {
+  SECTION("solve simple example with linear homotopy") {
     SolverHom4ps2 hom4ps2(HOM4PS2DIR, SolverHom4ps2::HomType::linear);
 
     std::vector<std::vector<double> > result = hom4ps2.Call({ eq1, eq2 }, varnames);
@@ -46,8 +46,8 @@ TEST_CASE("HOM4PS2 ", "[hom4ps2] ") {
     REQUIRE(result[3][1] == CatchApprox(2.));
   }
 
-  SECTION("solve simple example with polyhedral homotopy ") {
-    SolverHom4ps2 hom4ps2(" / home / jonasw / VacStab / HOM4PS2 / ", SolverHom4ps2::HomType::polyhedral);
+  SECTION("solve simple example with polyhedral homotopy") {
+    SolverHom4ps2 hom4ps2(HOM4PS2DIR, SolverHom4ps2::HomType::polyhedral);
 
     std::vector<std::vector<double> > result = hom4ps2.Call({ eq1, eq2 }, varnames);
 
@@ -67,7 +67,7 @@ TEST_CASE("HOM4PS2 ", "[hom4ps2] ") {
   }
 }
 
-TEST_CASE("Hom4ps2 path not available ", "[wrongpath] ") {
+TEST_CASE("Hom4ps2 path not available", "[wrongpath] ") {
   Polynomial eq1;
 
   eq1[{ 2, 0 }] = 1.;
@@ -82,9 +82,9 @@ TEST_CASE("Hom4ps2 path not available ", "[wrongpath] ") {
   eq2[{ 0, 2 }] = 2.;
 
   std::vector<std::string> varnames{
-    "x1 ", "x2 "
+    "x1", "x2"
   };
 
-  SolverHom4ps2 hom4ps2(" / tmp / ");
+  SolverHom4ps2 hom4ps2("/tmp/");
   REQUIRE_THROWS(hom4ps2.Call({ eq1, eq2 }, varnames));
 }
