@@ -6,30 +6,32 @@
 #include <set>
 #include <vector>
 
+#include "FieldspacePoint.hpp"
 #include "Polynomial.hpp"
 
 class ScalingGeneric;
 class SolverHom4ps2;
-class FieldConfiguration;
 
 template<class Model, class ScalingPolicy = ScalingGeneric, class SolverPolicy = SolverHom4ps2>
-class StationarityConditions {
-  ScalingPolicy scaling_;
-  SolverPolicy solver_;
-
+class StationarityConditions : public ScalingPolicy, public SolverPolicy {
 public:
 
-  explicit StationarityConditions(const SolverPolicy& solver) : scaling_{}, solver_{solver} {}
+  explicit StationarityConditions() : ScalingPolicy{}, SolverPolicy{} {}
 
-  explicit StationarityConditions(SolverPolicy&& solver) : scaling_{}, solver_{std::move(solver)} {}
+  explicit StationarityConditions(const SolverPolicy& solver) : ScalingPolicy{}, SolverPolicy{solver} {}
 
-  std::set<FieldConfiguration> SolveForFields(
+  explicit StationarityConditions(SolverPolicy&& solver) : ScalingPolicy{}, SolverPolicy{std::move(solver)} {}
+
+  std::set<FieldspacePoint> SolveForFields(
       const std::vector<double>&      parameters,
       const std::vector<std::string>& nonZeroFields) {
-    std::vector<Polynomial> statConds = Model::StatCondsForFields(parameters, nonZeroFields);
-    scaling_.ScaleSystem(statConds);
-    std::vector<FieldConfiguration> result;
-    for (std::vector<double> && x : solver_.Call(statConds, Model::get_varnames())) {
+    auto statConds = Model::StatCondsForFields(parameters, nonZeroFields);
+
+    ScalingPolicy::ScaleSystem(statConds);
+    auto solutions = SolverPolicy::Call(statConds, Model::get_varnames());
+    ScalingPolicy::UnscaleSolutions(solutions);
+    std::set<FieldspacePoint> result;
+    for (const std::vector<double>& x : solutions) {
       result.emplace(x, Model::V(parameters, x));
     }
     return result;

@@ -10,6 +10,9 @@ public:
     const std::vector<std::string>& nonZeroFields);
 
   static std::vector<std::string> get_varnames();
+
+  static double V(const std::vector<double>& parameters,
+                  const std::vector<double>& fields);
 };
 
 #endif
