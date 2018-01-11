@@ -25,7 +25,12 @@ std::vector<double> RealPart(const std::vector<std::complex<double> >& vec);
  */
 void Normalize(std::vector<double>& vec);
 
-
+/**
+ * Find the location of a string in a vector of strings.
+ * @param  target  the string to search for
+ * @param  storage the vector to search in
+ * @return         index such that storage[index]==target
+ */
 size_t FindStringLocationIn(
   const std::string&             target,
   const std::vector<std::string> storage);
