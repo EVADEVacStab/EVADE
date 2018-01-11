@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-#include "test_SolverHom4ps2.h"
+#include "testconfig.h"
 
 TEST_CASE("HOM4PS2", "[hom4ps2]") {
   Polynomial eq1;
@@ -25,7 +25,7 @@ TEST_CASE("HOM4PS2", "[hom4ps2]") {
   std::vector<std::string> varnames{
     "x1", "x2"
   };
-
+#ifdef HOM4PS2DIR
   SECTION("solve simple example with linear homotopy") {
     SolverHom4ps2 hom4ps2(HOM4PS2DIR, SolverHom4ps2::HomType::linear);
 
@@ -65,6 +65,11 @@ TEST_CASE("HOM4PS2", "[hom4ps2]") {
     REQUIRE(result[3][0] == CatchApprox(4.));
     REQUIRE(result[3][1] == CatchApprox(2.));
   }
+#endif
+#ifndef HOM4PS2DIR
+  WARN("No default HOM4PS2 discovered, that can be used for testing. Specify the HOM4PS2_DEFAULT_DIR cmake option.");
+  REQUIRE(true);
+#endif
 }
 
 TEST_CASE("Hom4ps2 path not available", "[wrongpath] ") {

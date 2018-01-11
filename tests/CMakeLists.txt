@@ -1,25 +1,20 @@
+set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR})
+
 add_library(Catch test_main.cpp)
 target_include_directories(Catch INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
-
-add_executable(ApproxTest test_Approx.cpp)
-target_link_libraries(ApproxTest Catch Approx)
-add_test(ApproxTest ApproxTest)
-
-add_executable(FieldspacePointTest test_FieldspacePoint.cpp)
-target_link_libraries(FieldspacePointTest Catch FieldspacePoint)
-add_test(FieldspacePointTest FieldspacePointTest)
 
 if(HOM4PS2)
 	get_filename_component(HOM4PS2DIR ${HOM4PS2} DIRECTORY)
 	set(HOM4PS2DIR "${HOM4PS2DIR}/")
-	configure_file(test_SolverHom4ps2.h.in test_SolverHom4ps2.h @ONLY)
-	add_executable(HOM4PS2Test test_SolverHom4ps2.cpp)
-	target_link_libraries(HOM4PS2Test Catch SolverHom4ps2)
-	target_include_directories(HOM4PS2Test PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
-	add_test(HOM4PS2Test HOM4PS2Test)
-
-	add_executable(StatCondsTest test_StationarityConditions.cpp)
-	target_link_libraries(StatCondsTest Catch StationarityConditions)
-	target_include_directories(StatCondsTest PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
-	add_test(StatCondsTest StatCondsTest)
+else()
+	set(HOM4PS2DIR false)
 endif()
+
+set(PARSE_CATCH_TESTS_ADD_TO_CONFIGURE_DEPENDS ON)
+configure_file(testconfig.h.in testconfig.h)
+file(GLOB SOURCE_FILES "*.cpp")
+add_executable(tests ${SOURCE_FILES})
+target_include_directories(tests PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries(tests Catch StationarityConditions)
+include(ParseAndAddCatchTests)
+ParseAndAddCatchTests(tests)

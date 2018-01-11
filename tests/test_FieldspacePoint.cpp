@@ -4,7 +4,7 @@
 
 #include <cmath>
 
-TEST_CASE("FieldspacePoints can be cosntructed, read and iterated over", "[basic]") {
+TEST_CASE("FieldspacePoints basic", "[basic]") {
   FieldspacePoint test({ 10., 20., 30., 40., 50. }, -1000);
 
   SECTION("getting values") {
@@ -61,7 +61,8 @@ TEST_CASE("Comparisons based on potential values", "[CompPot]") {
   }
 }
 
-TEST_CASE("Comparing field values, inverted lexicographical ordering", "[CompField]") {
+TEST_CASE("Comparing field values", "[CompField]") {
+  INFO("inverted lexicographical ordering");
   double          testpot = -1000;
   FieldspacePoint test({ 10., 20., 30., 40., 50. }, testpot);
 

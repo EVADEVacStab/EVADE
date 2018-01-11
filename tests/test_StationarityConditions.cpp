@@ -9,12 +9,13 @@
 
 #include "src/Models/ModelDummy.hpp"
 
-#include "test_SolverHom4ps2.h"
+#include "testconfig.h"
 
 #include <cmath>
 #include <set>
 
 TEST_CASE("Dummy no scaling", "[DummyNoScale]") {
+#ifdef HOM4PS2DIR
   auto statconds = StationarityConditions<ModelDummy, ScalingNone, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));
 
@@ -33,9 +34,15 @@ TEST_CASE("Dummy no scaling", "[DummyNoScale]") {
     result.emplace(std::vector<double> { 1., 1. }, 0.);
     REQUIRE(nsol == result.size() - 1);
   }
+#endif
+#ifndef HOM4PS2DIR
+  WARN("No default HOM4PS2 discovered, that can be used for testing. Specify the HOM4PS2_DEFAULT_DIR cmake option.");
+  REQUIRE(true);
+#endif
 }
 
 TEST_CASE("Dummy generic scaling", "[DummyGenScale]") {
+#ifdef HOM4PS2DIR
   auto statconds = StationarityConditions<ModelDummy, ScalingGeneric, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));
 
@@ -54,4 +61,9 @@ TEST_CASE("Dummy generic scaling", "[DummyGenScale]") {
     result.emplace(std::vector<double> { 1., 1. }, 0.);
     REQUIRE(nsol == result.size() - 1);
   }
+#endif
+#ifndef HOM4PS2DIR
+  WARN("No default HOM4PS2 discovered, that can be used for testing. Specify the HOM4PS2_DEFAULT_DIR cmake option.");
+  REQUIRE(true);
+#endif
 }
