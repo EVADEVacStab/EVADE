@@ -5,11 +5,53 @@
 #include <map>
 
 /**
- * The representation of a polynomial.
- * This is simple typedef for a map, indexed by a vector of unsigned with a double value.
+ * Class representing a polynomial.
+ * This is simple wrapper for a map, indexed by a vector of unsigned with a double value.
  * The vector specifies the powers of the variables in order and the double is the coefficient for that term.
  * For example `polynomial[{0,1,2}]=2.` corresponds to a term \f$ 2 x_1 x_2^2\f$ in the polynomial.
  */
-using Polynomial = std::map<std::vector<unsigned>, double>;
+class Polynomial {
+  struct KeyCompare
+  {
+    bool operator()(
+      const std::vector<unsigned>& a,
+      const std::vector<unsigned>& b);
+  };
+  std::map<std::vector<unsigned>, double, KeyCompare> data_;
+public:
+  using value_type     = decltype(data_)::value_type;
+  using key_type       = decltype(data_)::key_type;
+  using iterator       = decltype(data_)::iterator;
+  using const_iterator = decltype(data_)::const_iterator;
+
+  double& operator[](const key_type& key);
+  double& operator[](key_type&& key);
+  double& at(const key_type& key);
+
+  iterator begin() noexcept;
+  const_iterator begin() const noexcept;
+  iterator end() noexcept;
+  const_iterator end() const noexcept;
+
+  size_t size() const noexcept;
+
+  /**
+   * Remove all terms from this Polynomial that vanish if the given variables are zero.
+   * @param  varIsZero true if the corresponding variable is zero
+   */
+  void SetVariablesToZero(const std::vector<bool>& varIsZero);
+};
+
+/** @relates Polynomial
+ * Checks whether the given term of a Polynomial is zero provided a list of variables that are zero.
+ * Is true if and only if at least one of the zero variables has non-zero power in the term.
+ * @param  term     the term to check
+ * @param  varIsZero true if the corresponding variable is zero
+ * @return          is the term zero
+ */
+bool TermIsZero(const Polynomial::value_type& term,
+                const std::vector<bool>&      varIsZero);
+
+
 
 #endif

@@ -92,7 +92,7 @@ public:
                           double compFieldAbs = 0.1);
 };
 
-/** \relates FieldspacePoint
+/** @relates FieldspacePoint
  * Stream operator to print a FieldspacePoint.
  * Prints the potential value first and the fields second all seperated by tabs.
  * @param obj the FieldspacePoint to print

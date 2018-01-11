@@ -7,7 +7,7 @@
 #include <complex>
 #include <stdexcept>
 
-#include "Utilities.hpp"
+#include "SolverUtils.hpp"
 
 SolverHom4ps2::SolverHom4ps2(
   std::string path,
