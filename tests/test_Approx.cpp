@@ -1,6 +1,6 @@
 #include "catch.hpp"
 
-#include "src/Approx.hpp"
+#include "Approx.hpp"
 
 #include <limits>
 
@@ -25,7 +25,7 @@ TEST_CASE("Operator==", "[AppEq]") {
     REQUIRE_FALSE(Approx(0.) == std::numeric_limits<double>::denorm_min());
   }
 
-  SECTION("max comparisions") {
+  SECTION("max comparisons") {
     REQUIRE(Approx(std::numeric_limits<double>::max()) == std::numeric_limits<double>::max());
     REQUIRE(Approx(std::numeric_limits<double>::min()) == std::numeric_limits<double>::min());
   }

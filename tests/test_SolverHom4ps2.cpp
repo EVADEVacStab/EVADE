@@ -1,7 +1,7 @@
 #include "catch.hpp"
 
-#include "src/SolverPolicies/SolverHom4ps2.hpp"
-#include "src/Polynomial.hpp"
+#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
+#include "EVADE/Polynomial.hpp"
 
 #include <algorithm>
 #include <cmath>

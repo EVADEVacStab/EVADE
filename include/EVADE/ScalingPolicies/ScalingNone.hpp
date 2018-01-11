@@ -3,7 +3,7 @@
 /** @file */
 #include <vector>
 
-#include "src/Polynomial.hpp"
+#include "EVADE/Polynomial.hpp"
 
 /**
  * ScalingPolicy to turn off all scaling.

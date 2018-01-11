@@ -2,7 +2,7 @@
 #define SCALINGPOLICIES_SCALINGGENERIC_H
 /** @file */
 #include <vector>
-#include "src/Polynomial.hpp"
+#include "EVADE/Polynomial.hpp"
 
 
 /**

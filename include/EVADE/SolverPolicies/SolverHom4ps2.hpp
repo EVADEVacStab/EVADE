@@ -2,7 +2,8 @@
 #define SOLVERPOLICIES_SOLVERHOM4PS2_H
 /** @file */
 #include <vector>
-#include "src/Polynomial.hpp"
+
+#include "EVADE/Polynomial.hpp"
 
 /**
  * SolverPolicy interfacing with the HOM4PS2 homotopy solver.

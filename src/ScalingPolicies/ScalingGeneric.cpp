@@ -1,4 +1,4 @@
-#include "ScalingGeneric.hpp"
+#include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
 
 #include <cassert>
 #include <cmath>

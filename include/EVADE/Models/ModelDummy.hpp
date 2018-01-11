@@ -1,7 +1,7 @@
 #ifndef MODELS_MODELDUMMY_H
 #define MODELS_MODELDUMMY_H
 
-#include "src/Polynomial.hpp"
+#include "EVADE/Polynomial.hpp"
 
 class ModelDummy {
 public:

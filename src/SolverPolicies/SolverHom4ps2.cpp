@@ -1,4 +1,4 @@
-#include "SolverHom4ps2.hpp"
+#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
 
 #include <fstream>
 #include <limits>
@@ -7,7 +7,7 @@
 #include <complex>
 #include <stdexcept>
 
-#include "src/Utilities.hpp"
+#include "Utilities.hpp"
 
 SolverHom4ps2::SolverHom4ps2(
   std::string path,

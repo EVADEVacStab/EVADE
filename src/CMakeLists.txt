@@ -1,9 +1,7 @@
 add_subdirectory(Models)
 add_subdirectory(ScalingPolicies)
 add_subdirectory(SolverPolicies)
+add_subdirectory(Utilities)
 
-add_library(Utilities Utilities.cpp)
-
-add_library(StationarityConditions
-Approx.cpp FieldspacePoint.cpp)
-target_link_libraries(StationarityConditions Models ScalingPolicies SolverPolicies)
+add_library(${PROJECT_NAME} FieldspacePoint.cpp)
+target_link_libraries(${PROJECT_NAME} Models ScalingPolicies SolverPolicies Utilities)

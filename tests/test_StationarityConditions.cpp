@@ -1,13 +1,13 @@
 #include "catch.hpp"
 
-#include "src/StationarityConditions.hpp"
+#include "EVADE/StationarityConditions.hpp"
 
-#include "src/ScalingPolicies/ScalingGeneric.hpp"
-#include "src/ScalingPolicies/ScalingNone.hpp"
+#include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
+#include "EVADE/ScalingPolicies/ScalingNone.hpp"
 
-#include "src/SolverPolicies/SolverHom4ps2.hpp"
+#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
 
-#include "src/Models/ModelDummy.hpp"
+#include "EVADE/Models/ModelDummy.hpp"
 
 #include "testconfig.h"
 

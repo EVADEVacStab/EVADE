@@ -1,6 +1,6 @@
 #include "catch.hpp"
 
-#include "src/FieldspacePoint.hpp"
+#include "EVADE/FieldspacePoint.hpp"
 
 #include <cmath>
 

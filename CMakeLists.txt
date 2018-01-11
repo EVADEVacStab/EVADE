@@ -6,23 +6,35 @@ set(VERSION_PATCH   1   CACHE STRING "Project patch version number.")
 
 include(CTest)
 set(CMAKE_CXX_STANDARD 11)
-set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -pedantic -Wall -Wextra -Wmissing-declarations -Wmissing-include-dirs -Wshadow -Wconversion -Wuseless-cast")
-set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -pedantic -Wall -Wextra -Werror")
 
-include_directories (${CMAKE_CURRENT_SOURCE_DIR})
+set(default_build_type "RELEASE")
+if(EXISTS "${CMAKE_SOURCE_DIR}/.git")
+	set(default_build_type "DEBUG")
+endif()
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+	set(CMAKE_BUILD_TYPE "${default_build_type}" CACHE STRING "Choose the type of build." FORCE)
+endif()
+set(CMAKE_CXX_FLAGS_DEBUG
+	"${CMAKE_CXX_FLAGS_DEBUG} -pedantic -Wall -Wextra -Wmissing-declarations -Wmissing-include-dirs -Wshadow -Wconversion -Wuseless-cast")
+set(CMAKE_CXX_FLAGS_RELEASE
+	"${CMAKE_CXX_FLAGS_RELEASE} -pedantic -Wall -Wextra -Werror")
+
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 add_subdirectory(src)
 
 add_subdirectory(tests)
 
-find_package(Doxygen
-						 REQUIRED dot)
+find_package(Doxygen REQUIRED dot)
 find_program(HOM4PS2 hom4ps2 PATHS ${HOM4PS2_DEFAULT_PATH} )
 
 if(DOXYGEN_FOUND)
-		set(doxyfile_in ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.in)
-		set(doxyfile ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
-		configure_file(${doxyfile_in} ${doxyfile} @ONLY)
+		set(doxygen_input "${PROJECT_SOURCE_DIR}/include")
+		if(CMAKE_BUILD_TYPE MATCHES DEBUG)
+			set(doxygen_input "${PROJECT_SOURCE_DIR}/include ${PROJECT_SOURCE_DIR}/src")
+		endif()
+		configure_file(${CMAKE_SOURCE_DIR}/doc/Doxyfile.in Doxyfile @ONLY)
 
 		add_custom_target(doc
 			COMMAND ${DOXYGEN_EXECUTABLE} ${doxyfile}
