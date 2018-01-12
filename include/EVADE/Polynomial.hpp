@@ -20,23 +20,19 @@ class Polynomial {
   };
   std::map<std::vector<unsigned>, double, KeyCompare> data_;
 public:
-  using value_type     = decltype(data_)::value_type;
-  using key_type       = decltype(data_)::key_type;
-  using iterator       = decltype(data_)::iterator;
-  using const_iterator = decltype(data_)::const_iterator;
-
-  double& operator[](const key_type& key);
-  double& operator[](key_type&& key);
-  double& at(const key_type& key);
-
-  iterator begin() noexcept;
-  const_iterator begin() const noexcept;
-  iterator end() noexcept;
-  const_iterator end() const noexcept;
-
-  size_t size() const noexcept;
-
-  size_t VarCount() const noexcept;
+  using value_type     = decltype(data_)::value_type;     ///< Type of a dereferenced iterator.
+  using key_type       = decltype(data_)::key_type;       ///< Type of the keys.
+  using iterator       = decltype(data_)::iterator;       ///< Polynomial iterator.
+  using const_iterator = decltype(data_)::const_iterator; ///< Const Polynomial iterator.
+  double& operator[](const key_type& key);                ///< Accessor with lvalue key.
+  double& operator[](key_type&& key);                     ///<  Accessor with rvalue key.
+  double& at(const key_type& key);                        ///< Accessor with bounds checking.
+  iterator begin() noexcept;                              ///< Iterator to first element.
+  const_iterator begin() const noexcept;                  ///< Const iterator to first element.
+  iterator end() noexcept;                                ///< Iterator to one-past-last element.
+  const_iterator end() const noexcept;                    ///< Const iterator to one-past-last element.
+  size_t size() const noexcept;                           ///< Number of terms.
+  size_t VarCount() const noexcept;                       ///< Number of variables.
 
   /**
    * Remove all terms from this Polynomial that vanish if the given variables are zero.
@@ -50,12 +46,19 @@ public:
    */
   void DerivateBy(size_t var);
 
+  /**
+   * Creates a string representation of the polynomial.
+   * @param  varnames      the names of the variables to use
+   * @param  precision     the precision of the floating-point values
+   * @param  exponentiator the symbol to denote exponentiation
+   * @return               representation of the polynomial
+   */
   std::string ToString(const std::vector<std::string>& varnames = {},
                        int                             precision = 6,
                        const std::string&              exponentiator = "^") const;
 };
 
-/**
+/** @relates Polynomial
  * Calculates the divergence of a polynomial with respect to all non-zero variables.
  * @param  poly      the Polynomial to derivate
  * @param  varIsZero true if the corresponding variable is zero
@@ -85,6 +88,7 @@ Polynomial::value_type DerivateTermBy(const Polynomial::value_type& term,
 
 /** @relates Polynomial
  * Stream operator to print a Polynomial.
+ * Calls obj.ToString with generic varnames {x0,x1,...}.
  * @param os  the target stream
  * @param obj the FieldspacePoint to print
  * @return    the target stream

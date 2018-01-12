@@ -95,7 +95,9 @@ public:
 /** @relates FieldspacePoint
  * Stream operator to print a FieldspacePoint.
  * Prints the potential value first and the fields second all seperated by tabs.
+ * @param os  the output stream
  * @param obj the FieldspacePoint to print
+ * @return    the output stream
  */
 std::ostream& operator<<(std::ostream&          os,
                          const FieldspacePoint& obj);

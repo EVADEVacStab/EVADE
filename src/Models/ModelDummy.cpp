@@ -13,7 +13,7 @@ Polynomial ModelDummy::VPoly(const std::vector<double>&) {
 
 
 
-std::vector<std::string> ModelDummy::get_varnames() {
+std::vector<std::string> ModelDummy::Fieldnames() {
   return {
            "x0", "x1"
   };
