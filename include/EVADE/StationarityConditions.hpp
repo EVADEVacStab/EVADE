@@ -11,6 +11,17 @@
 class ScalingGeneric;
 class SolverHom4ps2;
 
+#include <iostream>
+
+/** @relates StationarityConditions
+ * Checks which of the fields are set to zero.
+ * @param  nonZeroFields names of the non-zero fields
+ * @param  allFields     names of all fields
+ * @return               the ith element is true if and only if allFields[i] does not appear in nonZeroFields
+ */
+std::vector<bool> WhichFieldsAreZero(const std::vector<std::string>& nonZeroFields,
+                                     const std::vector<std::string>& allFields);
+
 /**
  * Template class to solve the stationarity conditions of a model.
  * @tparam Model the current model, only static member functions are used
@@ -60,13 +71,16 @@ public:
   std::set<FieldspacePoint> SolveForFields(
       const std::vector<double>&      parameters,
       const std::vector<std::string>& nonZeroFields) {
-    auto statConds = Model::StatCondsForFields(parameters, nonZeroFields);
+    auto statConds = DivergenceForNonZero(
+      Model::VPoly(parameters),
+      WhichFieldsAreZero(nonZeroFields, Model::get_varnames())
+      );
 
     ScalingPolicy::ScaleSystem(statConds);
     auto solutions = SolverPolicy::Call(statConds, Model::get_varnames());
     ScalingPolicy::UnscaleSolutions(solutions);
     std::set<FieldspacePoint> result;
-    for (const std::vector<double>& x : solutions) {
+    for (const auto& x : solutions) {
       result.emplace(x, Model::V(parameters, x));
     }
     return result;
