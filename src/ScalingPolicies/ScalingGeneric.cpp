@@ -12,7 +12,7 @@ ScalingGeneric::ScalingGeneric() : varscale_{} {}
 void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
   assert(equations.size() == equations[0].begin()->first.size()); // number of variables == number of equations
 
-  std::vector<Polynomial> tmpEq(equations.size());
+  std::vector<Polynomial> tmpEq;
   // drop terms with zero coefficients and logtransform the remaining coefficients
   for (const auto& poly : equations) {
     Polynomial tmpPoly;
@@ -21,7 +21,7 @@ void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
         tmpPoly[term.first] = std::log10(std::abs(term.second));
       }
     }
-    tmpEq.push_back(tmpPoly);
+    tmpEq.emplace_back(std::move(tmpPoly));
   }
 
   // Eigen uses signed indices, we use casts to avoid sign-conversion warnings
@@ -107,8 +107,8 @@ void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
 
 
 void ScalingGeneric::UnscaleSolutions(std::vector<std::vector<double> >& solutions) {
-  assert(varscale_.size() == solutions.size());
   for (auto& fields : solutions) {
+    assert(varscale_.size() == fields.size());
     std::transform(fields.begin(), fields.end(),
                    varscale_.begin(),
                    fields.begin(),
