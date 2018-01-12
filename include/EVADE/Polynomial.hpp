@@ -3,6 +3,7 @@
 /** @file */
 #include <vector>
 #include <map>
+#include <iosfwd>
 
 /**
  * Class representing a polynomial.
@@ -35,6 +36,8 @@ public:
 
   size_t size() const noexcept;
 
+  size_t VarCount() const noexcept;
+
   /**
    * Remove all terms from this Polynomial that vanish if the given variables are zero.
    * @param  varIsZero true if the corresponding variable is zero
@@ -46,6 +49,10 @@ public:
    * @param var index of the variable to derivate by
    */
   void DerivateBy(size_t var);
+
+  std::string ToString(const std::vector<std::string>& varnames = {},
+                       int                             precision = 6,
+                       const std::string&              exponentiator = "^") const;
 };
 
 /**
@@ -75,5 +82,14 @@ bool TermIsZero(const Polynomial::value_type& term,
  */
 Polynomial::value_type DerivateTermBy(const Polynomial::value_type& term,
                                       size_t                        var);
+
+/** @relates Polynomial
+ * Stream operator to print a Polynomial.
+ * @param os  the target stream
+ * @param obj the FieldspacePoint to print
+ * @return    the target stream
+ */
+std::ostream& operator<<(std::ostream&     os,
+                         const Polynomial& obj);
 
 #endif

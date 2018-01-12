@@ -33,23 +33,15 @@ void SolverHom4ps2::WriteInput(
     const std::vector<std::string>& varnames) {
   std::ofstream ofile;
   ofile.open(path_ + std::string("test.sym"));
-  ofile.precision(std::numeric_limits<double>::max_digits10);
   ofile << "{\n";
-  for (const auto& eq : equations) {                                                                   // iterate over equations, each one gets a row
-    ofile << std::noshowpos << std::fixed;                                                             // avoid leading + signs (HOM4PS2 will not work otherwise)
-    for (const auto& monomial : eq) {                                                                  // iterate over individual terms
-      if (monomial.second != 0.0) {
-        ofile << monomial.second << std::showpos;                                                      // write coefficient
-        for (size_t i = 0; i < varnames.size(); ++i) {
-          if (monomial.first[i] != 0) {
-            ofile << std::noshowpos << "*" << varnames[i] << "^" << monomial.first[i] << std::showpos; // write variables
-          }
-        }
-      }
-    }
-    ofile << ";" << std::endl;                                   // finish the equation and line
+  for (const auto& eq : equations) {  // iterate over equations, each one gets a row
+    ofile << eq.ToString(
+      varnames,
+      std::numeric_limits<double>::max_digits10,
+      "^");                           // format polynomial for HOM4PS2 with maximum precision
+    ofile << ";" << std::endl;        // finish the equation and line
   }
-  ofile << "}" << std::endl;                                     // finish the file
+  ofile << "}" << std::endl;          // finish the file
   ofile.close();
 }
 

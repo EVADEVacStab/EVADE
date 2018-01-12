@@ -4,6 +4,8 @@
 #include <cassert>
 #include <numeric>
 #include <functional>
+#include <iostream>
+#include <sstream>
 
 void Polynomial::SetVariablesToZero(const std::vector<bool>& zeroVars) {
   for (auto it = data_.begin(); it != data_.end(); ) {
@@ -86,6 +88,45 @@ bool Polynomial::KeyCompare::operator()(
 
 
 
+std::string Polynomial::ToString(
+    const std::vector<std::string>& varnames,
+    int                             precision,
+    const std::string&              exponentiator) const {
+  assert(varnames.size() == VarCount());
+
+  std::ostringstream os;
+  os.precision(precision);
+  os << std::noshowpos << std::scientific;                                // avoid leading + signs
+  for (const auto& monomial : data_) {                                    // iterate over individual terms
+    if (monomial.second != 0.0) {
+      os << monomial.second << std::showpos;                              // write coefficient
+      for (size_t i = 0; i < varnames.size(); ++i) {
+        if (monomial.first[i] != 0) {
+          os << std::noshowpos;
+          os << "*" << varnames[i] << exponentiator << monomial.first[i]; // write variables
+          os << std::showpos;
+        }
+      }
+    }
+  }
+  return os.str();
+}
+
+
+
+std::ostream& operator<<(
+    std::ostream&     os,
+    const Polynomial& obj) {
+  std::vector<std::string> varnames(obj.VarCount(), "x");
+  for (size_t i = 0; i != varnames.size(); i++) {
+    varnames[i] += std::to_string(i);
+  }
+  os << obj.ToString(varnames);
+  return os;
+}
+
+
+
 double& Polynomial::operator[](const key_type& key) {
   return data_[key];
 }
@@ -130,4 +171,14 @@ Polynomial::const_iterator Polynomial::end() const noexcept {
 
 size_t Polynomial::size() const noexcept {
   return data_.size();
+}
+
+
+
+size_t Polynomial::VarCount() const noexcept {
+  if (data_.size() == 0) {
+    return 0;
+  } else{
+    return data_.cbegin()->first.size();
+  }
 }
