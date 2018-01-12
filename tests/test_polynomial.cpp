@@ -7,9 +7,6 @@ TEST_CASE("Setting Polynomial variables to zero", "[unit][polynomial]") {
   test[{ 2, 0, 1 }] = 1.;
 
   SECTION("TermIsZero condition") {
-    for (unsigned x : (*test.begin()).first) {
-      WARN(x);
-    }
     REQUIRE(TermIsZero(*test.begin(), { true, false, false }));
     REQUIRE_FALSE(TermIsZero(*test.begin(), { false, true, false }));
     REQUIRE(TermIsZero(*test.begin(), { false, false, true }));
@@ -36,5 +33,43 @@ TEST_CASE("Setting Polynomial variables to zero", "[unit][polynomial]") {
     test2 = test;
     test2.SetVariablesToZero({ true, true, true });
     REQUIRE(test2.size() == 0);
+  }
+}
+
+TEST_CASE("Polynomial term ordering", "[unit][polynomial]") {
+  Polynomial test;
+
+  test[{ 1, 1, 1 }] = -1.;
+  test[{ 2, 3, 1 }] = -1.;
+  test[{ 0, 2, 0 }] = 1.;
+
+  SECTION("First element has lowest total degree") {
+    REQUIRE((*test.begin()).second == CatchApprox(1.));
+  }
+
+  test[{ 0, 0, 1 }] = 2.;
+  SECTION("New lowest order element inserted") {
+    REQUIRE((*test.begin()).second == CatchApprox(2.));
+  }
+
+  test[{ 0, 1, 0 }] = 3.;
+  SECTION("Lexicographically ordered if equal degree") {
+    REQUIRE((*test.begin()).second == CatchApprox(2.));
+  }
+}
+
+TEST_CASE("Polynomial derivatives", "[unit][polynomial]") {
+  Polynomial test;
+
+  test[{ 2, 0, 1 }] = 1.;
+  test[{ 1, 1, 1 }] = -2.;
+  test[{ 0, 2, 0 }] = -1.;
+  test[{ 0, 0, 1 }] = 4.;
+
+  SECTION("Derive by x0, two terms drop") {
+    test.DeriveBy(0);
+    REQUIRE(test.size() == 2);
+    REQUIRE(test.at({ 1, 0, 1 }) == CatchApprox(2.));
+    REQUIRE(test.at({ 0, 1, 1 }) == CatchApprox(-2.));
   }
 }

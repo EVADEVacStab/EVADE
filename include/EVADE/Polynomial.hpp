@@ -40,6 +40,8 @@ public:
    * @param  varIsZero true if the corresponding variable is zero
    */
   void SetVariablesToZero(const std::vector<bool>& varIsZero);
+
+  void DeriveBy(size_t var);
 };
 
 /** @relates Polynomial
@@ -52,6 +54,7 @@ public:
 bool TermIsZero(const Polynomial::value_type& term,
                 const std::vector<bool>&      varIsZero);
 
-
+Polynomial::value_type DeriveTermBy(const Polynomial::value_type& term,
+                                    size_t                        var);
 
 #endif

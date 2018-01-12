@@ -1,7 +1,8 @@
 #include "EVADE/Polynomial.hpp"
 
+#include "Approx.hpp"
 #include <cassert>
-#include <algorithm>
+#include <numeric>
 #include <functional>
 
 void Polynomial::SetVariablesToZero(const std::vector<bool>& zeroVars) {
@@ -30,10 +31,40 @@ bool TermIsZero(
 
 
 
+Polynomial::value_type DeriveTermBy(
+    const Polynomial::value_type& term,
+    size_t                        var) {
+  Polynomial::key_type newkey = term.first;
+  newkey[var] -= 1;
+  return {
+           newkey, term.second * term.first[var]
+  };
+}
+
+
+
+void Polynomial::DeriveBy(size_t var) {
+  decltype(data_)derivative;
+  for (auto it = data_.begin(); it != data_.end(); ++it) {
+    Polynomial::value_type dTerm = DeriveTermBy(*it, var);
+    if (Approx(dTerm.second) != 0.) {
+      derivative[dTerm.first] += dTerm.second;
+    }
+  }
+  data_.swap(derivative);
+}
+
+
+
 bool Polynomial::KeyCompare::operator()(
     const std::vector<unsigned>& a,
     const std::vector<unsigned>& b) {
   assert(a.size() == b.size());
+
+
+  if (std::accumulate(a.begin(), a.end(), 0.) < std::accumulate(b.begin(), b.end(), 0.)) {
+    return true;
+  }
   return a < b;
 }
 
