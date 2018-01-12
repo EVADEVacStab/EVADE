@@ -62,14 +62,23 @@ TEST_CASE("Polynomial derivatives", "[unit][polynomial]") {
   Polynomial test;
 
   test[{ 2, 0, 1 }] = 1.;
-  test[{ 1, 1, 1 }] = -2.;
+  test[{ 1, 0, 1 }] = -2.;
   test[{ 0, 2, 0 }] = -1.;
   test[{ 0, 0, 1 }] = 4.;
+  test[{ 0, 0, 2 }] = 4.;
 
   SECTION("Derive by x0, two terms drop") {
-    test.DeriveBy(0);
+    test.DerivateBy(0);
     REQUIRE(test.size() == 2);
     REQUIRE(test.at({ 1, 0, 1 }) == CatchApprox(2.));
-    REQUIRE(test.at({ 0, 1, 1 }) == CatchApprox(-2.));
+    REQUIRE(test.at({ 0, 0, 1 }) == CatchApprox(-2.));
+  }
+
+  SECTION("Divergence and set remaining fields to zero") {
+    auto divConds = DivergenceForNonZero(test, { true, false, false });
+
+    REQUIRE(divConds.size() == 2);
+    REQUIRE(divConds[0].size() == 1);
+    REQUIRE(divConds[1].size() == 2);
   }
 }

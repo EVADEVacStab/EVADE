@@ -41,20 +41,39 @@ public:
    */
   void SetVariablesToZero(const std::vector<bool>& varIsZero);
 
-  void DeriveBy(size_t var);
+  /**
+   * Derivate this Polynomial by the variable var.
+   * @param var index of the variable to derivate by
+   */
+  void DerivateBy(size_t var);
 };
+
+/**
+ * Calculates the divergence of a polynomial with respect to all non-zero variables.
+ * @param  poly      the Polynomial to derivate
+ * @param  varIsZero true if the corresponding variable is zero
+ * @return           a vector of derivative Polynomials
+ */
+std::vector<Polynomial> DivergenceForNonZero(const Polynomial&        poly,
+                                             const std::vector<bool>& varIsZero);
 
 /** @relates Polynomial
  * Checks whether the given term of a Polynomial is zero provided a list of variables that are zero.
  * Is true if and only if at least one of the zero variables has non-zero power in the term.
- * @param  term     the term to check
+ * @param  term      the term to check
  * @param  varIsZero true if the corresponding variable is zero
- * @return          is the term zero
+ * @return           is the term zero
  */
 bool TermIsZero(const Polynomial::value_type& term,
                 const std::vector<bool>&      varIsZero);
 
-Polynomial::value_type DeriveTermBy(const Polynomial::value_type& term,
-                                    size_t                        var);
+/** @relates Polynomial
+ * Takes the derivative of a single term of a polynomial.
+ * @param  term the term to derivate
+ * @param  var  index of the variable to derivate by
+ * @return      the derivative of the term
+ */
+Polynomial::value_type DerivateTermBy(const Polynomial::value_type& term,
+                                      size_t                        var);
 
 #endif
