@@ -1,6 +1,9 @@
 #include "EVADE/Models/ModelDummy.hpp"
 #include <iostream>
 
+
+/////////////////////// Static member functions ///////////////////////////
+
 Polynomial ModelDummy::VPoly(const std::vector<double>&) {
   Polynomial eq1;
 
@@ -25,4 +28,27 @@ double ModelDummy::V(
     const std::vector<double>&,
     const std::vector<double>&) {
   return -1000.;
+}
+
+
+
+////////////////////// Non-Static member functions ////////////////////////
+
+ModelDummy::ModelDummy(const std::vector<double>& parameters) : parameters_{parameters} {}
+
+
+double ModelDummy::Msq(const std::vector<double>&) {
+  return 2.;
+}
+
+
+
+double ModelDummy::A(const std::vector<double>&) {
+  return 1.;
+}
+
+
+
+double ModelDummy::Lam(const std::vector<double>&) {
+  return 0.2;
 }

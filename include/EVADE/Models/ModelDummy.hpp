@@ -9,6 +9,9 @@
 class ModelDummy {
 public:
 
+
+/////////////////////// Static member functions ///////////////////////////
+
   /**
    * Get the names of the fields for this model.
    * @return vector of fieldnames
@@ -30,6 +33,42 @@ public:
    */
   static double V(const std::vector<double>& parameters,
                   const std::vector<double>& fields);
+
+  static std::vector<double> InitialVacuum(const std::vector<double>& parameters);
+
+
+////////////////////// Non-Static member functions ////////////////////////
+private:
+  std::vector<double> parameters_;
+
+protected:
+
+  /**
+   * Construct a model with the given parameters.
+   * @param parameters the model parameters
+   */
+  ModelDummy(const std::vector<double>& parameters);
+
+  /**
+   * The quadratic coefficient in a given fieldspace direction from the InitialVacuum.
+   * @param  direction the fieldspace direction
+   * @return           the 2nd order coefficient
+   */
+  double Msq(const std::vector<double>& direction);
+
+  /**
+   * The cubic coefficient in a given fieldspace direction from the InitialVacuum.
+   * @param  direction the fieldspace direction
+   * @return           the 3rd order coefficient
+   */
+  double A(const std::vector<double>& direction);
+
+  /**
+   * The quartic coefficient in a given fieldspace direction from the InitialVacuum.
+   * @param  direction the fieldspace direction
+   * @return           the 4th order coefficient
+   */
+  double Lam(const std::vector<double>& direction);
 };
 
 #endif
