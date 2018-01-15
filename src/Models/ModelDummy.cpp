@@ -38,7 +38,7 @@ ModelDummy::ModelDummy(const std::vector<double>& parameters) : parameters_{para
 
 
 double ModelDummy::Msq(const std::vector<double>&) {
-  return 2.;
+  return 10.;
 }
 
 
@@ -50,5 +50,5 @@ double ModelDummy::A(const std::vector<double>&) {
 
 
 double ModelDummy::Lam(const std::vector<double>&) {
-  return 0.2;
+  return 0.01;
 }
