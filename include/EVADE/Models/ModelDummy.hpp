@@ -34,6 +34,11 @@ public:
   static double V(const std::vector<double>& parameters,
                   const std::vector<double>& fields);
 
+  /**
+   * Get the fieldspace location of the initial vacuum for given parameters.
+   * @param  parameters the model parameters
+   * @return            field values at initial vacuum
+   */
   static std::vector<double> InitialVacuum(const std::vector<double>& parameters);
 
 
@@ -54,21 +59,21 @@ protected:
    * @param  direction the fieldspace direction
    * @return           the 2nd order coefficient
    */
-  double Msq(const std::vector<double>& direction);
+  double Msq(const std::vector<double>& direction) const;
 
   /**
    * The cubic coefficient in a given fieldspace direction from the InitialVacuum.
    * @param  direction the fieldspace direction
    * @return           the 3rd order coefficient
    */
-  double A(const std::vector<double>& direction);
+  double A(const std::vector<double>& direction) const;
 
   /**
    * The quartic coefficient in a given fieldspace direction from the InitialVacuum.
    * @param  direction the fieldspace direction
    * @return           the 4th order coefficient
    */
-  double Lam(const std::vector<double>& direction);
+  double Lam(const std::vector<double>& direction) const;
 };
 
 #endif

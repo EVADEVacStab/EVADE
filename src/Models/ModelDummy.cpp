@@ -32,23 +32,31 @@ double ModelDummy::V(
 
 
 
+std::vector<double> ModelDummy::InitialVacuum(const std::vector<double>&) {
+  return {
+           1., 2.
+  };
+}
+
+
+
 ////////////////////// Non-Static member functions ////////////////////////
 
 ModelDummy::ModelDummy(const std::vector<double>& parameters) : parameters_{parameters} {}
 
 
-double ModelDummy::Msq(const std::vector<double>&) {
+double ModelDummy::Msq(const std::vector<double>&) const {
   return 10.;
 }
 
 
 
-double ModelDummy::A(const std::vector<double>&) {
+double ModelDummy::A(const std::vector<double>&) const {
   return 1.;
 }
 
 
 
-double ModelDummy::Lam(const std::vector<double>&) {
+double ModelDummy::Lam(const std::vector<double>&) const {
   return 0.01;
 }

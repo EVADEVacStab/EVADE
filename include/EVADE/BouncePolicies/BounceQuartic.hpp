@@ -37,7 +37,7 @@ public:
    * Takes a direction and calculates the QuarticBounce() in this direction using the coefficients supplied by the Model.
    * @return the bounce
    */
-  double operator()(const std::vector<double>& direction) {
+  double operator()(const std::vector<double>& direction) const {
     return QuarticBounce(
       Model::Msq(direction),
       Model::A(direction),
