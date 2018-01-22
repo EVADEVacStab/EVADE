@@ -76,14 +76,17 @@ std::vector<Polynomial> DivergenceForNonZero(
 
 bool Polynomial::KeyCompare::operator()(
     const std::vector<unsigned>& a,
-    const std::vector<unsigned>& b) {
+    const std::vector<unsigned>& b) const {
   assert(a.size() == b.size());
 
+  unsigned dega = std::accumulate(a.begin(), a.end(), static_cast<unsigned>(0));
+  unsigned degb = std::accumulate(b.begin(), b.end(), static_cast<unsigned>(0));
 
-  if (std::accumulate(a.begin(), a.end(), 0.) < std::accumulate(b.begin(), b.end(), 0.)) {
-    return true;
+  if (dega == degb) {
+    return a < b;
+  } else {
+    return dega < degb;
   }
-  return a < b;
 }
 
 

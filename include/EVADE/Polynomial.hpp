@@ -12,11 +12,12 @@
  * For example `polynomial[{0,1,2}]=2.` corresponds to a term \f$ 2 x_1 x_2^2\f$ in the polynomial.
  */
 class Polynomial {
+public:
   struct KeyCompare
   {
     bool operator()(
       const std::vector<unsigned>& a,
-      const std::vector<unsigned>& b);
+      const std::vector<unsigned>& b) const;
   };
   std::map<std::vector<unsigned>, double, KeyCompare> data_;
 public:
@@ -25,7 +26,7 @@ public:
   using iterator       = decltype(data_)::iterator;       ///< Polynomial iterator.
   using const_iterator = decltype(data_)::const_iterator; ///< Const Polynomial iterator.
   double& operator[](const key_type& key);                ///< Accessor with lvalue key.
-  double& operator[](key_type&& key);                     ///<  Accessor with rvalue key.
+  double& operator[](key_type&& key);                     ///< Accessor with rvalue key.
   double& at(const key_type& key);                        ///< Accessor with bounds checking.
   iterator begin() noexcept;                              ///< Iterator to first element.
   const_iterator begin() const noexcept;                  ///< Const iterator to first element.
