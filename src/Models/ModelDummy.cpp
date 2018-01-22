@@ -26,6 +26,16 @@ const std::vector<std::string>& ModelDummy::FieldNames() {
 
 
 
+const std::vector<std::string>& ModelDummy::ParameterNames() {
+  static const std::vector<std::string> parNames{
+    "p1", "p2"
+  };
+
+  return parNames;
+}
+
+
+
 double ModelDummy::V(
     const std::vector<double>&,
     const std::vector<double>&) {

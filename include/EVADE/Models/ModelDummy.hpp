@@ -20,6 +20,12 @@ public:
   static const std::vector<std::string>& FieldNames();
 
   /**
+   * Get the names of the parameters for this model.
+   * @return vector of fieldnames
+   */
+  static const std::vector<std::string>& ParameterNames();
+
+  /**
    * Get the potential for given parameters.
    * @param  parameters the model parameters
    * @return            the potential as a polynomial
