@@ -73,11 +73,11 @@ public:
       const std::vector<std::string>& nonZeroFields) {
     auto statConds = DivergenceForNonZero(
       Model::VPoly(parameters),
-      WhichFieldsAreZero(nonZeroFields, Model::Fieldnames())
+      WhichFieldsAreZero(nonZeroFields, Model::FieldNames())
       );
 
     ScalingPolicy::ScaleSystem(statConds);
-    auto solutions = SolverPolicy::Call(statConds, Model::Fieldnames());
+    auto solutions = SolverPolicy::Call(statConds, Model::FieldNames());
     ScalingPolicy::UnscaleSolutions(solutions);
     std::set<FieldspacePoint> result;
     for (const auto& x : solutions) {

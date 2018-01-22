@@ -3,6 +3,7 @@
 
 /** @file */
 #include <vector>
+#include <string>
 
 #include "EVADE/Polynomial.hpp"
 
@@ -16,7 +17,7 @@ public:
    * Get the names of the fields for this model.
    * @return vector of fieldnames
    */
-  static std::vector<std::string> Fieldnames();
+  static const std::vector<std::string>& FieldNames();
 
   /**
    * Get the potential for given parameters.
@@ -44,7 +45,7 @@ public:
 
 ////////////////////// Non-Static member functions ////////////////////////
 private:
-  std::vector<double> parameters_;
+  std::vector<double> p_;
 
 protected:
 

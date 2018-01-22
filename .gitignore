@@ -41,4 +41,11 @@ build
 # Doxygen
 doc/html
 
-## Custom
+## Mathematica
+*.nb
+
+## Generated code
+include/EVADE/Models/*.hpp
+!include/EVADE/Models/ModelDummy.hpp
+src/Models/*.cpp
+!src/Models/ModelDummy.cpp

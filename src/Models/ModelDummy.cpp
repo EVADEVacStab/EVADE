@@ -16,10 +16,12 @@ Polynomial ModelDummy::VPoly(const std::vector<double>&) {
 
 
 
-std::vector<std::string> ModelDummy::Fieldnames() {
-  return {
-           "x0", "x1"
+const std::vector<std::string>& ModelDummy::FieldNames() {
+  static const std::vector<std::string> fieldNames {
+    "x0", "x1"
   };
+
+  return fieldNames;
 }
 
 
@@ -42,7 +44,7 @@ std::vector<double> ModelDummy::InitialVacuum(const std::vector<double>&) {
 
 ////////////////////// Non-Static member functions ////////////////////////
 
-ModelDummy::ModelDummy(const std::vector<double>& parameters) : parameters_{parameters} {}
+ModelDummy::ModelDummy(const std::vector<double>& parameters) : p_{parameters} {}
 
 
 double ModelDummy::Msq(const std::vector<double>&) const {
