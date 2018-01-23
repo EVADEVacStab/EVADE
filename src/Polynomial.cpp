@@ -45,33 +45,31 @@ Polynomial::value_type DerivateTermBy(
 
 
 
-void Polynomial::DerivateBy(size_t var) {
-  decltype(data_)derivative;
+Polynomial Polynomial::DerivateBy(size_t var) const {
+  Polynomial derivative;
+
   for (auto it = data_.begin(); it != data_.end(); ++it) {
     Polynomial::value_type dTerm = DerivateTermBy(*it, var);
     if (Approx(dTerm.second) != 0.) {
       derivative[dTerm.first] += dTerm.second;
     }
   }
-  data_.swap(derivative);
+  return derivative;
 }
 
 
 
 std::vector<Polynomial> DivergenceForNonZero(
     const Polynomial&          poly,
-    const std::vector<size_t>& zeroVariables) {
-  std::vector<bool> varIsZero(poly.begin()->first.size(), false);
-  for (size_t i : zeroVariables) {
-    varIsZero.at(i) = true;
+    const std::vector<size_t>& nonZeroVariables) {
+  std::vector<bool> varIsZero(poly.begin()->first.size(), true);
+  for (size_t i : nonZeroVariables) {
+    varIsZero.at(i) = false;
   }
   std::vector<Polynomial> result;
-  for (size_t i = 0; i != varIsZero.size(); ++i) {
-    if (!varIsZero[i]) {
-      result.emplace_back(poly);
-      result.back().DerivateBy(i);
-      result.back().SetVariablesToZero(varIsZero);
-    }
+  for (size_t i : nonZeroVariables) {
+    result.emplace_back(poly.DerivateBy(i));
+    result.back().SetVariablesToZero(varIsZero);
   }
   return result;
 }

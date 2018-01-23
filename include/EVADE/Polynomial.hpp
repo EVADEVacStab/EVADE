@@ -43,9 +43,10 @@ public:
 
   /**
    * Derivate this Polynomial by the variable var.
-   * @param var index of the variable to derivate by
+   * @param  var index of the variable to derivate by
+   * @return the derivative
    */
-  void DerivateBy(size_t var);
+  Polynomial DerivateBy(size_t var) const;
 
   /**
    * Creates a string representation of the polynomial.
