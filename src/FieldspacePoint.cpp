@@ -70,16 +70,17 @@ size_t FieldspacePoint::size() const noexcept {
 bool operator<(
     const FieldspacePoint& lhs,
     const FieldspacePoint& rhs) {
-  if (lhs.get_pot() < Approx(rhs.get_pot()).Rel(FieldspacePoint::compPotRel_).Abs(FieldspacePoint::compPotAbs_)) {
-    return true;
+  if (lhs.get_pot() == Approx(rhs.get_pot()).Rel(FieldspacePoint::compPotRel_).Abs(FieldspacePoint::compPotAbs_)) {
+    auto fieldComp = [](double a, double b) -> bool {
+                       return a > Approx(b).Rel(FieldspacePoint::compFieldRel_).Abs(FieldspacePoint::compFieldAbs_);
+                     };
+    return std::lexicographical_compare(
+      lhs.begin(), lhs.end(),
+      rhs.begin(), rhs.end(),
+      fieldComp);
+  } else {
+    return lhs.get_pot() < Approx(rhs.get_pot()).Rel(FieldspacePoint::compPotRel_).Abs(FieldspacePoint::compPotAbs_);
   }
-  auto fieldComp = [](double a, double b) -> bool {
-                     return a > Approx(b).Rel(FieldspacePoint::compFieldRel_).Abs(FieldspacePoint::compFieldAbs_);
-                   };
-  return std::lexicographical_compare(
-    lhs.begin(), lhs.end(),
-    rhs.begin(), rhs.end(),
-    fieldComp);
 }
 
 
