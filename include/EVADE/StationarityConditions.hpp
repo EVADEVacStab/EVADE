@@ -12,13 +12,14 @@ class ScalingGeneric;
 class SolverHom4ps2;
 
 /** @relates StationarityConditions
- * Checks which of the fields are set to zero.
- * @param  nonZeroFields names of the non-zero fields
- * @param  allFields     names of all fields
- * @return               lists the indices of all fields that are zero
+ * Looks for the target strings in the source vector and returns a list of indices they can be found at.
+ * @param  targets the target strings to look for
+ * @param  source  the vector of strings the returned indices refer to
+ * @return         the indices i such that source[i] is in target
  */
-std::vector<size_t> WhichFieldsAreZero(const std::vector<std::string>& nonZeroFields,
-                                       const std::vector<std::string>& allFields);
+std::vector<size_t> PositionsOfElementsIn(const std::vector<std::string>& targets,
+                                          const std::vector<std::string>& source);
+
 
 /**
  * Template class to solve the stationarity conditions of a model.
@@ -71,12 +72,22 @@ public:
       const std::vector<std::string>& nonZeroFields) {
     auto statConds = DivergenceForNonZero(
       Model::VPoly(parameters),
-      WhichFieldsAreZero(nonZeroFields, Model::FieldNames())
+      PositionsOfElementsIn(nonZeroFields, Model::FieldNames())
       );
 
+    std::vector<std::string> reducedFieldNames;
+    for (size_t i : PositionsOfElementsIn(nonZeroFields, Model::FieldNames())) {
+      reducedFieldNames.emplace_back(Model::FieldNames()[i]);
+    }
+
+
     ScalingPolicy::ScaleSystem(statConds);
-    auto solutions = SolverPolicy::Call(statConds, Model::FieldNames());
+    auto solutions = SolverPolicy::Call(statConds, reducedFieldNames);
     ScalingPolicy::UnscaleSolutions(solutions);
+    for (auto& x : solutions) {
+      ReinsertZeroFields(x, PositionsOfElementsIn(nonZeroFields, Model::FieldNames()), Model::FieldNames().size());
+    }
+
     std::set<FieldspacePoint> result;
     for (const auto& x : solutions) {
       result.emplace(x, Model::V(parameters, x));
