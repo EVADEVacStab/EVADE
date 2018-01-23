@@ -15,10 +15,10 @@ class SolverHom4ps2;
  * Checks which of the fields are set to zero.
  * @param  nonZeroFields names of the non-zero fields
  * @param  allFields     names of all fields
- * @return               the ith element is true if and only if allFields[i] does not appear in nonZeroFields
+ * @return               lists the indices of all fields that are zero
  */
-std::vector<bool> WhichFieldsAreZero(const std::vector<std::string>& nonZeroFields,
-                                     const std::vector<std::string>& allFields);
+std::vector<size_t> WhichFieldsAreZero(const std::vector<std::string>& nonZeroFields,
+                                       const std::vector<std::string>& allFields);
 
 /**
  * Template class to solve the stationarity conditions of a model.

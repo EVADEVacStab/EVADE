@@ -61,12 +61,12 @@ public:
 
 /** @relates Polynomial
  * Calculates the divergence of a polynomial with respect to all non-zero variables.
- * @param  poly      the Polynomial to derivate
- * @param  varIsZero true if the corresponding variable is zero
- * @return           a vector of derivative Polynomials
+ * @param  poly          the Polynomial to derivate
+ * @param  zeroVariables lists the indices of all variables that are zero
+ * @return               a vector of derivative Polynomials
  */
-std::vector<Polynomial> DivergenceForNonZero(const Polynomial&        poly,
-                                             const std::vector<bool>& varIsZero);
+std::vector<Polynomial> DivergenceForNonZero(const Polynomial&          poly,
+                                             const std::vector<size_t>& zeroVariables);
 
 /** @relates Polynomial
  * Checks whether the given term of a Polynomial is zero provided a list of variables that are zero.

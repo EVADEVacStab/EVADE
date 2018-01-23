@@ -7,9 +7,9 @@
 #include <iostream>
 #include <sstream>
 
-void Polynomial::SetVariablesToZero(const std::vector<bool>& zeroVars) {
+void Polynomial::SetVariablesToZero(const std::vector<bool>& varIsZero) {
   for (auto it = data_.begin(); it != data_.end(); ) {
-    if (TermIsZero(*it, zeroVars)) {
+    if (TermIsZero(*it, varIsZero)) {
       it = data_.erase(it);
     } else {
       ++it;
@@ -21,10 +21,10 @@ void Polynomial::SetVariablesToZero(const std::vector<bool>& zeroVars) {
 
 bool TermIsZero(
     const Polynomial::value_type& term,
-    const std::vector<bool>&      zeroVars) {
-  assert(zeroVars.size() == term.first.size());
-  for (size_t i = 0; i != zeroVars.size(); ++i) {
-    if (zeroVars[i] && (term.first[i] != 0)) {
+    const std::vector<bool>&      varIsZero) {
+  assert(varIsZero.size() == term.first.size());
+  for (size_t i = 0; i != varIsZero.size(); ++i) {
+    if (varIsZero[i] && (term.first[i] != 0)) {
       return true;
     }
   }
@@ -59,8 +59,12 @@ void Polynomial::DerivateBy(size_t var) {
 
 
 std::vector<Polynomial> DivergenceForNonZero(
-    const Polynomial&        poly,
-    const std::vector<bool>& varIsZero) {
+    const Polynomial&          poly,
+    const std::vector<size_t>& zeroVariables) {
+  std::vector<bool> varIsZero(poly.begin()->first.size(), false);
+  for (size_t i : zeroVariables) {
+    varIsZero.at(i) = true;
+  }
   std::vector<Polynomial> result;
   for (size_t i = 0; i != varIsZero.size(); ++i) {
     if (!varIsZero[i]) {

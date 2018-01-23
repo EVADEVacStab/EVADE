@@ -75,7 +75,7 @@ TEST_CASE("Polynomial derivatives", "[unit][polynomial]") {
   }
 
   SECTION("Divergence and set remaining fields to zero") {
-    auto divConds = DivergenceForNonZero(test, { true, false, false });
+    auto divConds = DivergenceForNonZero(test, { 0 });
 
     REQUIRE(divConds.size() == 2);
     REQUIRE(divConds[0].size() == 1);
