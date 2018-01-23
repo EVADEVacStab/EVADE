@@ -5,7 +5,7 @@
 #include <numeric>
 #include "Approx.hpp"
 
-double FieldspacePoint::compPotRel_   = 1e-10;
+double FieldspacePoint::compPotRel_   = 1e-5;
 double FieldspacePoint::compPotAbs_   = 100.;
 double FieldspacePoint::compFieldRel_ = 1e-3;
 double FieldspacePoint::compFieldAbs_ = 0.1;
@@ -67,19 +67,53 @@ size_t FieldspacePoint::size() const noexcept {
 
 
 
+bool FieldspacePoint::EqualPot(const FieldspacePoint& comp) const {
+  return Approx(pot_).Rel(compPotRel_).Abs(compPotAbs_) == comp.get_pot();
+}
+
+
+
+bool FieldspacePoint::EqualFields(const FieldspacePoint& comp) const {
+  auto fieldEqual = [](double a, double b) -> bool {
+                      return a == Approx(b).Rel(compFieldRel_).Abs(compFieldAbs_);
+                    };
+
+  return std::equal(
+    fields_.begin(), fields_.end(),
+    comp.begin(),
+    fieldEqual);
+}
+
+
+
+bool operator==(
+    const FieldspacePoint& lhs,
+    const FieldspacePoint& rhs) {
+  return lhs.EqualPot(rhs) && lhs.EqualFields(rhs);
+}
+
+
+
 bool operator<(
     const FieldspacePoint& lhs,
     const FieldspacePoint& rhs) {
-  if (lhs.get_pot() == Approx(rhs.get_pot()).Rel(FieldspacePoint::compPotRel_).Abs(FieldspacePoint::compPotAbs_)) {
-    auto fieldComp = [](double a, double b) -> bool {
-                       return a > Approx(b).Rel(FieldspacePoint::compFieldRel_).Abs(FieldspacePoint::compFieldAbs_);
-                     };
-    return std::lexicographical_compare(
-      lhs.begin(), lhs.end(),
-      rhs.begin(), rhs.end(),
-      fieldComp);
+  if (lhs != rhs) {
+    if (lhs.EqualPot(rhs)) {
+      auto fieldComp = [](double a, double b) -> bool {
+                         return a > Approx(b)
+                                    .Rel(FieldspacePoint::compFieldRel_)
+                                    .Abs(FieldspacePoint::compFieldAbs_);
+                       };
+
+      return std::lexicographical_compare(
+        lhs.begin(), lhs.end(),
+        rhs.begin(), rhs.end(),
+        fieldComp);
+    } else {
+      return lhs.pot_ < rhs.pot_;
+    }
   } else {
-    return lhs.get_pot() < Approx(rhs.get_pot()).Rel(FieldspacePoint::compPotRel_).Abs(FieldspacePoint::compPotAbs_);
+    return false;
   }
 }
 

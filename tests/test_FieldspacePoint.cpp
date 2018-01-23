@@ -29,40 +29,36 @@ TEST_CASE("Comparisons based on potential values", "[CompPot]") {
   SECTION("equal FPs are equal") {
     FieldspacePoint test2(test);
 
-    REQUIRE_FALSE(test < test2);
-    REQUIRE_FALSE(test2 < test);
+    REQUIRE(test == test2);
   }
   SECTION("slightly deeper FPs are still equal") {
     FieldspacePoint test2(testfields, -1010);
 
-    REQUIRE_FALSE(test < test2);
-    REQUIRE_FALSE(test2 < test);
+    REQUIRE(test == test2);
   }
   SECTION("way deeper FPs are deeper") {
     FieldspacePoint test2(testfields, -2e8);
 
-    REQUIRE(test2 < test);
-    REQUIRE_FALSE(test < test2);
+    REQUIRE(test > test2);
+    REQUIRE_FALSE(test == test2);
   }
   SECTION("reducing the tolerance makes slight differences relevant") {
     FieldspacePoint test2(testfields, -1010);
 
-    FieldspacePoint::set_compEps(1e-10, 5.);
-    REQUIRE(test2 < test);
-    REQUIRE_FALSE(test < test2);
+    FieldspacePoint::set_compEps(1e-5, 5.);
+    REQUIRE(test > test2);
+    REQUIRE_FALSE(test == test2);
   }
   SECTION("maximum relative tolerance makes any difference irrelevant") {
     FieldspacePoint test2(testfields, -1010);
 
     FieldspacePoint::set_compEps(2., 0.);
-    REQUIRE_FALSE(test2 < test);
-    REQUIRE_FALSE(test < test2);
+    REQUIRE(test2 == test);
     FieldspacePoint::set_compEps();
   }
 }
-
+#include <iostream>
 TEST_CASE("Comparing field values", "[CompField]") {
-  INFO("inverted lexicographical ordering");
   double          testpot = -1000;
   FieldspacePoint test({ 10., 20., 30., 40., 50. }, testpot);
 
@@ -70,47 +66,48 @@ TEST_CASE("Comparing field values", "[CompField]") {
     FieldspacePoint test2({ -10., 20., 30., 40., 50. }, testpot);
 
     REQUIRE(test < test2);
-    REQUIRE_FALSE(test2 < test);
+    REQUIRE_FALSE(test == test2);
   }
   SECTION("slightly different field value ignored") {
     FieldspacePoint test2({ 9.9, 20., 30., 40., 50. }, testpot);
 
-    REQUIRE_FALSE(test < test2);
-    REQUIRE_FALSE(test2 < test);
+    REQUIRE(test == test2);
   }
   SECTION("also works for elements other than the first") {
     FieldspacePoint test2({ 10., 20., 30., 40., 0. }, testpot);
 
     REQUIRE(test < test2);
-    REQUIRE_FALSE(test2 < test);
+    REQUIRE_FALSE(test == test2);
   }
   SECTION("lexicographical ordering, only first difference counts") {
     FieldspacePoint test2({ 10., 30., -20, -20, -20 }, testpot);
     FieldspacePoint test3({ 10., 20., -20, -20, -20 }, testpot);
 
-    REQUIRE_FALSE(test < test2);
+    REQUIRE_FALSE(test == test2);
+    REQUIRE_FALSE(test3 == test);
+    REQUIRE_FALSE(test3 == test2);
+
     REQUIRE(test2 < test);
     REQUIRE(test < test3);
-    REQUIRE_FALSE(test3 < test);
     REQUIRE(test2 < test3);
-    REQUIRE_FALSE(test3 < test2);
   }
   SECTION("changing the tolerances") {
-    FieldspacePoint test2({ 9.9, 21., 40, -20, -20 }, testpot);
+    FieldspacePoint test2({ 9.9, 21., 40., 40., 50. }, testpot);
 
-    REQUIRE_FALSE(test < test2);
-    REQUIRE(test2 < test);
+    REQUIRE(test > test2);
+    REQUIRE_FALSE(test == test2);
 
-    FieldspacePoint::set_compEps(1e-10, 100., 1e-3, 0.01);
+    FieldspacePoint::set_compEps(1e-5, 100., 1e-3, 0.01);
     REQUIRE(test < test2);
-    REQUIRE_FALSE(test2 < test);
+    REQUIRE_FALSE(test2 == test);
 
-    FieldspacePoint::set_compEps(1e-10, 100., 0.1, 0.01);
-    REQUIRE_FALSE(test < test2);
-    REQUIRE(test2 < test);
+    FieldspacePoint::set_compEps(1e-5, 100., 0.1, 0.01);
+    REQUIRE(test > test2);
+    REQUIRE_FALSE(test == test2);
 
-    FieldspacePoint::set_compEps(1e-10, 100., 2., 0.01);
-    REQUIRE_FALSE(test < test2);
-    REQUIRE_FALSE(test2 < test);
+    FieldspacePoint::set_compEps(1e-5, 100., 2., 0.01);
+    REQUIRE(test == test2);
+
+    FieldspacePoint::set_compEps();
   }
 }
