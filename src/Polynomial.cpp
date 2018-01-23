@@ -1,20 +1,28 @@
 #include "EVADE/Polynomial.hpp"
 
 #include "Approx.hpp"
-#include <cassert>
+#include <exception>
 #include <numeric>
 #include <functional>
 #include <iostream>
 #include <sstream>
 
-void Polynomial::SetVariablesToZero(const std::vector<bool>& varIsZero) {
-  for (auto it = data_.begin(); it != data_.end(); ) {
-    if (TermIsZero(*it, varIsZero)) {
-      it = data_.erase(it);
-    } else {
-      ++it;
+void Polynomial::SetOtherVariablesToZero(const std::vector<size_t>& nonZeroVariables) {
+  std::vector<bool> varIsZero(data_.begin()->first.size(), true);
+  for (size_t i : nonZeroVariables) {
+    varIsZero.at(i) = false;
+  }
+  decltype(data_)result;
+  for (auto it = data_.begin(); it != data_.end(); it++) {
+    if (!TermIsZero(*it, varIsZero)) {
+      key_type reduced_key;
+      for (size_t i : nonZeroVariables) {
+        reduced_key.emplace_back(it->first[i]);
+      }
+      result[reduced_key] += it->second;
     }
   }
+  std::swap(data_, result);
 }
 
 
@@ -22,9 +30,8 @@ void Polynomial::SetVariablesToZero(const std::vector<bool>& varIsZero) {
 bool TermIsZero(
     const Polynomial::value_type& term,
     const std::vector<bool>&      varIsZero) {
-  assert(varIsZero.size() == term.first.size());
   for (size_t i = 0; i != varIsZero.size(); ++i) {
-    if (varIsZero[i] && (term.first[i] != 0)) {
+    if (varIsZero.at(i) && (term.first.at(i) != 0)) {
       return true;
     }
   }
@@ -62,14 +69,10 @@ Polynomial Polynomial::DerivateBy(size_t var) const {
 std::vector<Polynomial> DivergenceForNonZero(
     const Polynomial&          poly,
     const std::vector<size_t>& nonZeroVariables) {
-  std::vector<bool> varIsZero(poly.begin()->first.size(), true);
-  for (size_t i : nonZeroVariables) {
-    varIsZero.at(i) = false;
-  }
   std::vector<Polynomial> result;
   for (size_t i : nonZeroVariables) {
     result.emplace_back(poly.DerivateBy(i));
-    result.back().SetVariablesToZero(varIsZero);
+    result.back().SetOtherVariablesToZero(nonZeroVariables);
   }
   return result;
 }
@@ -79,7 +82,13 @@ std::vector<Polynomial> DivergenceForNonZero(
 bool Polynomial::KeyCompare::operator()(
     const std::vector<unsigned>& a,
     const std::vector<unsigned>& b) const {
-  assert(a.size() == b.size());
+  if (a.size() != b.size()) {
+    throw std::out_of_range("Cannot add Polynomials with different variable counts (" +
+                            std::to_string(a.size()) +
+                            " vs " +
+                            std::to_string(b.size()) +
+                            ").");
+  }
 
   unsigned dega = std::accumulate(a.begin(), a.end(), static_cast<unsigned>(0));
   unsigned degb = std::accumulate(b.begin(), b.end(), static_cast<unsigned>(0));
@@ -97,18 +106,16 @@ std::string Polynomial::ToString(
     const std::vector<std::string>& varnames,
     int                             precision,
     const std::string&              exponentiator) const {
-  assert(varnames.size() == VarCount());
-
   std::ostringstream os;
   os.precision(precision);
   os << std::noshowpos << std::scientific;                                // avoid leading + signs
   for (const auto& monomial : data_) {                                    // iterate over individual terms
     if (monomial.second != 0.0) {
       os << monomial.second << std::showpos;                              // write coefficient
-      for (size_t i = 0; i < varnames.size(); ++i) {
+      for (size_t i = 0; i < monomial.first.size(); ++i) {
         if (monomial.first[i] != 0) {
           os << std::noshowpos;
-          os << "*" << varnames[i] << exponentiator << monomial.first[i]; // write variables
+          os << "*" << varnames.at(i) << exponentiator << monomial.first[i]; // write variables
           os << std::showpos;
         }
       }

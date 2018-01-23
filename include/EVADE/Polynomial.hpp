@@ -36,10 +36,13 @@ public:
   size_t VarCount() const noexcept;                       ///< Number of variables.
 
   /**
-   * Remove all terms from this Polynomial that vanish if the given variables are zero.
-   * @param  varIsZero true if the corresponding variable is zero
+   * Remove all terms from this Polynomial that vanish if the given variables
+   * are zero and reduce the dimensionality of the variable space dropping all
+   * zeroed variables.
+   * @param  nonZeroVariables lists the indices of all variables that are
+   * non-zero
    */
-  void SetVariablesToZero(const std::vector<bool>& varIsZero);
+  void SetOtherVariablesToZero(const std::vector<size_t>& nonZeroVariables);
 
   /**
    * Derivate this Polynomial by the variable var.
@@ -55,23 +58,27 @@ public:
    * @param  exponentiator the symbol to denote exponentiation
    * @return               representation of the polynomial
    */
-  std::string ToString(const std::vector<std::string>& varnames = {},
-                       int                             precision = 6,
-                       const std::string&              exponentiator = "^") const;
+  std::string ToString(
+    const std::vector<std::string>& varnames = {},
+    int                             precision = 6,
+    const std::string&              exponentiator = "^") const;
 };
 
 /** @relates Polynomial
- * Calculates the divergence of a polynomial with respect to all non-zero variables.
- * @param  poly          the Polynomial to derivate
- * @param  zeroVariables lists the indices of all variables that are zero
- * @return               a vector of derivative Polynomials
+ * Calculates the divergence of a polynomial with respect to all non-zero
+ * variables.
+ * @param  poly             the Polynomial to derivate
+ * @param  nonZeroVariables lists the indices of all variables that are non-zero
+ * @return                  a vector of derivative Polynomials
  */
-std::vector<Polynomial> DivergenceForNonZero(const Polynomial&          poly,
-                                             const std::vector<size_t>& zeroVariables);
+std::vector<Polynomial> DivergenceForNonZero(
+  const Polynomial&          poly,
+  const std::vector<size_t>& nonZeroVariables);
 
 /** @relates Polynomial
- * Checks whether the given term of a Polynomial is zero provided a list of variables that are zero.
- * Is true if and only if at least one of the zero variables has non-zero power in the term.
+ * Checks whether the given term of a Polynomial is zero provided a list of
+ * variables that are zero. Is true if and only if at least one of the zero
+ * variables has non-zero power in the term.
  * @param  term      the term to check
  * @param  varIsZero true if the corresponding variable is zero
  * @return           is the term zero
@@ -97,5 +104,7 @@ Polynomial::value_type DerivateTermBy(const Polynomial::value_type& term,
  */
 std::ostream& operator<<(std::ostream&     os,
                          const Polynomial& obj);
+
+
 
 #endif

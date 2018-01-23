@@ -20,18 +20,18 @@ TEST_CASE("Setting Polynomial variables to zero", "[unit][polynomial]") {
       test
     };
 
-    test2.SetVariablesToZero({ true, false, false });
+    test2.SetOtherVariablesToZero({ 1, 2 });
     REQUIRE(test2.size() == 2);
-    REQUIRE(test2.at({ 0, 2, 0 }) == CatchApprox(-1.));
-    REQUIRE(test2.at({ 0, 0, 1 }) == CatchApprox(4.));
+    REQUIRE(test2.at({ 2, 0 }) == CatchApprox(-1.));
+    REQUIRE(test2.at({ 0, 1 }) == CatchApprox(4.));
 
     test2 = test;
-    test2.SetVariablesToZero({ true, false, true });
+    test2.SetOtherVariablesToZero({ 1 });
     REQUIRE(test2.size() == 1);
-    REQUIRE(test2.at({ 0, 2, 0 }) == CatchApprox(-1.));
+    REQUIRE(test2.at({ 2 }) == CatchApprox(-1.));
 
     test2 = test;
-    test2.SetVariablesToZero({ true, true, true });
+    test2.SetOtherVariablesToZero({ });
     REQUIRE(test2.size() == 0);
   }
 }
@@ -109,4 +109,8 @@ TEST_CASE("Polynomial term insertions", "[unit][polynomial]") {
   pot[{ 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }] = 1.;
 
   REQUIRE(pot.size() == 20);
+
+  SECTION("Throw on incorrect size") {
+    REQUIRE_THROWS(pot[{ 1 }] = 0);
+  }
 }
