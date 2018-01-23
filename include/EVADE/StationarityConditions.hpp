@@ -11,8 +11,6 @@
 class ScalingGeneric;
 class SolverHom4ps2;
 
-#include <iostream>
-
 /** @relates StationarityConditions
  * Checks which of the fields are set to zero.
  * @param  nonZeroFields names of the non-zero fields
