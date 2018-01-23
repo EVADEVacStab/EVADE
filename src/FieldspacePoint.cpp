@@ -1,5 +1,6 @@
 #include "EVADE/FieldspacePoint.hpp"
 
+#include <exception>
 #include <ostream>
 #include <iomanip>
 #include <numeric>
@@ -89,6 +90,13 @@ bool FieldspacePoint::EqualFields(const FieldspacePoint& comp) const {
 bool operator==(
     const FieldspacePoint& lhs,
     const FieldspacePoint& rhs) {
+  if (lhs.size() != rhs.size()) {
+    throw std::out_of_range("Cannot compare FieldspacePoints of different sizes (" +
+                            std::to_string(lhs.size()) +
+                            " vs " +
+                            std::to_string(rhs.size()) +
+                            ").");
+  }
   return lhs.EqualPot(rhs) && lhs.EqualFields(rhs);
 }
 
@@ -127,4 +135,18 @@ std::ostream& operator<<(
     os << std::setw(7) << "\t" << x;
   }
   return os;
+}
+
+
+
+std::vector<double>& ReinsertZeroFields(
+    std::vector<double>&       reducedFields,
+    const std::vector<size_t>& nonZeroFields,
+    size_t                     nFields) {
+  std::vector<double> result(nFields, 0);
+  for (size_t i = 0; i != reducedFields.size(); ++i) {
+    result[nonZeroFields[i]] = reducedFields[i];
+  }
+  std::swap(result, reducedFields);
+  return reducedFields;
 }

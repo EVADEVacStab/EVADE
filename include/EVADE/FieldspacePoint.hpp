@@ -159,4 +159,17 @@ inline bool operator>=(
 
 
 
+/** @relates FieldspacePoints
+ * Reinsert previously dropped fields which are zero.
+ * @param reducedFields the non-zero Fields
+ * @param nonZeroFields the indices of the non-zero fields in the original
+ * fieldspace
+ * @param nFields       the dimensionality of the origina fieldspace
+ */
+std::vector<double>& ReinsertZeroFields(
+  std::vector<double>&       reducedFields,
+  const std::vector<size_t>& nonZeroFields,
+  size_t                     nFields);
+
+
 #endif
