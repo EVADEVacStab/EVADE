@@ -85,7 +85,7 @@ TEST_CASE("Polynomial derivatives", "[unit][polynomial]") {
 }
 
 TEST_CASE("Polynomial term insertions", "[unit][polynomial]") {
-  std::map<std::vector<unsigned>, double, Polynomial::KeyCompare> pot;
+  Polynomial pot;
 
   pot[{ 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }] = 1 / 32.;
   pot[{ 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }] = 1 / 16.;

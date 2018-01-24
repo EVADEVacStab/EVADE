@@ -12,7 +12,6 @@
  * For example `polynomial[{0,1,2}]=2.` corresponds to a term \f$ 2 x_1 x_2^2\f$ in the polynomial.
  */
 class Polynomial {
-public:
   struct KeyCompare
   {
     bool operator()(

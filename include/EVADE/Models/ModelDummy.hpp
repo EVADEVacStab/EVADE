@@ -7,6 +7,10 @@
 
 #include "EVADE/Polynomial.hpp"
 
+
+/**
+ * Dummy class showcasing the interface a model has to provide.
+ */
 class ModelDummy {
 public:
 

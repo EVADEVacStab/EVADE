@@ -115,7 +115,7 @@ public:
 std::ostream& operator<<(std::ostream&          os,
                          const FieldspacePoint& obj);
 
-/** @relates FieldspacePoints
+/** @relates FieldspacePoint
  * Canonical implementation.
  */
 inline bool operator!=(
@@ -126,7 +126,7 @@ inline bool operator!=(
 
 
 
-/** @relates FieldspacePoints
+/** @relates FieldspacePoint
  * Canonical implementation.
  */
 inline bool operator>(
@@ -137,7 +137,7 @@ inline bool operator>(
 
 
 
-/** @relates FieldspacePoints
+/** @relates FieldspacePoint
  * Canonical implementation.
  */
 inline bool operator<=(
@@ -148,7 +148,7 @@ inline bool operator<=(
 
 
 
-/** @relates FieldspacePoints
+/** @relates FieldspacePoint
  * Canonical implementation.
  */
 inline bool operator>=(
@@ -159,7 +159,7 @@ inline bool operator>=(
 
 
 
-/** @relates FieldspacePoints
+/** @relates FieldspacePoint
  * Reinsert previously dropped fields which are zero.
  * @param reducedFields the non-zero Fields
  * @param nonZeroFields the indices of the non-zero fields in the original
