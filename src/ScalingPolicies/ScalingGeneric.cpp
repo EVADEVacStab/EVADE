@@ -1,6 +1,6 @@
 #include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
 
-#include <cassert>
+#include <exception>
 #include <cmath>
 #include <algorithm>
 #include <eigen3/Eigen/Core>
@@ -8,13 +8,18 @@
 
 ScalingGeneric::ScalingGeneric() : varscale_{} {}
 
-
+#include <iostream>
 void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
-  assert(equations.size() == equations[0].begin()->first.size()); // number of variables == number of equations
-
   std::vector<Polynomial> tmpEq;
   // drop terms with zero coefficients and logtransform the remaining coefficients
   for (const auto& poly : equations) {
+    if (equations.size() != poly.begin()->first.size()) {
+      throw std::out_of_range("Can only scale system with as many equations as variabels (" +
+                              std::to_string(equations.size()) +
+                              " vs " +
+                              std::to_string(poly.begin()->first.size()) +
+                              ").");
+    }
     Polynomial tmpPoly;
     for (const auto& term : poly) {
       if (std::abs(term.second) > 0) {
