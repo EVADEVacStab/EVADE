@@ -2,6 +2,7 @@
 
 #include "EVADE/TunnelingCalculator.hpp"
 #include "EVADE/Models/ModelDummy.hpp"
+#include "EVADE/Models/MSSM.hpp"
 #include "EVADE/OptimizationPolicices/OptimizationNone.hpp"
 #include "EVADE/BouncePolicies/BounceQuartic.hpp"
 #include "EVADE/FieldspacePoint.hpp"
@@ -14,4 +15,32 @@ TEST_CASE("Calculate tunneling for Dummy", "[unit][tunneling]") {
 
   REQUIRE(test.CalculateBounce(testpoint) == CatchApprox(990.884));
   REQUIRE(test.CalculateBounce(testpoint2) == CatchApprox(990.884));
+}
+
+TEST_CASE("Calculate tunneling MSSM", "[unit][tunneling][MSSM]") {
+  std::vector<double> testpars{
+    0.36151919899999996, // GAUGE_1
+    0.63675145,          // GAUGE_2
+    1.04060771,          // GAUGE_3
+    7155.0,              // HMIX_1
+    246.21845810181637,  // HMIX_3
+    863041.0,            // HMIX_4
+    1.5232132235179132,  // HMIX_10
+    0.8309101757104086,  // YU_3_3
+    0.2319447148681335,  // YD_3_3
+    -50328892.06354008,  // MSOFT_21
+    -51196116.93645992,  // MSOFT_22
+    8743849.0,           // MSQ2_3_3
+    8743849.0,           // MSU2_3_3
+    8743849.0,           // MSD2_3_3
+    3438.306307089671,   // TU_3_3
+    1349.148564788819    // TD_3_3
+  };
+  TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(testpars);
+  FieldspacePoint testpoint1({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25374.8, 0, -25962.2, 0 }, -1.03793e+16);
+  FieldspacePoint testpoint2({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -25374.8, 0, 25962.2, 0 }, -1.03793e+16);
+
+
+  REQUIRE(test.CalculateBounce(testpoint1) == CatchApprox(3291.9397));
+  REQUIRE(test.CalculateBounce(testpoint2) == CatchApprox(3291.9397));
 }
