@@ -11,6 +11,7 @@
 
 #include "testconfig.h"
 
+#include <algorithm>
 #include <cmath>
 #include <set>
 
@@ -52,9 +53,10 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][MSSM][HOM4PS2]") {
     auto   result = statconds.SolveForFields(testpars, { "vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3" });
     size_t nsol   = result.size();
 
+    INFO("This test is numerically unreliable, but I have never seen it find fewer than 11 solutions or miss the ew-like ones.")
     REQUIRE(nsol >= 11);
-    REQUIRE(*(result.begin()) == FieldspacePoint({ 245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7));
-    REQUIRE(*(++result.begin()) == FieldspacePoint({ -245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7));
+    REQUIRE(std::find(result.begin(), result.end(), FieldspacePoint({ 245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(), result.end(), FieldspacePoint({ -245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
   }
 #endif
 #ifndef HOM4PS2DIR
