@@ -49,11 +49,9 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling][wip]")
 
 
   TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(testpars);
-  auto bounces = test.CalculateTunneling(result);
-  auto resIt   = result.begin();
-  for (size_t i = 0; i < bounces.size(); ++i) {
-    WARN(bounces[i]);
-    WARN(*(resIt++));
+  test.CalculateBounce(result);
+  for (const auto& x : result) {
+    WARN(x);
   }
 #endif
 #ifndef HOM4PS2DIR

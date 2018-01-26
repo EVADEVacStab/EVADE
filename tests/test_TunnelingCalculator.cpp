@@ -9,12 +9,14 @@
 
 TEST_CASE("Calculate tunneling for Dummy", "[unit][tunneling]") {
   TunnelingCalculator<ModelDummy, OptimizationNone, BounceQuartic> test({});
-  FieldspacePoint testpoint({ 1., 0. }, -10);
+  FieldspacePoint testpoint1({ 1., 0. }, -10);
   FieldspacePoint testpoint2({ 100., 2. }, -10000);
+  test.CalculateBounce(testpoint1);
+  test.CalculateBounce(testpoint2);
 
 
-  REQUIRE(test.CalculateBounce(testpoint) == CatchApprox(990.884));
-  REQUIRE(test.CalculateBounce(testpoint2) == CatchApprox(990.884));
+  REQUIRE(testpoint1.GetBounce() == CatchApprox(-1.));
+  REQUIRE(testpoint2.GetBounce() == CatchApprox(990.884));
 }
 
 TEST_CASE("Calculate tunneling MSSM", "[unit][tunneling][MSSM]") {
@@ -40,7 +42,10 @@ TEST_CASE("Calculate tunneling MSSM", "[unit][tunneling][MSSM]") {
   FieldspacePoint testpoint1({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25374.8, 0, -25962.2, 0 }, -1.03793e+16);
   FieldspacePoint testpoint2({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -25374.8, 0, 25962.2, 0 }, -1.03793e+16);
 
+  test.CalculateBounce(testpoint1);
+  test.CalculateBounce(testpoint2);
 
-  REQUIRE(test.CalculateBounce(testpoint1) == CatchApprox(3291.9397));
-  REQUIRE(test.CalculateBounce(testpoint2) == CatchApprox(3291.9397));
+
+  REQUIRE(testpoint1.GetBounce() == CatchApprox(3291.9397));
+  REQUIRE(testpoint2.GetBounce() == CatchApprox(3291.9397));
 }

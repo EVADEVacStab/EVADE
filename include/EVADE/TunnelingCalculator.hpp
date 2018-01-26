@@ -51,22 +51,17 @@ public:
    * @param  toPoint the target point
    * @return         the optimized bounce action
    */
-  double CalculateBounce(const FieldspacePoint& toPoint) {
-    std::vector<double> direction = ToDirection(initialVac_, toPoint);
-
-    return OptimizationPolicy::Run(direction, bounce_);
+  void CalculateBounce(FieldspacePoint& toPoint) {
+    if (toPoint < initialVac_) {
+      std::vector<double> direction = ToDirection(initialVac_, toPoint);
+      toPoint.SetBounce(OptimizationPolicy::Run(direction, bounce_));
+    }
   }
 
-  std::vector<double> CalculateTunneling(const std::vector<FieldspacePoint>& targets) {
-    std::vector<double> results;
-
-    auto it = targets.begin();
-
-    while (*it < initialVac_) {
-      results.push_back(CalculateBounce(*it));
-      ++it;
+  void CalculateBounce(std::vector<FieldspacePoint>& targets) {
+    for (FieldspacePoint& x : targets) {
+      CalculateBounce(x);
     }
-    return results;
   }
 };
 
