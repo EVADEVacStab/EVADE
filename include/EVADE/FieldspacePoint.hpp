@@ -13,8 +13,8 @@
  */
 class FieldspacePoint
 {
-  const std::vector<double> fields_;
-  const double pot_;
+  std::vector<double> fields_;
+  double pot_;
   double bounce_;
 
   static double rtolPot_;

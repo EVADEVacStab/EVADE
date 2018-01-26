@@ -16,6 +16,7 @@
 
 #include "testconfig.h"
 
+#include <algorithm>
 #include <cmath>
 #include <set>
 
@@ -50,6 +51,7 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling][wip]")
 
   TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(testpars);
   test.CalculateBounce(result);
+  std::sort(result.begin(), result.end());
   for (const auto& x : result) {
     WARN(x);
   }
