@@ -163,7 +163,13 @@ bool operator<(
         return lhs.pot_ < rhs.pot_;
       }
     } else {
-      return lhs.bounce_ < rhs.bounce_;
+      if (lhs.bounce_ < 0) {
+        return false;
+      } else if (rhs.bounce_ < 0) {
+        return true;
+      } else {
+        return lhs.bounce_ < rhs.bounce_;
+      }
     }
   } else {
     return false;

@@ -4,7 +4,7 @@
 
 #include <cmath>
 
-TEST_CASE("FieldspacePoints basic", "[basic]") {
+TEST_CASE("FieldspacePoints basic", "[unit][fspoint]") {
   FieldspacePoint test({ 10., 20., 30., 40., 50. }, -1000);
 
   SECTION("getting values") {
@@ -22,7 +22,7 @@ TEST_CASE("FieldspacePoints basic", "[basic]") {
   }
 }
 
-TEST_CASE("Comparisons based on potential values", "[CompPot]") {
+TEST_CASE("Comparing FieldspacePoints by potential values", "[unit][fspoint][approx]") {
   std::vector<double> testfields = { 10., 20., 30., 40., 50. };
   FieldspacePoint     test(testfields, -1000);
 
@@ -57,8 +57,8 @@ TEST_CASE("Comparisons based on potential values", "[CompPot]") {
     FieldspacePoint::SetTol();
   }
 }
-#include <iostream>
-TEST_CASE("Comparing field values", "[CompField]") {
+
+TEST_CASE("Comparing FieldspacePoints by field values", "[unit][fspoint][approx]") {
   double          testpot = -1000;
   FieldspacePoint test({ 10., 20., 30., 40., 50. }, testpot);
 
@@ -108,6 +108,39 @@ TEST_CASE("Comparing field values", "[CompField]") {
     FieldspacePoint::SetTol(1e-5, 100., 2., 0.01);
     REQUIRE(test == test2);
 
+    FieldspacePoint::SetTol();
+  }
+}
+
+TEST_CASE("Comparing FieldspacePoints by bounce", "[unit][fspoint][approx]") {
+  double testpot = -1000;
+
+  std::vector<double> testfields = { 10., 20., 30., 40., 50. };
+
+  FieldspacePoint test(testfields, testpot, 10);
+
+  SECTION("points with bounce first") {
+    FieldspacePoint test2(testfields, testpot);
+
+    REQUIRE(test < test2);
+  }
+
+  SECTION("ordered by bounce") {
+    FieldspacePoint test2(testfields, testpot, 100);
+    FieldspacePoint test3(testfields, testpot, 1);
+
+    REQUIRE(test < test2);
+    REQUIRE(test > test3);
+  }
+
+  SECTION("changing the tolerances") {
+    FieldspacePoint test2(testfields, testpot, 11);
+
+    REQUIRE(test < test2);
+    FieldspacePoint::SetTol(1e-5, 100., 1e-3, 0.1, 1e-3, 1.);
+    REQUIRE(test == test2);
+    FieldspacePoint::SetTol(1e-5, 100., 1e-3, 0.1, 0.1, 1e-3);
+    REQUIRE(test == test2);
     FieldspacePoint::SetTol();
   }
 }
