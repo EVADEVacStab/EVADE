@@ -22,7 +22,7 @@
 
 
 
-TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling][wip]") {
+TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
 #ifdef HOM4PS2DIR
   auto statconds = StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));
@@ -51,10 +51,20 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling][wip]")
 
   TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(testpars);
   test.CalculateBounce(result);
+  result.erase(std::remove_if(result.begin(),
+                              result.end(),
+                              [](const FieldspacePoint& x) -> bool { return x.GetBounce() < 0; }),
+               result.end());
   std::sort(result.begin(), result.end());
-  for (const auto& x : result) {
-    WARN(x);
-  }
+  REQUIRE(result.size() == 16);
+  REQUIRE(result[0] == FieldspacePoint({ 5028.61, 0, 19818.1, 0, 0, 0, 0, 0, 12806.8, 0, -13592.6, 0, 0, 0, 0, 0 },
+                                       -3.31247e+15,
+                                       249.155));
+  REQUIRE(std::find(result.begin(),
+                    result.end(),
+                    FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25374.8, 0, -25962.2, 0 },
+                                    -1.03793e+16,
+                                    3291.94)) != result.end());
 #endif
 #ifndef HOM4PS2DIR
   WARN("No default HOM4PS2 discovered, that can be used for testing. Specify the HOM4PS2_DEFAULT_DIR cmake option.");
