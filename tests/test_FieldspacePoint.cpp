@@ -9,8 +9,8 @@ TEST_CASE("FieldspacePoints basic", "[basic]") {
 
   SECTION("getting values") {
     REQUIRE(test.size() == 5);
-    REQUIRE(test.get_pot() == CatchApprox(-1000.));
-    REQUIRE(test.get_fields()[0] == CatchApprox(10.));
+    REQUIRE(test.GetPot() == CatchApprox(-1000.));
+    REQUIRE(test.GetFields()[0] == CatchApprox(10.));
   }
   SECTION("iterating") {
     std::size_t i = 0;
@@ -45,16 +45,16 @@ TEST_CASE("Comparisons based on potential values", "[CompPot]") {
   SECTION("reducing the tolerance makes slight differences relevant") {
     FieldspacePoint test2(testfields, -1010);
 
-    FieldspacePoint::set_compEps(1e-5, 5.);
+    FieldspacePoint::SetTol(1e-5, 5.);
     REQUIRE(test > test2);
     REQUIRE_FALSE(test == test2);
   }
   SECTION("maximum relative tolerance makes any difference irrelevant") {
     FieldspacePoint test2(testfields, -1010);
 
-    FieldspacePoint::set_compEps(2., 0.);
+    FieldspacePoint::SetTol(2., 0.);
     REQUIRE(test2 == test);
-    FieldspacePoint::set_compEps();
+    FieldspacePoint::SetTol();
   }
 }
 #include <iostream>
@@ -97,17 +97,17 @@ TEST_CASE("Comparing field values", "[CompField]") {
     REQUIRE(test > test2);
     REQUIRE_FALSE(test == test2);
 
-    FieldspacePoint::set_compEps(1e-5, 100., 1e-3, 0.01);
+    FieldspacePoint::SetTol(1e-5, 100., 1e-3, 0.01);
     REQUIRE(test < test2);
     REQUIRE_FALSE(test2 == test);
 
-    FieldspacePoint::set_compEps(1e-5, 100., 0.1, 0.01);
+    FieldspacePoint::SetTol(1e-5, 100., 0.1, 0.01);
     REQUIRE(test > test2);
     REQUIRE_FALSE(test == test2);
 
-    FieldspacePoint::set_compEps(1e-5, 100., 2., 0.01);
+    FieldspacePoint::SetTol(1e-5, 100., 2., 0.01);
     REQUIRE(test == test2);
 
-    FieldspacePoint::set_compEps();
+    FieldspacePoint::SetTol();
   }
 }

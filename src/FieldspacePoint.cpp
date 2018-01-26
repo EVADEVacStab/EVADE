@@ -6,46 +6,78 @@
 #include <numeric>
 #include "Approx.hpp"
 
-double FieldspacePoint::compPotRel_   = 1e-5;
-double FieldspacePoint::compPotAbs_   = 100.;
-double FieldspacePoint::compFieldRel_ = 1e-3;
-double FieldspacePoint::compFieldAbs_ = 0.1;
+double FieldspacePoint::rtolPot_ = -1;
+double FieldspacePoint::atolPot_;
+double FieldspacePoint::rtolFields_;
+double FieldspacePoint::atolFields_;
+double FieldspacePoint::rtolBounce_;
+double FieldspacePoint::atolBounce_;
 
-void FieldspacePoint::set_compEps(
-    double compPotRel,
-    double compPotAbs,
-    double compFieldRel,
-    double compFieldAbs) {
-  compPotRel_   = compPotRel;
-  compPotAbs_   = compPotAbs;
-  compFieldRel_ = compFieldRel;
-  compFieldAbs_ = compFieldAbs;
+void FieldspacePoint::SetTol(
+    double rtolPot,
+    double atolPot,
+    double rtolFields,
+    double atolFields,
+    double rtolBounce,
+    double atolBounce) {
+  rtolPot_    = rtolPot;
+  atolPot_    = atolPot;
+  rtolFields_ = rtolFields;
+  atolFields_ = atolFields;
+  rtolBounce_ = rtolBounce;
+  atolBounce_ = atolBounce;
 }
 
 
 
 FieldspacePoint::FieldspacePoint(
   const std::vector<double>& fields,
-  double                     pot) :
+  double                     pot,
+  double                     bounce) :
   fields_{fields},
-  pot_{pot}
-{}
+  pot_{pot},
+  bounce_{bounce} {
+  if (rtolPot_ < 0) {
+    SetTol();
+  }
+}
+
+
 
 FieldspacePoint::FieldspacePoint(
   std::vector<double>&& fields,
-  double                pot) :
+  double                pot,
+  double                bounce) :
   fields_{std::move(fields)},
-  pot_{pot}
-{}
+  pot_{pot},
+  bounce_{bounce} {
+  if (rtolPot_ < 0) {
+    SetTol();
+  }
+}
 
-double FieldspacePoint::get_pot() const noexcept {
+
+
+double FieldspacePoint::GetPot() const noexcept {
   return pot_;
 }
 
 
 
-const std::vector<double>& FieldspacePoint::get_fields() const noexcept {
+const std::vector<double>& FieldspacePoint::GetFields() const noexcept {
   return fields_;
+}
+
+
+
+double FieldspacePoint::GetBounce() const noexcept {
+  return bounce_;
+}
+
+
+
+void FieldspacePoint::SetBounce(double value) noexcept {
+  bounce_ = value;
 }
 
 
@@ -69,20 +101,29 @@ size_t FieldspacePoint::size() const noexcept {
 
 
 bool FieldspacePoint::EqualPot(const FieldspacePoint& comp) const {
-  return Approx(pot_).Rel(compPotRel_).Abs(compPotAbs_) == comp.get_pot();
+  return Approx(pot_).Rel(rtolPot_).Abs(atolPot_) == comp.pot_;
 }
 
 
 
 bool FieldspacePoint::EqualFields(const FieldspacePoint& comp) const {
   auto fieldEqual = [](double a, double b) -> bool {
-                      return a == Approx(b).Rel(compFieldRel_).Abs(compFieldAbs_);
+                      return a == Approx(b).Rel(rtolFields_).Abs(atolFields_);
                     };
 
   return std::equal(
     fields_.begin(), fields_.end(),
     comp.begin(),
     fieldEqual);
+}
+
+
+
+bool FieldspacePoint::EqualBounce(const FieldspacePoint& comp) const {
+  if ((bounce_ < 0) && (comp.bounce_ < 0)) {
+    return true;
+  }
+  return Approx(bounce_).Rel(rtolBounce_).Abs(atolBounce_) == comp.bounce_;
 }
 
 
@@ -97,7 +138,7 @@ bool operator==(
                             std::to_string(rhs.size()) +
                             ").");
   }
-  return lhs.EqualPot(rhs) && lhs.EqualFields(rhs);
+  return lhs.EqualPot(rhs) && lhs.EqualFields(rhs) && lhs.EqualBounce(rhs);
 }
 
 
@@ -106,19 +147,23 @@ bool operator<(
     const FieldspacePoint& lhs,
     const FieldspacePoint& rhs) {
   if (lhs != rhs) {
-    if (lhs.EqualPot(rhs)) {
-      auto fieldComp = [](double a, double b) -> bool {
-                         return a > Approx(b)
-                                    .Rel(FieldspacePoint::compFieldRel_)
-                                    .Abs(FieldspacePoint::compFieldAbs_);
-                       };
+    if (lhs.EqualBounce(rhs)) {
+      if (lhs.EqualPot(rhs)) {
+        auto fieldComp = [](double a, double b) -> bool {
+                           return a > Approx(b)
+                                      .Rel(FieldspacePoint::rtolFields_)
+                                      .Abs(FieldspacePoint::atolFields_);
+                         };
 
-      return std::lexicographical_compare(
-        lhs.begin(), lhs.end(),
-        rhs.begin(), rhs.end(),
-        fieldComp);
+        return std::lexicographical_compare(
+          lhs.begin(), lhs.end(),
+          rhs.begin(), rhs.end(),
+          fieldComp);
+      } else {
+        return lhs.pot_ < rhs.pot_;
+      }
     } else {
-      return lhs.pot_ < rhs.pot_;
+      return lhs.bounce_ < rhs.bounce_;
     }
   } else {
     return false;
@@ -130,7 +175,7 @@ bool operator<(
 std::ostream& operator<<(
     std::ostream&          os,
     const FieldspacePoint& obj) {
-  os << std::setw(7) << obj.get_pot();
+  os << std::setw(7) << obj.GetBounce() << "\t" << obj.GetPot();
   for (auto x : obj) {
     os << std::setw(7) << "\t" << x;
   }

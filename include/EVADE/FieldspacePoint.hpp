@@ -8,38 +8,45 @@
 
 /**
  * A utility class containing a vector of fields with a corresponding value of
- * the potential at that point. This defines an operator< which orders them by V
- * first, the fields second and includes a check for approximate equality. This
- * way FieldspacePoints can be put into an std::set wich eliminates duplicates
- * (in the physical sense) and sorts them deepest first.
+ * the potential at that point. This defines comparison operators which order
+ * them and check for approximate equality.
  */
 class FieldspacePoint
 {
   const std::vector<double> fields_;
   const double pot_;
+  double bounce_;
 
-  static double compPotRel_;
-  static double compPotAbs_;
-  static double compFieldRel_;
-  static double compFieldAbs_;
+  static double rtolPot_;
+  static double atolPot_;
+  static double rtolFields_;
+  static double atolFields_;
+  static double rtolBounce_;
+  static double atolBounce_;
+
 
   bool EqualPot(const FieldspacePoint& comp) const;
   bool EqualFields(const FieldspacePoint& comp) const;
+  bool EqualBounce(const FieldspacePoint& comp) const;
 
 public:
 
   /**
    * Compares two fieldspace points. Uses Approx for the comparisons with the
-   * tolerances given by set_compEps().
+   * tolerances given by SetTol().
    */
   friend bool operator==(const FieldspacePoint& lhs,
                          const FieldspacePoint& rhs);
 
   /**
-   * Compares two fieldspace points. Uses Approx for the comparisons and sorts
-   * by the value of the potential first and inverted lexicographically by the
-   * field values second. This imposes a strict deepest potential value and
-   * positive field values first ordering.
+   * Compares two fieldspace points.
+   * First checks for approximate equality (operator==()) and then sorts by:
+   *   1. the bounce, lowest first (if a bounce is present)
+   *   2. the potential, lowest first
+   *   3. the field values, inverted lexicographically (i.e.
+   *   {1.,0.,-1.} before {-1.,0.,1.})
+   * This imposes a strict ordering with the physically most interesting points
+   * first.
    */
   friend bool operator<(const FieldspacePoint& lhs,
                         const FieldspacePoint& rhs);
@@ -51,7 +58,8 @@ public:
    */
   explicit FieldspacePoint(
     const std::vector<double>& fields,
-    double                     pot);
+    double                     pot,
+    double                     bounce = -1.);
 
   /**
    * Constructs a FieldspacePoint.
@@ -60,19 +68,32 @@ public:
    */
   explicit FieldspacePoint(
     std::vector<double>&& fields,
-    double                pot);
+    double                pot,
+    double                bounce = -1.);
 
   /**
    * Get the value of the potential.
    * @return value at this FieldspacePoint
    */
-  double get_pot() const noexcept;
+  double GetPot() const noexcept;
 
   /**
    * Get the fields.
-   * @return field values for this FieldspacePoint.
+   * @return field values for this FieldspacePoint
    */
-  const std::vector<double>& get_fields() const noexcept;
+  const std::vector<double>& GetFields() const noexcept;
+
+  /**
+   * Get the bounce.
+   * @return bounce for this FieldspacePoint
+   */
+  double GetBounce() const noexcept;
+
+  /**
+   * Set the bounce.
+   * @param value bounce for this FieldspacePoint
+   */
+  void SetBounce(double value) noexcept;
 
   /**
    * Allow iteration over the field values.
@@ -94,15 +115,19 @@ public:
 
   /**
    * Set the tolerances used in the Approx comparison of FieldspacePoints.
-   * @param compPotRel   relative tolerance for comparisons of potential values
-   * @param compPotAbs   absolute tolerance for comparisons of potential values
-   * @param compFieldRel relative tolerance for comparisons of field values
-   * @param compFieldAbs absolute tolerance for comparisons of field values
+   * @param rtolPot   relative tolerance for comparisons of potential values
+   * @param atolPot   absolute tolerance for comparisons of potential values
+   * @param rtolFields relative tolerance for comparisons of field values
+   * @param atolFields absolute tolerance for comparisons of field values
+   * @param rtolBounce relative tolerance for comparisons of bounce values
+   * @param atolBounce absolute tolerance for comparisons of bounce values
    */
-  static void set_compEps(double compPotRel = 1e-5,
-                          double compPotAbs = 100.,
-                          double compFieldRel = 1e-3,
-                          double compFieldAbs = 0.1);
+  static void SetTol(double rtolPot = 1e-5,
+                     double atolPot = 100.,
+                     double rtolFields = 1e-3,
+                     double atolFields = 0.1,
+                     double rtolBounce = 1e-3,
+                     double atolBounce = 0.1);
 };
 
 /** @relates FieldspacePoint
@@ -116,7 +141,7 @@ std::ostream& operator<<(std::ostream&          os,
                          const FieldspacePoint& obj);
 
 /** @relates FieldspacePoint
- * Canonical implementation.
+ * Canonical implementation in terms of operator==().
  */
 inline bool operator!=(
     const FieldspacePoint& lhs,
@@ -127,7 +152,7 @@ inline bool operator!=(
 
 
 /** @relates FieldspacePoint
- * Canonical implementation.
+ * Canonical implementation in terms of operator<().
  */
 inline bool operator>(
     const FieldspacePoint& lhs,
@@ -138,18 +163,18 @@ inline bool operator>(
 
 
 /** @relates FieldspacePoint
- * Canonical implementation.
+ * Canonical implementation in terms of operator<().
  */
 inline bool operator<=(
     const FieldspacePoint& lhs,
     const FieldspacePoint& rhs) {
-  return !(lhs > rhs);
+  return !(rhs < lhs);
 }
 
 
 
 /** @relates FieldspacePoint
- * Canonical implementation.
+ * Canonical implementation in terms of operator<().
  */
 inline bool operator>=(
     const FieldspacePoint& lhs,
