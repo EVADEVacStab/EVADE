@@ -2,7 +2,6 @@
 #define STATIONARITYCONDITIONS_H
 /** @file */
 #include <string>
-#include <set>
 #include <vector>
 
 #include "FieldspacePoint.hpp"
@@ -19,6 +18,7 @@ class SolverHom4ps2;
  */
 std::vector<size_t> PositionsOfElementsIn(const std::vector<std::string>& targets,
                                           const std::vector<std::string>& source);
+
 
 
 /**
@@ -65,9 +65,9 @@ public:
    * Solve the stationarity conditions for given parameters and a set of fields to consider.
    * @param  parameters    parameter point, passed to the model member functions
    * @param  nonZeroFields names of the fields to consider, passed to Model::StatCondsForFields
-   * @return               a set of FieldspacePoint instances containing the real solutions of the stationarity conditions unique and ordered
+   * @return               a vector of FieldspacePoint instances containing the real solutions of the stationarity conditions
    */
-  std::set<FieldspacePoint> SolveForFields(
+  std::vector<FieldspacePoint> SolveForFields(
       const std::vector<double>&      parameters,
       const std::vector<std::string>& nonZeroFields) {
     auto statConds = DivergenceForNonZero(
@@ -88,9 +88,9 @@ public:
       ReinsertZeroFields(x, PositionsOfElementsIn(nonZeroFields, Model::FieldNames()), Model::FieldNames().size());
     }
 
-    std::set<FieldspacePoint> result;
+    std::vector<FieldspacePoint> result;
     for (const auto& x : solutions) {
-      result.emplace(x, Model::V(parameters, x));
+      result.emplace_back(x, Model::V(parameters, x));
     }
     return result;
   }

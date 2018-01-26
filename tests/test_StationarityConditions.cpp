@@ -15,7 +15,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <set>
 
 TEST_CASE("Dummy no scaling", "[DummyNoScale]") {
 #ifdef HOM4PS2DIR
@@ -26,12 +25,15 @@ TEST_CASE("Dummy no scaling", "[DummyNoScale]") {
   size_t nsol   = result.size();
 
   SECTION("checking contained fieldspace points") {
-    result.emplace(std::vector<double> { -2. / 3., -2. / 3. }, -1000.);
-    REQUIRE(nsol == result.size());
-    result.emplace(std::vector<double> { 0., 0. }, -1000.);
-    REQUIRE(nsol == result.size());
-    result.emplace(std::vector<double> { 1., 1. }, 0.);
-    REQUIRE(nsol == result.size() - 1);
+    REQUIRE(result.size() == 2);
+    INFO(result[0]);
+    INFO(result[1]);
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ -2. / 3., -2. / 3. }, -1000.)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 0., 0. }, -1000.)) != result.end());
   }
 #endif
 #ifndef HOM4PS2DIR
@@ -49,12 +51,15 @@ TEST_CASE("Dummy generic scaling", "[DummyGenScale]") {
   size_t nsol   = result.size();
 
   SECTION("checking contained fieldspace points") {
-    result.emplace(std::vector<double> { -2. / 3., -2. / 3. }, -1000.);
-    REQUIRE(nsol == result.size());
-    result.emplace(std::vector<double> { 0., 0. }, -1000.);
-    REQUIRE(nsol == result.size());
-    result.emplace(std::vector<double> { 1., 1. }, 0.);
-    REQUIRE(nsol == result.size() - 1);
+    REQUIRE(result.size() == 2);
+    INFO(result[0]);
+    INFO(result[1]);
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ -2. / 3., -2. / 3. }, -1000.)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 0., 0. }, -1000.)) != result.end());
   }
 #endif
 #ifndef HOM4PS2DIR
@@ -92,9 +97,15 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][MSSM][HOM4PS2]") {
 
 
     REQUIRE(nsol == 3);
-    REQUIRE(*(result.begin()) == FieldspacePoint({ 245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7));
-    REQUIRE(*(++result.begin()) == FieldspacePoint({ -245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7));
-    REQUIRE(*(--result.end()) == FieldspacePoint({ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0));
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ -245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0)) != result.end());
   }
 
   SECTION("With squark vevs") {
@@ -103,8 +114,15 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][MSSM][HOM4PS2]") {
 
     INFO("This test is numerically unreliable, but I have never seen it find fewer than 11 solutions or miss the ew-like ones.")
     REQUIRE(nsol >= 11);
-    REQUIRE(std::find(result.begin(), result.end(), FieldspacePoint({ 245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
-    REQUIRE(std::find(result.begin(), result.end(), FieldspacePoint({ -245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ -245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0)) != result.end());
   }
 #endif
 #ifndef HOM4PS2DIR
@@ -143,9 +161,15 @@ TEST_CASE("MSSM statconds generic scaling", "[unit][MSSM][statconds][HOM4PS2][gs
     size_t nsol   = result.size();
 
     REQUIRE(nsol == 3);
-    REQUIRE(*(result.begin()) == FieldspacePoint({ 245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7));
-    REQUIRE(*(++result.begin()) == FieldspacePoint({ -245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7));
-    REQUIRE(*(--result.end()) == FieldspacePoint({ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0));
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ -245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0)) != result.end());
   }
 
   SECTION("With squark vevs") {
@@ -153,8 +177,21 @@ TEST_CASE("MSSM statconds generic scaling", "[unit][MSSM][statconds][HOM4PS2][gs
     size_t nsol   = result.size();
 
     REQUIRE(nsol == 27);
-    REQUIRE(*(result.begin()) == FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25374.8, 0, -25962.2, 0 }, -1.03793e+16));
-    REQUIRE(*(++result.begin()) == FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -25374.8, 0, 25962.2, 0 }, -1.03793e+16));
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ -245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25374.8, 0, -25962.2, 0 }, -1.03793e+16)) != result.end());
+    REQUIRE(std::find(result.begin(),
+                      result.end(),
+                      FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -25374.8, 0, 25962.2, 0 }, -1.03793e+16)) != result.end());
   }
 #endif
 #ifndef HOM4PS2DIR
@@ -191,13 +228,10 @@ TEST_CASE("MSSM with and without gscaling", "[functional][MSSM][gscaling][statco
 
   auto resScalingNone    = noScale.SolveForFields(testpars, { "vhur0", "vhdr0", "vdlr3", "vdrr3" });
   auto resScalingGeneric = withScale.SolveForFields(testpars, { "vhur0", "vhdr0", "vdlr3", "vdrr3" });
-  auto resMerged{
-    resScalingGeneric
-  };
 
-  resMerged.insert(resScalingNone.begin(), resScalingNone.end());
-
-  REQUIRE(resMerged.size() == resScalingGeneric.size());
+  for (const auto& x : resScalingNone) {
+    REQUIRE(std::find(resScalingGeneric.begin(), resScalingGeneric.end(), x) != resScalingGeneric.end());
+  }
 #endif
 #ifndef HOM4PS2DIR
   WARN("No default HOM4PS2 discovered, that can be used for testing. Specify the HOM4PS2_DEFAULT_DIR cmake option.");

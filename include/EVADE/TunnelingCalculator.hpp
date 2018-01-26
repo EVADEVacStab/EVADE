@@ -2,7 +2,6 @@
 #define TUNNELING_BASE_H
 /** @file */
 #include <vector>
-#include <set>
 
 #include "EVADE/FieldspacePoint.hpp"
 
@@ -58,7 +57,7 @@ public:
     return OptimizationPolicy::Run(direction, bounce_);
   }
 
-  std::vector<double> CalculateTunneling(const std::set<FieldspacePoint>& targets) {
+  std::vector<double> CalculateTunneling(const std::vector<FieldspacePoint>& targets) {
     std::vector<double> results;
 
     auto it = targets.begin();
