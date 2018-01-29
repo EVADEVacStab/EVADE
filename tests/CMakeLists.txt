@@ -11,6 +11,8 @@ else()
 endif()
 
 set(PARSE_CATCH_TESTS_ADD_TO_CONFIGURE_DEPENDS ON)
+set(TESTDIR ${CMAKE_CURRENT_SOURCE_DIR})
+
 configure_file(testconfig.h.in testconfig.h)
 file(GLOB SOURCE_FILES "*.cpp")
 add_executable(tests ${SOURCE_FILES})

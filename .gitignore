@@ -51,4 +51,5 @@ src/Models/*.cpp
 !src/Models/ModelDummy.cpp
 
 ## HOM4PS2
-tools/HOM4PS2
+tools/*
+!tools/Mathematica/GenerateModel.m
