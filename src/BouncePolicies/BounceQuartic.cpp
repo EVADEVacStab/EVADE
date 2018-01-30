@@ -2,7 +2,7 @@
 
 static constexpr double pi = 3.141592653589793238462643383279502884197169399375105820974944592307816406286;
 
-#include <cassert>
+#include <stdexcept>
 #include <cmath>
 
 double QuarticBounce(
@@ -12,9 +12,15 @@ double QuarticBounce(
   if (A < 0) {
     A = std::abs(A);
   }
-  assert(msq > 0);
-  assert(lam > 0);
-  assert(msq < A * A / 4. / lam);
+  if (msq < 0) {
+    throw std::runtime_error("No Minimum at initial point.");
+  }
+  if (lam < 0) {
+    throw std::runtime_error("Unbounded.");
+  }
+  if (msq > A * A / 4. / lam) {
+    return -3;
+  }
 
   using std::pow;
   static constexpr double al_1 = 13.832;
