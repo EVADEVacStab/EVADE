@@ -22,8 +22,8 @@ set(CMAKE_CXX_FLAGS_RELEASE
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-add_subdirectory(src)
-
+add_subdirectory(src/lib)
+add_subdirectory(src/bin)
 add_subdirectory(tests)
 
 find_package(Doxygen REQUIRED dot)
