@@ -2,15 +2,14 @@
 
 #include "EVADE/StationarityConditions.hpp"
 #include "EVADE/TunnelingCalculator.hpp"
+#include "EVADE/ParameterReader.hpp"
+#include "EVADE/StabilityOutput.hpp"
+
 
 #include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
-#include "EVADE/ScalingPolicies/ScalingNone.hpp"
-
 #include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
-
 #include "EVADE/OptimizationPolicices/OptimizationNone.hpp"
 #include "EVADE/BouncePolicies/BounceQuartic.hpp"
-
 
 #include "EVADE/Models/MSSM.hpp"
 
@@ -18,7 +17,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <set>
 
 
 
@@ -65,6 +63,48 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
                     FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25374.8, 0, -25962.2, 0 },
                                     -1.03793e+16,
                                     3291.94)) != result.end());
+#endif
+#ifndef HOM4PS2DIR
+  WARN("No default HOM4PS2 discovered, that can be used for testing. Specify the HOM4PS2_DEFAULT_DIR cmake option.");
+  REQUIRE(true);
+#endif
+}
+
+
+TEST_CASE("MSSM full testpoints", "[functional][mssm][hom4ps2][gscaling][reader][writer]") {
+#ifdef HOM4PS2DIR
+  auto reader    = ParameterReader(TESTDIR + std::string("/testdata.in"), 16);
+  auto statconds = StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2>
+                     (SolverHom4ps2(HOM4PS2DIR));
+  auto                writer = StabilityOutput("test.out", MSSM::FieldNames());
+  std::vector<double> testpars;
+  std::string         pointID;
+
+  while (reader.GetPoint(pointID, testpars)) {
+    auto   result = statconds.SolveForFields(testpars, { "vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3" });
+    size_t nsol   = result.size();
+    {
+      INFO("EW vacuum + trivial vacuum have to exist");
+      REQUIRE(result.size() >= 2);
+    }
+    TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(testpars);
+    {
+      INFO("calculating bounce and writing result");
+      REQUIRE_NOTHROW(test.CalculateBounce(result));
+      REQUIRE_NOTHROW(writer.Write(pointID, result));
+    }
+    WARN(pointID);
+    result.erase(std::remove_if(result.begin(),
+                                result.end(),
+                                [](const FieldspacePoint& x) -> bool { return x.GetBounce() < 0; }),
+                 result.end());
+    std::sort(result.begin(), result.end());
+
+    {
+      INFO("checking validity of result");
+      REQUIRE(result.size() > 0);
+    }
+  }
 #endif
 #ifndef HOM4PS2DIR
   WARN("No default HOM4PS2 discovered, that can be used for testing. Specify the HOM4PS2_DEFAULT_DIR cmake option.");

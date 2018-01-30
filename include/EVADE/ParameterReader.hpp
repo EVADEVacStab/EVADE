@@ -1,5 +1,5 @@
-#ifndef EVADE_POINTREADER_H
-#define EVADE_POINTREADER_H
+#ifndef EVADE_PARAMETERREADER_H
+#define EVADE_PARAMETERREADER_H
 
 #include <string>
 #include <vector>
