@@ -5,6 +5,7 @@
 
 #include <vector>
 #include <iosfwd>
+#include <string>
 
 /**
  * A utility class containing a vector of fields with a corresponding value of
@@ -128,6 +129,12 @@ public:
                      double atolFields = 0.1,
                      double rtolBounce = 1e-3,
                      double atolBounce = 0.1);
+
+  std::string ToString(
+    bool               printLabels = true,
+    bool               showInvalidBounces = true,
+    int                precision = 6,
+    const std::string& seperator = ", ") const;
 };
 
 /** @relates FieldspacePoint

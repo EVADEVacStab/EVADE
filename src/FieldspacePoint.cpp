@@ -4,6 +4,8 @@
 #include <ostream>
 #include <iomanip>
 #include <numeric>
+#include <sstream>
+
 #include "Approx.hpp"
 
 double FieldspacePoint::rtolPot_ = -1;
@@ -178,13 +180,44 @@ bool operator<(
 
 
 
+std::string FieldspacePoint::ToString(
+    bool               printLabels,
+    bool               showInvalidBounces,
+    int                precision,
+    const std::string& seperator) const {
+  std::stringstream ss;
+  ss.precision(precision);
+  if (showInvalidBounces || (bounce_ > 0)) {
+    if (printLabels) {
+      ss << "B: ";
+    }
+    ss << bounce_ << seperator;
+  }
+  if (printLabels) {
+    ss << "V: ";
+  }
+  ss << pot_ << seperator;
+  if (printLabels) {
+    ss << std::endl << "fields: {";
+  }
+  for (auto x : fields_) {
+    ss << x << seperator;
+  }
+  if (printLabels) {
+    for (size_t i = 0; i != seperator.size(); ++i) {
+      ss << "\b";
+    }
+    ss << "}";
+  }
+  return ss.str();
+}
+
+
+
 std::ostream& operator<<(
     std::ostream&          os,
     const FieldspacePoint& obj) {
-  os << std::setw(7) << obj.GetBounce() << "\t" << obj.GetPot();
-  for (auto x : obj) {
-    os << std::setw(7) << "\t" << x;
-  }
+  os << obj.ToString();
   return os;
 }
 
