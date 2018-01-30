@@ -55,7 +55,9 @@ int main(
   while (reader.GetPoint(pointID, pars)) {
     auto result = statconds.SolveForFields(pars, { "vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3" });
     TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(pars);
-    test.CalculateBounce(result);
+    for (auto& x : result) {
+      test.CalculateBounce(x);
+    }
     writer.Write(pointID, result);
   }
 }

@@ -47,7 +47,8 @@ public:
   /**
    * Calculates the bounce according to BouncePolicy and OptimizationPolicy.
    * Calls OptimizationPolicy::Run with the direction from the initial vacuuum
-   * to the target point and the BouncePolicy object as arguments.
+   * to the target point and the BouncePolicy object as arguments. If the
+   * argument is the initial vacuum its bounce value is instead set to the -2.
    * @param  toPoint the target point
    * @return         the optimized bounce action
    */
@@ -57,12 +58,6 @@ public:
     } else if (toPoint.GetPot() < initialVac_.GetPot()) {
       std::vector<double> direction = ToDirection(initialVac_, toPoint);
       toPoint.SetBounce(OptimizationPolicy::Run(direction, bounce_));
-    }
-  }
-
-  void CalculateBounce(std::vector<FieldspacePoint>& targets) {
-    for (FieldspacePoint& x : targets) {
-      CalculateBounce(x);
     }
   }
 };

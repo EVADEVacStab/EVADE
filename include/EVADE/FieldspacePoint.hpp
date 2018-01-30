@@ -46,6 +46,7 @@ public:
    *   2. the potential, lowest first
    *   3. the field values, inverted lexicographically (i.e.
    *   {1.,0.,-1.} before {-1.,0.,1.})
+   *
    * This imposes a strict ordering with the physically most interesting points
    * first.
    */
@@ -56,6 +57,7 @@ public:
    * Constructs a FieldspacePoint.
    * @param  fields field values
    * @param  pot    corresponding value of the potential
+   * @param  bounce the value of the bounce action when tunneling to this FieldspacePoint
    */
   explicit FieldspacePoint(
     const std::vector<double>& fields,
@@ -66,6 +68,7 @@ public:
    * Constructs a FieldspacePoint.
    * @param  fields field values
    * @param  pot    corresponding value of the potential
+   * @param  bounce the value of the bounce action when tunneling to this FieldspacePoint
    */
   explicit FieldspacePoint(
     std::vector<double>&& fields,
@@ -130,6 +133,16 @@ public:
                      double rtolBounce = 1e-3,
                      double atolBounce = 0.1);
 
+
+  /**
+   * Converts a FieldspacePoint into a string.
+   * Includes the bounce (if present), potential value and field vector.
+   * @param  printLabels        If true, formats the output with labels and braces around the field vector, else, simply outputs the values.
+   * @param  showInvalidBounces Include the value of the bounce even if it is negative. Negative values are reserved for status information.
+   * @param  precision          The floating point precision to use.
+   * @param  seperator          The seperator betweent the individual values.
+   * @return                    A string representation of the FieldspacePoint.
+   */
   std::string ToString(
     bool               printLabels = true,
     bool               showInvalidBounces = true,
@@ -139,7 +152,7 @@ public:
 
 /** @relates FieldspacePoint
  * Stream operator to print a FieldspacePoint.
- * Prints the potential value first and the fields second all seperated by tabs.
+ * Uses the default formatted FieldspacePoint::ToString().
  * @param os  the output stream
  * @param obj the FieldspacePoint to print
  * @return    the output stream

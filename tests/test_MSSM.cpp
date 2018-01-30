@@ -48,7 +48,10 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
 
 
   TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(testpars);
-  test.CalculateBounce(result);
+
+  for (auto& x : result) {
+    REQUIRE_NOTHROW(test.CalculateBounce(x));
+  }
   result.erase(std::remove_if(result.begin(),
                               result.end(),
                               [](const FieldspacePoint& x) -> bool { return x.GetBounce() < 0; }),
@@ -90,7 +93,9 @@ TEST_CASE("MSSM full testpoints", "[functional][mssm][hom4ps2][gscaling][reader]
     TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(testpars);
     {
       INFO("calculating bounce and writing result");
-      REQUIRE_NOTHROW(test.CalculateBounce(result));
+      for (auto& x : result) {
+        REQUIRE_NOTHROW(test.CalculateBounce(x));
+      }
       REQUIRE_NOTHROW(writer.Write(pointID, result));
     }
     WARN(pointID);
