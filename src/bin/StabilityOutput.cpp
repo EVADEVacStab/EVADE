@@ -1,4 +1,4 @@
-#include "EVADE/StabilityOutput.hpp"
+#include "StabilityOutput.hpp"
 
 #include <algorithm>
 #include <exception>

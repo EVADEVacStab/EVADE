@@ -4,7 +4,7 @@ STRIP_FROM_PATH        = @PROJECT_SOURCE_DIR@ \
                          @PROJECT_BINARY_DIR@
 INPUT                  = @doxygen_input@
 FILE_PATTERNS          = *.hpp *.cpp
-EXCLUDE				         = @PROJECT_SOURCE_DIR@/tests/catch.hpp
+EXCLUDE				         = @PROJECT_SOURCE_DIR@/tests/catch.hpp @PROJECT_SOURCE_DIR@/src/bin/cxxopts.hpp
 RECURSIVE              = YES
 HAVE_DOT							 = YES
 DOT_MULTI_TARGETS			 = YES

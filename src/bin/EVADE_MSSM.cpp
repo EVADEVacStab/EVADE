@@ -1,8 +1,5 @@
 #include "EVADE/StationarityConditions.hpp"
 #include "EVADE/TunnelingCalculator.hpp"
-#include "EVADE/ParameterReader.hpp"
-#include "EVADE/StabilityOutput.hpp"
-
 
 #include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
 #include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
@@ -11,7 +8,12 @@
 
 #include "EVADE/Models/MSSM.hpp"
 
-#include "../tools/cxxopts/include/cxxopts.hpp"
+#include "ParameterReader.hpp"
+#include "StabilityOutput.hpp"
+
+
+
+#include "cxxopts.hpp"
 
 int main(
     int  argc,

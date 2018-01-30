@@ -15,10 +15,10 @@ set(TESTDIR ${CMAKE_CURRENT_SOURCE_DIR})
 
 configure_file(testconfig.h.in testconfig.h)
 file(GLOB SOURCE_FILES "*.cpp")
-add_executable(tests ${SOURCE_FILES} 
+add_executable(tests ${SOURCE_FILES}
 		${CMAKE_SOURCE_DIR}/src/bin/ParameterReader.cpp
     ${CMAKE_SOURCE_DIR}/src/bin/StabilityOutput.cpp)
-target_include_directories(tests PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
+target_include_directories(tests PUBLIC ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_SOURCE_DIR}/src/bin/)
 target_link_libraries(tests Catch ${PROJECT_NAME})
 include(ParseAndAddCatchTests)
 ParseAndAddCatchTests(tests)

@@ -1,6 +1,6 @@
 #include "catch.hpp"
 
-#include "EVADE/ParameterReader.hpp"
+#include "ParameterReader.hpp"
 
 #include "testconfig.h"
 

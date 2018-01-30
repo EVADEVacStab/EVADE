@@ -2,8 +2,8 @@
 
 #include "EVADE/StationarityConditions.hpp"
 #include "EVADE/TunnelingCalculator.hpp"
-#include "EVADE/ParameterReader.hpp"
-#include "EVADE/StabilityOutput.hpp"
+#include "ParameterReader.hpp"
+#include "StabilityOutput.hpp"
 
 
 #include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
