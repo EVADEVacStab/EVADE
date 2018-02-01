@@ -36,7 +36,7 @@
 .tag*
 
 # CMake
-build
+build*
 
 # Doxygen
 doc/html
