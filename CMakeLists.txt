@@ -16,18 +16,21 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 	set(CMAKE_BUILD_TYPE "${default_build_type}" CACHE STRING "Choose the type of build." FORCE)
 endif()
 set(CMAKE_CXX_FLAGS_DEBUG
-	"${CMAKE_CXX_FLAGS_DEBUG} -pedantic -Wall -Wextra -Wmissing-declarations -Wmissing-include-dirs -Wshadow -Wuseless-cast")
+	"${CMAKE_CXX_FLAGS_DEBUG} -pedantic -Wall -Wextra -Wmissing-declarations -Wmissing-include-dirs -Wshadow")
 set(CMAKE_CXX_FLAGS_RELEASE
 	"${CMAKE_CXX_FLAGS_RELEASE} -pedantic -Wall -Wextra -Werror")
 
+
+
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-add_subdirectory(src/lib)
-add_subdirectory(src/bin)
-add_subdirectory(tests)
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/tools/cmake")
+
+find_package(Config++ REQUIRED)
 find_package(Doxygen REQUIRED dot)
-find_program(HOM4PS2 hom4ps2 PATHS ${HOM4PS2_DEFAULT_PATH} )
+find_program(HOM4PS2 hom4ps2 PATHS ${HOM4PS2_DEFAULT_PATH} ${CMAKE_SOURCE_DIR}/tools/HOM4PS2 )
 
 if(DOXYGEN_FOUND)
 		set(doxygen_input "${PROJECT_SOURCE_DIR}/include")
@@ -42,3 +45,7 @@ if(DOXYGEN_FOUND)
 			COMMENT "Generating Documentation with Doxygen")
 
 endif()
+
+add_subdirectory(src/lib)
+add_subdirectory(src/bin)
+add_subdirectory(tests)

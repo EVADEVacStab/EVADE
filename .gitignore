@@ -53,3 +53,4 @@ src/Models/*.cpp
 ## HOM4PS2
 tools/*
 !tools/Mathematica/GenerateModel.m
+!tools/cmake
