@@ -53,7 +53,7 @@ private:
 
   std::vector<std::vector<double> > ReadResult(const std::vector<std::string>& varnames);
 
-  const std::string path_;
+  std::string path_;
 
   const HomType homtype_;
 };

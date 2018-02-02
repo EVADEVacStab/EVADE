@@ -11,7 +11,15 @@
 
 SolverHom4ps2::SolverHom4ps2(
   std::string path,
-  HomType     homtype) : path_{std::move(path)}, homtype_{homtype} {}
+  HomType     homtype) : path_{std::move(path)}, homtype_{homtype} {
+  if (path_.rfind("/") != path_.size() - 1) {
+    path_ += "/";
+  }
+  std::ifstream f(path_ + "hom4ps2");
+  if (!f.good()) {
+    throw std::runtime_error("HOM4PS2 not found at " + path_ + "hom4ps2.");
+  }
+}
 
 
 
