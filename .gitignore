@@ -47,8 +47,8 @@ doc/html
 ## Generated code
 include/EVADE/Models/*.hpp
 !include/EVADE/Models/ModelDummy.hpp
-src/Models/*.cpp
-!src/Models/ModelDummy.cpp
+src/lib/Models/*.cpp
+!src/lib/Models/ModelDummy.cpp
 
 ## HOM4PS2
 tools/*

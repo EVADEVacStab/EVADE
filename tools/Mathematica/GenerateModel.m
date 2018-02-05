@@ -153,7 +153,7 @@ generateModel[name_String, V_, fields_List, parameters_List, ewvacuum_List] :=
 			Vfull /. (ewvacuum /. fieldrules /. paramrules)
 						/. Table[v[i] -> v*d[i], {i, 0, Length[fields - 1]}],
 		 	v]];
-		file = FileNameJoin[{ParentDirectory[ParentDirectory[NotebookDirectory[]]],"src", "Models", StringJoin[name, ".cpp"]}];
+		file = FileNameJoin[{ParentDirectory[ParentDirectory[NotebookDirectory[]]],"src","lib", "Models", StringJoin[name, ".cpp"]}];
     Print[StringJoin["Writing ", name, ".cpp"]];
 		stream = OpenWrite[file];
     WriteString[stream, cppIncludes[name]];
@@ -172,4 +172,5 @@ generateModel[name_String, V_, fields_List, parameters_List, ewvacuum_List] :=
 		stream = OpenWrite[file];
     WriteString[stream, modelHeader[name]];
 		Close[file];
+    SetFileDate[FileNameJoin[{ParentDirectory[ParentDirectory[NotebookDirectory[]]],"src","lib", "Models", "CMakeLists.txt"}]];
 		]
