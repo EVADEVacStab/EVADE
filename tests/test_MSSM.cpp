@@ -25,22 +25,26 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
   auto statconds = StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));
   std::vector<double> testpars{
-    0.36151919899999996,   // GAUGE_1
-    0.63675145,            // GAUGE_2
-    1.04060771,            // GAUGE_3
-    7155.0,                // HMIX_1
-    246.21845810181637,    // HMIX_3
-    863041.0,              // HMIX_4
-    1.5232132235179132,    // HMIX_10
-    0.8309101757104086,    // YU_3_3
-    0.2319447148681335,    // YD_3_3
-    -50328892.06354008,    // MSOFT_21
-    -51196116.93645992,    // MSOFT_22
-    8743849.0,             // MSQ2_3_3
-    8743849.0,             // MSU2_3_3
-    8743849.0,             // MSD2_3_3
-    3438.306307089671,     // TU_3_3
-    1349.148564788819      // TD_3_3
+    0.36151919899999996,     // GAUGE_1
+    0.63675145,              // GAUGE_2
+    1.04060771,              // GAUGE_3
+    7155.0,                  // HMIX_1
+    246.21845810181637,      // HMIX_3
+    863041.0,                // HMIX_4
+    1.5232132235179132,      // HMIX_10
+    0.8309101757104086,      // YU_3_3
+    0.2319447148681335,      // YD_3_3
+    0,                       // YE_3_3
+    -50328892.06354008,      // MSOFT_21
+    -51196116.93645992,      // MSOFT_22
+    8743849.0,               // MSQ2_3_3
+    8743849.0,               // MSU2_3_3
+    8743849.0,               // MSD2_3_3
+    8743849.0,               // MSL2_3_3
+    8743849.0,               // MSE2_3_3
+    3438.306307089671,       // TU_3_3
+    1349.148564788819,       // TD_3_3
+    0.,                      // TE_3_3
   };
 
   auto   result = statconds.SolveForFields(testpars, { "vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3" });
@@ -58,12 +62,12 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
                result.end());
   std::sort(result.begin(), result.end());
   REQUIRE(result.size() == 16);
-  REQUIRE(result[0] == FieldspacePoint({ 5028.61, 0, 19818.1, 0, 0, 0, 0, 0, 12806.8, 0, -13592.6, 0, 0, 0, 0, 0 },
+  REQUIRE(result[0] == FieldspacePoint({ 5028.61, 0, 19818.1, 0, 0, 0, 0, 0, 12806.8, 0, -13592.6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                                        -3.31247e+15,
                                        249.155));
   REQUIRE(std::find(result.begin(),
                     result.end(),
-                    FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25374.8, 0, -25962.2, 0 },
+                    FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0 },
                                     -1.03793e+16,
                                     3291.94)) != result.end());
 #endif
@@ -76,7 +80,7 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
 
 TEST_CASE("MSSM full testpoints", "[functional][mssm][hom4ps2][gscaling][reader][writer]") {
 #ifdef HOM4PS2DIR
-  auto reader    = ParameterReader(TESTDIR + std::string("/testdata.in"), 16);
+  auto reader    = ParameterReader(TESTDIR + std::string("/testdata.in"), MSSM::ParameterNames().size());
   auto statconds = StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));
   auto                writer = StabilityOutput("test.out", MSSM::FieldNames());

@@ -41,7 +41,7 @@ TEST_CASE("Reading test file", "[unit][reader]") {
   }
 
   SECTION("Invalid file for nparam") {
-    auto reader = ParameterReader(TESTDIR + std::string("/testdata.in"), 18);
+    auto reader = ParameterReader(TESTDIR + std::string("/testdata.in"), 100);
 
     std::vector<double> param;
     std::string         id;
