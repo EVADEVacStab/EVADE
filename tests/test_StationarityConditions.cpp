@@ -16,7 +16,7 @@
 #include <algorithm>
 #include <cmath>
 
-TEST_CASE("Dummy no scaling", "[DummyNoScale]") {
+TEST_CASE("Dummy no scaling", "[unit][statconds][hom4ps2]") {
 #ifdef HOM4PS2DIR
   auto statconds = StationarityConditions<ModelDummy, ScalingNone, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));
@@ -42,7 +42,7 @@ TEST_CASE("Dummy no scaling", "[DummyNoScale]") {
 #endif
 }
 
-TEST_CASE("Dummy generic scaling", "[DummyGenScale]") {
+TEST_CASE("Dummy generic scaling", "[unit][statconds][hom4ps2][gscaling]") {
 #ifdef HOM4PS2DIR
   auto statconds = StationarityConditions<ModelDummy, ScalingGeneric, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));
@@ -68,7 +68,7 @@ TEST_CASE("Dummy generic scaling", "[DummyGenScale]") {
 #endif
 }
 
-TEST_CASE("MSSM statconds no scaling", "[unit][statconds][MSSM][HOM4PS2]") {
+TEST_CASE("MSSM statconds no scaling", "[unit][statconds][hom4ps2][mssm]") {
 #ifdef HOM4PS2DIR
   auto statconds = StationarityConditions<MSSM, ScalingNone, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));
@@ -133,7 +133,7 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][MSSM][HOM4PS2]") {
 
 
 
-TEST_CASE("MSSM statconds generic scaling", "[unit][MSSM][statconds][HOM4PS2][gscaling]") {
+TEST_CASE("MSSM statconds generic scaling", "[unit][mssm][statconds][hom4ps2][gscaling]") {
 #ifdef HOM4PS2DIR
   auto statconds = StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));

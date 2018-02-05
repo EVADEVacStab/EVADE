@@ -4,7 +4,7 @@
 
 #include <limits>
 
-TEST_CASE("Operator==", "[AppEq]") {
+TEST_CASE("Approx equality", "[unit][approx]") {
   SECTION("trivial inequalities") {
     REQUIRE_FALSE(Approx(1.) == 0.);
     REQUIRE_FALSE(Approx(1.) == -1.);
@@ -39,7 +39,7 @@ TEST_CASE("Operator==", "[AppEq]") {
   }
 }
 
-TEST_CASE("Operator<", "[AppLess]") {
+TEST_CASE("Approx less", "[unit][approx]") {
   SECTION("trivial comparisons") {
     REQUIRE(Approx(0.) < 1.);
     REQUIRE(Approx(-1.) < 1.);
@@ -55,7 +55,7 @@ TEST_CASE("Operator<", "[AppLess]") {
   }
 }
 
-TEST_CASE("Custom tolerances", "[AppTol]") {
+TEST_CASE("Approx tolerances", "[unit][approx]") {
   SECTION("Absolute Tolerance") {
     REQUIRE(Approx(0.).Abs(1.) == 1.);
     REQUIRE(Approx(0.).Abs(1.) < 1.1);
