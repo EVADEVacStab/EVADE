@@ -20,5 +20,6 @@ add_executable(tests ${SOURCE_FILES}
     ${CMAKE_SOURCE_DIR}/src/bin/StabilityOutput.cpp)
 target_include_directories(tests PUBLIC ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_SOURCE_DIR}/src/bin/)
 target_link_libraries(tests Catch ${PROJECT_NAME})
+set_target_properties(tests PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 include(ParseAndAddCatchTests)
 ParseAndAddCatchTests(tests)

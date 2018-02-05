@@ -54,3 +54,7 @@ src/lib/Models/*.cpp
 tools/*
 !tools/Mathematica/GenerateModel.m
 !tools/cmake
+
+# bin
+bin/*
+!bin/example.cfg
