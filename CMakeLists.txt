@@ -4,6 +4,10 @@ set(VERSION_MAJOR   0   CACHE STRING "Project major version number.")
 set(VERSION_MINOR   0   CACHE STRING "Project minor version number.")
 set(VERSION_PATCH   1   CACHE STRING "Project patch version number.")
 
+if(POLICY CMP0057)
+	cmake_policy(SET CMP0057 NEW)
+endif()
+
 include(CTest)
 set(CMAKE_CXX_STANDARD 11)
 
