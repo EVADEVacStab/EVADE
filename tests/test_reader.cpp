@@ -53,7 +53,7 @@ TEST_CASE("Reading test file", "[unit][reader]") {
 
   SECTION("Invalid file for columns") {
     std::vector<size_t> columns{
-      0, 1, 6, 3, 16, 9
+      0, 1, 6, 3, 100, 9
     };
 
     auto reader = ParameterReader(TESTDIR + std::string("/testdata.in"),
