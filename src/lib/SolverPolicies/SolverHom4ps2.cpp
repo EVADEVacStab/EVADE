@@ -64,8 +64,7 @@ int SolverHom4ps2::Run() {
 
 std::vector<std::vector<double> > SolverHom4ps2::ReadResult(const std::vector<std::string>& varnames) {
   std::vector<std::vector<double> > result;
-  std::ifstream ifile;
-  ifile.open(path_ + std::string("data.roots"));
+  std::ifstream ifile(path_ + std::string("data.roots"));
   if (ifile) {
     std::string temp;
 

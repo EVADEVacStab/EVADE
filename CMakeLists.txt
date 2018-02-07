@@ -3,12 +3,14 @@ project(EVADE)
 set(VERSION_MAJOR   0   CACHE STRING "Project major version number.")
 set(VERSION_MINOR   0   CACHE STRING "Project minor version number.")
 set(VERSION_PATCH   1   CACHE STRING "Project patch version number.")
+set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/tools/cmake")
 
 if(POLICY CMP0057)
 	cmake_policy(SET CMP0057 NEW)
 endif()
 
 include(CTest)
+
 set(CMAKE_CXX_STANDARD 11)
 
 set(default_build_type "RELEASE")
@@ -30,7 +32,6 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin")
-set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/tools/cmake")
 
 find_package(Config++ REQUIRED)
 find_package(Doxygen REQUIRED dot)
