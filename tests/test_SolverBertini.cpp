@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-TEST_CASE("Bertini working", "[unit][bertini][wip]") {
+TEST_CASE("Bertini working", "[unit][bertini]") {
   SolverBertini solver;
   Polynomial    eq1;
 

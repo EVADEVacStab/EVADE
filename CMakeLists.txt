@@ -31,11 +31,13 @@ set(CMAKE_CXX_FLAGS_RELEASE
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/bin")
 
 find_package(Config++ REQUIRED)
 find_package(Doxygen REQUIRED dot)
+
 find_program(HOM4PS2 hom4ps2 PATHS ${HOM4PS2_DEFAULT_PATH} ${CMAKE_SOURCE_DIR}/tools/HOM4PS2 )
+find_program(BERTINI bertini REQUIRED)
 
 if(DOXYGEN_FOUND)
 		set(doxygen_input "${PROJECT_SOURCE_DIR}/include")
