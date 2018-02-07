@@ -58,7 +58,7 @@ public:
    * @return               representation of the polynomial
    */
   std::string ToString(
-    const std::vector<std::string>& varnames = {},
+    const std::vector<std::string>& varnames,
     int                             precision = 6,
     const std::string&              exponentiator = "^") const;
 };
