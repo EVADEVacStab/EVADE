@@ -81,6 +81,43 @@ public:
    * @return      whether the setting was succesfully found
    */
   bool GetHom4ps2Path(std::string& path) const;
+
+  /**
+   * Gets the number of Bertini MPI threads from the configuration and saves it
+   * into the given int. A value <=1 uses serial processing.
+   * The setting is required to be at:
+   * ```
+   * EVADE {
+   *   SolverPolicies {
+   *      Bertini {
+   *          nThreads = x
+   *      }
+   *   }
+   * }
+   * ```
+   * @param  nThreads number of threads
+   * @return          whether the setting was succesfully found
+   */
+  bool GetBertiniThreads(int& nThreads) const;
+
+  /**
+   * Gets the path to the Bertini working directory from the configuration and
+   * saves it into the given string. This is **not** the path to the executable,
+   * but the path to the directory where you want the Bertini output files to
+   * end up. The setting is required to be at:
+   * ```
+   * EVADE {
+   *   SolverPolicies {
+   *     Bertini {
+   *       path = "..."
+   *     }
+   *   }
+   * }
+   * ```
+   * @param  path path to the HOM4PS2 directory will be put in here
+   * @return      whether the setting was succesfully found
+   */
+  bool GetBertiniPath(std::string& path) const;
 };
 
 #endif

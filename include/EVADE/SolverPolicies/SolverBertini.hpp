@@ -28,9 +28,11 @@ public:
 
   /**
    * Constructor to set the directory in which bertini should be run.
-   * @param  path    path to the directory
+   * @param  path     path to the directory
+   * @param  nThreads number of parallel threads to use, 1 for serial processing
    */
-  explicit SolverBertini(std::string path = "");
+  explicit SolverBertini(std::string path = "",
+                         int         nThreads = 1);
 
 private:
   void WriteInput(const std::vector<Polynomial>&  equations,
@@ -41,6 +43,7 @@ private:
   std::vector<std::vector<double> > ReadResult(const std::vector<std::string>& varnames);
 
   std::string path_;
+  int nThreads_;
 };
 
 #endif

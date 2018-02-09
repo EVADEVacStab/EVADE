@@ -8,7 +8,9 @@
 #include <stdexcept>
 
 
-SolverBertini::SolverBertini(std::string path) : path_{std::move(path)} {
+SolverBertini::SolverBertini(
+  std::string path,
+  int         nThreads) : path_{std::move(path)}, nThreads_{nThreads} {
   if (path_.rfind("/") != path_.size() - 1) {
     path_ += "/";
   }
@@ -63,7 +65,11 @@ int SolverBertini::Run() {
   if (path_.size() != 0) {
     command += "cd " + path_ + "; ";
   }
-  command += "mpirun -np 4 bertini >/dev/null";
+  if (nThreads_ <= 1) {
+    command += "bertini >/dev/null";
+  } else {
+    command += "mpirun -np " + std::to_string(nThreads_) + " bertini >/dev/null";
+  }
   return std::system(command.c_str());
 }
 

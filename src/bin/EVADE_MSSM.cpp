@@ -65,12 +65,22 @@ int main(
   std::vector<double> pars;
   std::string         pointID;
 
+  std::cout << "Starting EVADE run in the MSSM using Bertini." << std::endl;
+  std::cout << "-----------------------" << std::endl;
+
   while (reader.GetPoint(pointID, pars)) {
+    std::cout << "Running point: " << pointID << std::endl;
     std::vector<FieldspacePoint> result;
     for (const auto& fieldSet: fieldSets) {
+      std::cout << "Solving stationarity conditions for field set [ ";
+      for (const auto& field:fieldSet) {
+        std::cout << field << " ";
+      }
+      std::cout << " ] ..." << std::endl;
       auto tempRes = statconds.SolveForFields(pars, fieldSet);
       result.insert(result.end(), tempRes.begin(), tempRes.end());
     }
+    std::cout << "Calculating bounce actions..." << std::endl;
     std::sort(result.begin(), result.end());
     result.erase(std::unique(result.begin(), result.end()), result.end());
     auto tunnel = TunnelCalc(pars);
@@ -78,6 +88,7 @@ int main(
       tunnel.CalculateBounce(x);
     }
     writer.Write(pointID, result);
+    std::cout << "-----------------------" << std::endl;
   }
 }
 

@@ -80,3 +80,31 @@ bool ConfigReader::GetHom4ps2Path(std::string& path) const {
   }
   return true;
 }
+
+
+
+bool ConfigReader::GetBertiniThreads(int& nThreads) const {
+  try {
+    nThreads = cfg.getRoot()["EVADE"]["SolverPolicies"]["Bertini"]["nThreads"];
+  }
+  catch (const libconfig::SettingNotFoundException& nfex)
+  {
+    std::cerr << "Bertini thread count not found at " << nfex.getPath() << "." << std::endl;
+    return false;
+  }
+  return true;
+}
+
+
+
+bool ConfigReader::GetBertiniPath(std::string& path) const {
+  try {
+    path = cfg.getRoot()["EVADE"]["SolverPolicies"]["Bertini"]["path"].c_str();
+  }
+  catch (const libconfig::SettingNotFoundException& nfex)
+  {
+    std::cerr << "Bertini working directory path not found at " << nfex.getPath() << "." << std::endl;
+    return false;
+  }
+  return true;
+}
