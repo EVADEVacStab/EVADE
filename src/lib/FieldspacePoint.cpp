@@ -200,13 +200,13 @@ std::string FieldspacePoint::ToString(
   if (printLabels) {
     ss << std::endl << "fields: {";
   }
-  for (auto x : fields_) {
-    ss << x << seperator;
+  for (size_t i = 0; i != fields_.size(); ++i) {
+    if (i != 0) {
+      ss << seperator;
+    }
+    ss << fields_[i];
   }
   if (printLabels) {
-    for (size_t i = 0; i != seperator.size(); ++i) {
-      ss << "\b";
-    }
     ss << "}";
   }
   return ss.str();
