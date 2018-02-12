@@ -65,7 +65,7 @@ int main(
   std::vector<double> pars;
   std::string         pointID;
 
-  std::cout << "Starting EVADE run in the MSSM using Bertini." << std::endl;
+  std::cout << "Starting EVADE run in the MSSM using HOM4PS2." << std::endl;
   std::cout << "-----------------------" << std::endl;
 
   while (reader.GetPoint(pointID, pars)) {

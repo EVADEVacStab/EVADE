@@ -13,7 +13,7 @@ double QuarticBounce(
     A = std::abs(A);
   }
   if (msq < 0) {
-    throw std::runtime_error("No Minimum at initial point.");
+    return 0.; // no minimum at initial point
   }
   if (lam < 0) {
     throw std::runtime_error("Unbounded.");
