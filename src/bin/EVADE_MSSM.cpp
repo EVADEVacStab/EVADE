@@ -47,7 +47,7 @@ int main(
 
   auto reader = ParameterReader(
     input,
-    Model::ParameterNames().size()
+    Model::ParameterNames()
     );
 
 

@@ -80,7 +80,7 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
 
 TEST_CASE("MSSM full testpoints", "[functional][mssm][hom4ps2][gscaling][reader][writer]") {
 #ifdef HOM4PS2DIR
-  auto reader    = ParameterReader(TESTDIR + std::string("/testdata.in"), MSSM::ParameterNames().size());
+  auto reader    = ParameterReader(TESTDIR + std::string("/testdata_names.in"), MSSM::ParameterNames());
   auto statconds = StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2>
                      (SolverHom4ps2(HOM4PS2DIR));
   auto                writer = StabilityOutput("test.out", MSSM::FieldNames());

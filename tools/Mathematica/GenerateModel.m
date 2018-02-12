@@ -1,5 +1,10 @@
 (* ::Package:: *)
 
+SlhaVarnameRule = {x_ /; If[Head[x[[0]]] == MessageName, First[Head[x]] == SLHA,
+    False] :> ToString[x[[0]][[2]]] <>
+   Join[Table["_" <> ToString[x[[i]]], {i, 1, Length[x]}]]};
+
+
 myCform[equation_] := StringReplace[ToString[CForm[equation]],
      {"Power" -> "pow", "Csc" -> "1./sin", "Sin" -> "sin", "Sec" -> "1./cos",
       "Cos" -> "cos", "Tan" -> "tan", "Cot" -> "1./tan", "Sqrt" -> "sqrt",

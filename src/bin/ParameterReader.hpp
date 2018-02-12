@@ -36,8 +36,9 @@ public:
                            std::vector<size_t> columns);
 
 
-  // explicit ParameterReader(const std::string&       filepath,
-  //                          std::vector<std::string> columnNames);
+  explicit ParameterReader(const std::string&       filepath,
+                           std::vector<std::string> columnNames,
+                           bool                     namedIndexCol = false);
 
 
   /**

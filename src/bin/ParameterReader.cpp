@@ -3,6 +3,9 @@
 #include <iterator>
 #include <sstream>
 #include <string>
+#include <iterator>
+#include <algorithm>
+
 
 ParameterReader::ParameterReader(
   const std::string& filepath,
@@ -30,6 +33,47 @@ ParameterReader::ParameterReader(
         }, columns_{columns} {
   if (file_.fail()) {
     throw std::runtime_error("ParameterReader cannot open the input file " + filepath);
+  }
+}
+
+
+
+ParameterReader::ParameterReader(
+  const std::string&       filepath,
+  std::vector<std::string> columnNames,
+  bool                     namedIndexCol) :
+  file_{filepath, std::ifstream::in},
+  columns_{} {
+  if (file_.fail()) {
+    throw std::runtime_error("ParameterReader cannot open the input file " + filepath);
+  }
+
+  size_t nParam = columnNames.size();
+  //read first row and split into words
+  std::string temp;
+  std::getline(file_, temp);
+  std::istringstream ss(temp);
+  std::vector<std::string> header {
+    std::istream_iterator<std::string>(ss), std::istream_iterator<std::string>()
+  };
+  // check that size can work out
+  if ((header.size() < nParam) || ((header.size() == nParam) && namedIndexCol)) {
+    throw std::runtime_error("Cannot parse input file " + filepath + ", invalid column count in header.");
+  }
+  // drop name of index, if present
+  if (namedIndexCol) {
+    header.erase(header.begin());
+  }
+  // find locations of the required names
+  auto headstart = header.begin();
+  auto headend   = header.end();
+  for (const auto& name : columnNames) {
+    auto it = std::find(headstart, headend, name);
+    if (it == headend) {
+      throw std::runtime_error("Parameter " + name + " not found in input file " + filepath);
+    } else {
+      columns_.push_back(it - headstart);
+    }
   }
 }
 
