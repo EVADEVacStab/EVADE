@@ -41,16 +41,16 @@ build*
 # Doxygen
 doc/html
 
-## Mathematica
+# Mathematica
 *.nb
 
-## Generated code
+# Generated code
 include/EVADE/Models/*.hpp
 !include/EVADE/Models/ModelDummy.hpp
 src/lib/Models/*.cpp
 !src/lib/Models/ModelDummy.cpp
 
-## HOM4PS2
+# HOM4PS2
 tools/*
 !tools/Mathematica/GenerateModel.m
 !tools/cmake
@@ -58,3 +58,6 @@ tools/*
 # bin
 bin/*
 !bin/example.cfg
+
+# Plots
+Plots/*

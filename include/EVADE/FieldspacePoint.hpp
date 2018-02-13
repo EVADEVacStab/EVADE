@@ -54,6 +54,16 @@ public:
                         const FieldspacePoint& rhs);
 
   /**
+   * Checks if this point has a strictly deeper value of the potential than the
+   * given one. This condition has to be fulfilled for tunneling from the given
+   * point to this one to be possible.
+   * This takes the appropriate numerical tolerance into account.
+   * @param  comp the point to compare with
+   * @return      is this deeper than comp
+   */
+  bool StrictlyDeeperThan(const FieldspacePoint& comp);
+
+  /**
    * Constructs a FieldspacePoint.
    * @param  fields field values
    * @param  pot    corresponding value of the potential

@@ -55,7 +55,7 @@ public:
   void CalculateBounce(FieldspacePoint& toPoint) {
     if (toPoint == initialVac_) {
       toPoint.SetBounce(-2.);
-    } else if (toPoint.GetPot() < initialVac_.GetPot()) {
+    } else if (toPoint.StrictlyDeeperThan(initialVac_)) {
       std::vector<double> direction = ToDirection(initialVac_, toPoint);
       toPoint.SetBounce(OptimizationPolicy::Run(direction, bounce_));
     }

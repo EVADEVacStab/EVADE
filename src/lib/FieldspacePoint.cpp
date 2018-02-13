@@ -180,12 +180,19 @@ bool operator<(
 
 
 
+bool FieldspacePoint::StrictlyDeeperThan(const FieldspacePoint& comp) {
+  return (pot_ < comp.pot_) && !EqualPot(comp);
+}
+
+
+
 std::string FieldspacePoint::ToString(
     bool               printLabels,
     bool               showInvalidBounces,
     int                precision,
     const std::string& seperator) const {
   std::stringstream ss;
+
   ss.precision(precision);
   if (showInvalidBounces || (bounce_ > 0)) {
     if (printLabels) {
