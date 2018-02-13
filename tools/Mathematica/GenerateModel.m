@@ -142,8 +142,8 @@ double ",name,"::Lam(const std::vector<double>& d) const {
 }
 "]
 
-
-generateModel[name_String, V_, fields_List, parameters_List, ewvacuum_List] :=
+Options[generateModel]={parnameRules -> {}};
+generateModel[name_String, V_, fields_List, parameters_List, ewvacuum_List,OptionsPattern[]] :=
     Module[{
 			fieldrules = Table[fields[[i]] -> v[i - 1], {i, 1, Length[fields]}],
 			paramrules = Table[parameters[[i]] -> p[i - 1], {i, 1, Length[parameters]}],
@@ -163,7 +163,7 @@ generateModel[name_String, V_, fields_List, parameters_List, ewvacuum_List] :=
 		stream = OpenWrite[file];
     WriteString[stream, cppIncludes[name]];
 		WriteString[stream, funFieldNames[name,fields]];
-    WriteString[stream, funParameterNames[name,parameters]];
+    WriteString[stream, funParameterNames[name,parameters/.OptionValue@parnameRules]];
 		WriteString[stream, funVPoly[name,Vfull,fields]];
 		WriteString[stream, funV[name,Vfull]];
 		WriteString[stream, funInitialVacuum[name, ewvacuum, fields, paramrules]];
