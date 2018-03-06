@@ -1,0 +1,4 @@
+#cmakedefine HOM4PS2 "@HOM4PS2@"
+#cmakedefine BERTINI "@BERTINI@"
+
+#cmakedefine TESTDIR "@TESTDIR@"

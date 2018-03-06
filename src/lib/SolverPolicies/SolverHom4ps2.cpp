@@ -1,5 +1,8 @@
 #include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
 
+#include "SolverUtils.hpp"
+
+
 #include <fstream>
 #include <limits>
 #include <algorithm>
@@ -7,19 +10,10 @@
 #include <complex>
 #include <stdexcept>
 
-#include "SolverUtils.hpp"
 
 SolverHom4ps2::SolverHom4ps2(
-  std::string path,
-  HomType     homtype) : path_{std::move(path)}, homtype_{homtype} {
-  if (path_.rfind("/") != path_.size() - 1) {
-    path_ += "/";
-  }
-  std::ifstream f(path_ + "hom4ps2");
-  if (!f.good()) {
-    throw std::runtime_error("HOM4PS2 not found at " + path_ + "hom4ps2.");
-  }
-}
+  const std::string& path,
+  HomType            homtype) : folder_{path}, homtype_{homtype} {}
 
 
 
@@ -40,7 +34,7 @@ void SolverHom4ps2::WriteInput(
     const std::vector<Polynomial>&  equations,
     const std::vector<std::string>& varnames) {
   std::ofstream ofile;
-  ofile.open(path_ + std::string("test.sym"));
+  ofile.open(folder_.path_ + std::string("test.sym"));
   ofile << "{\n";
   for (const auto& eq : equations) {  // iterate over equations, each one gets a row
     ofile << eq.ToString(
@@ -56,7 +50,7 @@ void SolverHom4ps2::WriteInput(
 
 
 int SolverHom4ps2::Run() {
-  std::string command = "cd " + path_ + ";echo '" + std::to_string(static_cast<int>(homtype_)) + "\\n' | ./hom4ps2 test.sym >/dev/null";
+  std::string command = "cd " + folder_.path_ + ";echo '" + std::to_string(static_cast<int>(homtype_)) + "\\n' | ./hom4ps2 test.sym >/dev/null";
   return std::system(command.c_str());
 }
 
@@ -64,7 +58,7 @@ int SolverHom4ps2::Run() {
 
 std::vector<std::vector<double> > SolverHom4ps2::ReadResult(const std::vector<std::string>& varnames) {
   std::vector<std::vector<double> > result;
-  std::ifstream ifile(path_ + std::string("data.roots"));
+  std::ifstream ifile(folder_.path_ + std::string("data.roots"));
   if (ifile) {
     std::string temp;
 

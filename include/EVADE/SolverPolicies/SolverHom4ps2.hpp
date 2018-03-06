@@ -7,11 +7,35 @@
 
 /**
  * SolverPolicy interfacing with the HOM4PS2 homotopy solver.
- * Since HOM4PS2 is a binary this interfacing has to happen via files.
- * This means that this policy is **not threadsafe** at all.
- * There must never be more than one object of this class for a given path.
  */
 class SolverHom4ps2 {
+  struct Hom4ps2Folder
+  {
+    std::string path_;
+
+    /**
+     * Creates a subfolder of path with a *hopefully* unique name based on
+     * PID and current time. It then copies the HOM4PS2 binary to this folder
+     * for use by the Solver. This makes the class multiprocessing-safe and
+     * should also make it *somewhat* thread-safe.
+     * @param path prefix path for the working directory
+     */
+    explicit Hom4ps2Folder(const std::string& path);
+
+    /**
+     * Cleans up the HOM4PS2 working directory. Only removes the directory if no
+     * unexpectes files are present.
+     */
+    ~Hom4ps2Folder();
+
+    // this is a move only type
+    Hom4ps2Folder(Hom4ps2Folder&&)            = default;
+    Hom4ps2Folder& operator=(Hom4ps2Folder&&) = default;
+
+    Hom4ps2Folder(const Hom4ps2Folder&)            = delete;
+    Hom4ps2Folder& operator=(const Hom4ps2Folder&) = delete;
+  }
+  folder_;
 public:
 
   /**
@@ -24,12 +48,13 @@ public:
   };
 
   /**
-   * Solves a system of polynomial equations using HOM4PS2.
-   * This function is the required SolverPolicy interface.
-   * It takes a system of equations and names for the variables (ordered as they are in the polynomial)
-   * and returns a vector of solutions (where the fields are orderes as in varnames).
+   * Solves a system of polynomial equations using HOM4PS2. This function is the
+   * required SolverPolicy interface. It takes a system of equations and names
+   * for the variables (ordered as they are in the polynomial) and returns a
+   * vector of solutions (where the fields are orderes as in varnames).
    * @param equations the system of equations to solve
-   * @param varnames  the variable names corresponding to equations, **must not contain any whitespace**
+   * @param varnames  the variable names corresponding to equations, **must not
+   * contain any whitespace**
    * @return the solutions of the system ordered as varnames
    */
   std::vector<std::vector<double> > Call(const std::vector<Polynomial>&  equations,
@@ -41,8 +66,8 @@ public:
    * @param  path    path to the HOM4PS2 executable
    * @param  homtype homotopy type
    */
-  explicit SolverHom4ps2(std::string path,
-                         HomType     homtype = HomType::linear);
+  explicit SolverHom4ps2(const std::string& path,
+                         HomType            homtype = HomType::linear);
 
 private:
   void WriteInput(const std::vector<Polynomial>&  equations,
@@ -51,8 +76,6 @@ private:
   int Run();
 
   std::vector<std::vector<double> > ReadResult(const std::vector<std::string>& varnames);
-
-  std::string path_;
 
   const HomType homtype_;
 };
