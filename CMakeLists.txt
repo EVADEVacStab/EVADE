@@ -10,6 +10,7 @@ if(POLICY CMP0057)
 endif()
 
 include(CTest)
+include(ExternalProject)
 
 set(CMAKE_CXX_STANDARD 11)
 
@@ -35,10 +36,13 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/bin")
 
 find_package(Config++ REQUIRED)
 find_package(Doxygen)
-find_package(HOM4PS2 REQUIRED)
 find_package(Bertini)
 
+set(HOM4PS2 "${CMAKE_SOURCE_DIR}/tools/HOM4PS2/hom4ps2" CACHE FILEPATH "Path to hom4ps2")
+include(GetHOM4PS2)
+
 set(TESTDIR "${CMAKE_SOURCE_DIR}/tests")
+
 
 configure_file(config.h.in config.h)
 

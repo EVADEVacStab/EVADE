@@ -1,5 +1,3 @@
-#include "config.h"
-#ifdef HOM4PS2
 #include "catch.hpp"
 
 #include "EVADE/StationarityConditions.hpp"
@@ -109,5 +107,3 @@ TEST_CASE("MSSM full testpoints", "[functional][mssm][hom4ps2][gscaling][reader]
     }
   }
 }
-
-#endif

@@ -6,9 +6,7 @@
 #include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
 #include "EVADE/ScalingPolicies/ScalingNone.hpp"
 
-#ifdef HOM4PS2
 #include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
-#endif
 #ifdef BERTINI
 #include "EVADE/SolverPolicies/SolverBertini.hpp"
 #endif
@@ -20,7 +18,6 @@
 #include <cmath>
 
 
-#ifdef HOM4PS2
 TEST_CASE("Dummy no scaling", "[unit][statconds][hom4ps2]") {
   StationarityConditions<ModelDummy, ScalingNone, SolverHom4ps2> statconds;
 
@@ -219,7 +216,6 @@ TEST_CASE("MSSM with and without gscaling", "[functional][MSSM][gscaling][statco
     REQUIRE(std::find(resScalingGeneric.begin(), resScalingGeneric.end(), x) != resScalingGeneric.end());
   }
 }
-#endif
 
 #ifdef BERTINI
 TEST_CASE("MSSM statconds scaling bertini", "[unit][mssm][statconds][bertini][gscaling]") {
