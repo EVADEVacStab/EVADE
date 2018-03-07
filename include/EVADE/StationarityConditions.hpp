@@ -42,14 +42,14 @@ public:
    * Requires ScalingPolicy to be copy-constructible and SolverPolicy to be default-constructible.
    * @param  scaler customized ScalingPolicy object
    */
-  explicit StationarityConditions(const ScalingPolicy& scaler) : ScalingPolicy{scaler}, SolverPolicy{} {}
+  explicit StationarityConditions(ScalingPolicy&& scaler) : ScalingPolicy{std::move(scaler)}, SolverPolicy{} {}
 
   /**
    * Constructor from manually created solver.
    * Requires ScalingPolicy to be default-constructible and SolverPolicy to be copy-constructible.
    * @param  solver customized ScalingPolicy object
    */
-  explicit StationarityConditions(const SolverPolicy& solver) : ScalingPolicy{}, SolverPolicy{solver} {}
+  explicit StationarityConditions(SolverPolicy&& solver) : ScalingPolicy{}, SolverPolicy{std::move(solver)} {}
 
   /**
    * Constructor from manually created scaler and solver.

@@ -1,3 +1,0 @@
-#cmakedefine HOM4PS2DIR "@HOM4PS2DIR@"
-
-#cmakedefine TESTDIR "@TESTDIR@"

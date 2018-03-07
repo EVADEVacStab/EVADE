@@ -28,16 +28,19 @@ set(CMAKE_CXX_FLAGS_RELEASE
 
 
 
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_BINARY_DIR})
 
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/bin")
 
 find_package(Config++ REQUIRED)
-find_package(Doxygen REQUIRED dot)
+find_package(Doxygen)
+find_package(HOM4PS2 REQUIRED)
+find_package(Bertini)
 
-find_program(HOM4PS2 hom4ps2 PATHS ${HOM4PS2_DEFAULT_PATH} ${CMAKE_SOURCE_DIR}/tools/HOM4PS2 )
-find_program(BERTINI bertini REQUIRED)
+set(TESTDIR "${CMAKE_SOURCE_DIR}/tests")
+
+configure_file(config.h.in config.h)
 
 if(DOXYGEN_FOUND)
 		set(doxygen_input "${PROJECT_SOURCE_DIR}/include")
@@ -50,9 +53,8 @@ if(DOXYGEN_FOUND)
 			COMMAND ${DOXYGEN_EXECUTABLE} ${doxyfile}
 			WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
 			COMMENT "Generating Documentation with Doxygen")
-
 endif()
 
 add_subdirectory(src/lib)
 add_subdirectory(src/bin)
-add_subdirectory(tests)
+add_subdirectory(${TESTDIR})

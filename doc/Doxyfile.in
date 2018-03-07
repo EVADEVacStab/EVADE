@@ -4,11 +4,12 @@ STRIP_FROM_PATH        = @PROJECT_SOURCE_DIR@ \
                          @PROJECT_BINARY_DIR@
 INPUT                  = @doxygen_input@
 FILE_PATTERNS          = *.hpp *.cpp
-EXCLUDE				         = @PROJECT_SOURCE_DIR@/tests/catch.hpp @PROJECT_SOURCE_DIR@/src/bin/cxxopts.hpp
+EXCLUDE				         = @PROJECT_SOURCE_DIR@/tests/catch.hpp
+EXCLUDE_SYMBOLS        = MSSM NMSSM N2HDM
 RECURSIVE              = YES
-HAVE_DOT							 = YES
-DOT_MULTI_TARGETS			 = YES
+HAVE_DOT							 = @DOXYGEN_DOT_FOUND@
 GENERATE_LATEX				 = NO
 JAVADOC_AUTOBRIEF      = YES
 USE_MATHJAX            = YES
+QUIET                  = YES
 OUTPUT_DIRECTORY       = @PROJECT_SOURCE_DIR@/doc
