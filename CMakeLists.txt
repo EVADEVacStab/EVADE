@@ -34,7 +34,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_BINARY_DIR})
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/bin")
 
 find_package(Config++ REQUIRED)
-find_package(Doxygen dot)
+find_package(Doxygen)
 find_package(HOM4PS2 REQUIRED)
 find_package(Bertini)
 
