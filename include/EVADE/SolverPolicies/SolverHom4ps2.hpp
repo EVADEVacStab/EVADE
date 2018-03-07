@@ -8,7 +8,9 @@
 
 
 /**
- * SolverPolicy interfacing with the HOM4PS2 homotopy solver.
+ * SolverPolicy interfacing with the HOM4PS2 homotopy solver. The interface has
+ * to rely on files and is made thread-safe through the use of uniquely named
+ * temporary folder (see TempDir). For this reason this is a move-only type.
  */
 class SolverHom4ps2 {
   TempDir folder_;
@@ -37,12 +39,11 @@ public:
                                          const std::vector<std::string>& varnames);
 
   /**
-   * Constructor to set the path *to the folder* containing the hom4ps2 executable.
    * Can also be used to change the homotopy type from the default if needed.
-   * @param  path    path to the HOM4PS2 executable
+   * @param  path    path where the temporary directory will be created
    * @param  homtype homotopy type
    */
-  explicit SolverHom4ps2(const std::string& path,
+  explicit SolverHom4ps2(const std::string& path = ".",
                          HomType            homtype = HomType::linear);
 
 private:

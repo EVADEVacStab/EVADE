@@ -2,7 +2,7 @@
 
 #include "ParameterReader.hpp"
 
-#include "testconfig.h"
+#include "config.h"
 
 
 TEST_CASE("Reading test file", "[unit][reader]") {

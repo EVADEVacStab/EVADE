@@ -1,3 +1,5 @@
+#include "config.h"
+#ifdef HOM4PS2
 #include "catch.hpp"
 
 #include "EVADE/StationarityConditions.hpp"
@@ -13,17 +15,13 @@
 
 #include "EVADE/Models/MSSM.hpp"
 
-#include "testconfig.h"
-
 #include <algorithm>
 #include <cmath>
 
 
 
 TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
-#ifdef HOM4PS2DIR
-  auto statconds = StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2>
-                     (SolverHom4ps2(HOM4PS2DIR));
+  StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2> statconds;
   std::vector<double> testpars{
     0.36151919899999996,     // GAUGE_1
     0.63675145,              // GAUGE_2
@@ -70,20 +68,16 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
                     FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0 },
                                     -1.03793e+16,
                                     3291.94)) != result.end());
-#endif
-#ifndef HOM4PS2DIR
-  WARN("No default HOM4PS2 discovered, that can be used for testing. Specify the HOM4PS2_DEFAULT_DIR cmake option.");
-  REQUIRE(true);
-#endif
 }
 
 
 TEST_CASE("MSSM full testpoints", "[functional][mssm][hom4ps2][gscaling][reader][writer]") {
-#ifdef HOM4PS2DIR
-  auto reader    = ParameterReader(TESTDIR + std::string("/testdata_names.in"), MSSM::ParameterNames());
-  auto statconds = StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2>
-                     (SolverHom4ps2(HOM4PS2DIR));
-  auto                writer = StabilityOutput("test.out", MSSM::FieldNames());
+  ParameterReader reader(TESTDIR + std::string("/testdata_names.in"), MSSM::ParameterNames());
+
+  StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2> statconds;
+
+  StabilityOutput writer("test.out", MSSM::FieldNames());
+
   std::vector<double> testpars;
   std::string         pointID;
 
@@ -114,9 +108,6 @@ TEST_CASE("MSSM full testpoints", "[functional][mssm][hom4ps2][gscaling][reader]
       REQUIRE(result.size() > 0);
     }
   }
-#endif
-#ifndef HOM4PS2DIR
-  WARN("No default HOM4PS2 discovered, that can be used for testing. Specify the HOM4PS2_DEFAULT_DIR cmake option.");
-  REQUIRE(true);
-#endif
 }
+
+#endif
