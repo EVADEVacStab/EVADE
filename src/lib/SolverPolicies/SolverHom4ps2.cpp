@@ -1,7 +1,7 @@
 #include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
 
 #include "SolverUtils.hpp"
-
+#include "config.h"
 
 #include <fstream>
 #include <limits>
@@ -9,11 +9,20 @@
 #include <iostream>
 #include <complex>
 #include <stdexcept>
+#include <string>
 
 
 SolverHom4ps2::SolverHom4ps2(
   const std::string& path,
-  HomType            homtype) : folder_{path}, homtype_{homtype} {}
+  HomType            homtype) : folder_{path + "/HOM4PS2_"}, homtype_{homtype} {
+  folder_.MakeSubfolder("bin");
+  std::string linkpath(HOM4PS2);
+  folder_.MakeSymlink(linkpath, "hom4ps2"),
+  linkpath.erase(linkpath.rfind("hom4ps2"), std::string::npos);
+  folder_.MakeSymlink(linkpath + "bin/flwcrv", "bin/flwcrv");
+  folder_.MakeSymlink(linkpath + "bin/sym2num", "bin/sym2num");
+  folder_.SetCleanup({ "evade.sym", "data.roots", "bin/input.num" });
+}
 
 
 
@@ -34,7 +43,7 @@ void SolverHom4ps2::WriteInput(
     const std::vector<Polynomial>&  equations,
     const std::vector<std::string>& varnames) {
   std::ofstream ofile;
-  ofile.open(folder_.path_ + std::string("test.sym"));
+  ofile.open(folder_.Path() + std::string("evade.sym"));
   ofile << "{\n";
   for (const auto& eq : equations) {  // iterate over equations, each one gets a row
     ofile << eq.ToString(
@@ -50,7 +59,9 @@ void SolverHom4ps2::WriteInput(
 
 
 int SolverHom4ps2::Run() {
-  std::string command = "cd " + folder_.path_ + ";echo '" + std::to_string(static_cast<int>(homtype_)) + "\\n' | ./hom4ps2 test.sym >/dev/null";
+  std::string command = "cd " + folder_.Path() + ";" +
+                        "echo '" + std::to_string(static_cast<int>(homtype_)) + "\\n' | " +
+                        "./hom4ps2 evade.sym >/dev/null";
   return std::system(command.c_str());
 }
 
@@ -58,7 +69,7 @@ int SolverHom4ps2::Run() {
 
 std::vector<std::vector<double> > SolverHom4ps2::ReadResult(const std::vector<std::string>& varnames) {
   std::vector<std::vector<double> > result;
-  std::ifstream ifile(folder_.path_ + std::string("data.roots"));
+  std::ifstream ifile(folder_.Path() + std::string("data.roots"));
   if (ifile) {
     std::string temp;
 

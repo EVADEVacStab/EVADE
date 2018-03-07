@@ -1,41 +1,17 @@
 #ifndef SOLVERPOLICIES_SOLVERHOM4PS2_H
 #define SOLVERPOLICIES_SOLVERHOM4PS2_H
 /** @file */
+#include "EVADE/Polynomial.hpp"
+#include "EVADE/Utilities/TempDir.hpp"
+
 #include <vector>
 
-#include "EVADE/Polynomial.hpp"
 
 /**
  * SolverPolicy interfacing with the HOM4PS2 homotopy solver.
  */
 class SolverHom4ps2 {
-  struct Hom4ps2Folder
-  {
-    std::string path_;
-
-    /**
-     * Creates a subfolder of path with a *hopefully* unique name based on
-     * PID and current time. It then copies the HOM4PS2 binary to this folder
-     * for use by the Solver. This makes the class multiprocessing-safe and
-     * should also make it *somewhat* thread-safe.
-     * @param path prefix path for the working directory
-     */
-    explicit Hom4ps2Folder(const std::string& path);
-
-    /**
-     * Cleans up the HOM4PS2 working directory. Only removes the directory if no
-     * unexpectes files are present.
-     */
-    ~Hom4ps2Folder();
-
-    // this is a move only type
-    Hom4ps2Folder(Hom4ps2Folder&&)            = default;
-    Hom4ps2Folder& operator=(Hom4ps2Folder&&) = default;
-
-    Hom4ps2Folder(const Hom4ps2Folder&)            = delete;
-    Hom4ps2Folder& operator=(const Hom4ps2Folder&) = delete;
-  }
-  folder_;
+  TempDir folder_;
 public:
 
   /**

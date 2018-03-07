@@ -1,7 +1,7 @@
 set(Solver_SOURCES)
 
 if(HOM4PS2)
-	list(APPEND Solver_SOURCES SolverHom4ps2.cpp SolverHom4ps2Folder.cpp)
+	list(APPEND Solver_SOURCES SolverHom4ps2.cpp)
 endif(HOM4PS2)
 
 if(BERTINI)
