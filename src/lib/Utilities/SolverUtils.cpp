@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cassert>
 #include <numeric>
+#include <string>
 
 bool IsRealVector(const std::vector<std::complex<double> >& vec) {
   for (const auto& x : vec) {
@@ -43,4 +44,15 @@ size_t FindStringLocationIn(
 
   assert(location < storage.size());
   return location;
+}
+
+
+
+std::string RemoveDoubleSlashes(std::string path) {
+  size_t loc = 0;
+
+  while ((loc = path.find("//")) != std::string::npos) {
+    path.replace(loc, 2, "/");
+  }
+  return path;
 }

@@ -35,6 +35,11 @@ size_t FindStringLocationIn(
   const std::string&             target,
   const std::vector<std::string> storage);
 
+/**
+ * Returns a copy of the path with any `//` replaced by `/`.
+ * @param path input path
+ */
+std::string RemoveDoubleSlashes(std::string path);
 
 
 #endif
