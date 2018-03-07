@@ -1,11 +1,14 @@
+#include "config.h"
+
 #include "catch.hpp"
 
-#include "EVADE/SolverPolicies/SolverBertini.hpp"
 #include "EVADE/Polynomial.hpp"
 
 #include <algorithm>
 #include <cmath>
 
+#ifdef BERTINI
+#include "EVADE/SolverPolicies/SolverBertini.hpp"
 TEST_CASE("Bertini working", "[unit][bertini]") {
   SolverBertini solver;
   Polynomial    eq1;
@@ -40,3 +43,4 @@ TEST_CASE("Bertini working", "[unit][bertini]") {
   REQUIRE(result[3][0] == CatchApprox(4.));
   REQUIRE(result[3][1] == CatchApprox(2.));
 }
+#endif

@@ -10,15 +10,7 @@
 
 SolverBertini::SolverBertini(
   std::string path,
-  int         nThreads) : path_{std::move(path)}, nThreads_{nThreads} {
-  if (path_.rfind("/") != path_.size() - 1) {
-    path_ += "/";
-  }
-  std::ofstream f(path_ + "raw_data");
-  if (!f.good()) {
-    throw std::runtime_error("Invalid Bertini run path:" + path_);
-  }
-}
+  int         nThreads) : folder_{path + "/Bertini"}, nThreads_{nThreads} {}
 
 
 
@@ -36,7 +28,7 @@ std::vector<std::vector<double> > SolverBertini::Call(
 
 
 std::vector<std::vector<double> > SolverBertini::ReadResult(const std::vector<std::string>& varnames) {
-  std::ifstream ifile(path_ + "real_finite_solutions");
+  std::ifstream ifile(folder_.Path() + "real_finite_solutions");
   if (ifile) {
     int nsol;
     ifile >> nsol;
@@ -45,7 +37,7 @@ std::vector<std::vector<double> > SolverBertini::ReadResult(const std::vector<st
     for (auto& solution : result) {
       for (auto& var : solution) {
         if (!ifile.good()) {
-          throw std::runtime_error("Parse error in " + path_ + "real_finite_solutions");
+          throw std::runtime_error("Parse error in " + folder_.Path() + "real_finite_solutions");
         }
         ifile >> var >> dump;
       }
@@ -53,7 +45,7 @@ std::vector<std::vector<double> > SolverBertini::ReadResult(const std::vector<st
     return result;
   } else {
     throw std::runtime_error("Bertini output file " +
-                             path_ +
+                             folder_.Path() +
                              "real_finite_solutions could not be opened.");
   }
 }
@@ -62,9 +54,7 @@ std::vector<std::vector<double> > SolverBertini::ReadResult(const std::vector<st
 
 int SolverBertini::Run() {
   std::string command;
-  if (path_.size() != 0) {
-    command += "cd " + path_ + "; ";
-  }
+  command += "cd " + folder_.Path() + "; ";
   if (nThreads_ <= 1) {
     command += "bertini >/dev/null";
   } else {
@@ -79,7 +69,7 @@ void SolverBertini::WriteInput(
     const std::vector<Polynomial>&  equations,
     const std::vector<std::string>& varnames) {
   std::ofstream ofile;
-  ofile.open(path_ + std::string("input"));
+  ofile.open(folder_.Path() + std::string("input"));
   ofile << "CONFIG" << std::endl;
   ofile << "MPTYPE: 0;" << std::endl;
   ofile << "FINALTOL: 1e-5" << std::endl;

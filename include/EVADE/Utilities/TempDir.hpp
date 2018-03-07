@@ -12,7 +12,8 @@
  * temporary path. At the end of this objects lifetime all created links as well
  * as any additional files specified for cleanup are deleted and all created
  * directories are removed (if empty). Since it owns the directory the type is
- * move-only,
+ * move-only. Consecutive slashes will be replaced by a single one in all paths
+ * passed into this class.
  */
 class TempDir {
 public:

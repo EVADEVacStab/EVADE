@@ -6,7 +6,12 @@
 #include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
 #include "EVADE/ScalingPolicies/ScalingNone.hpp"
 
+#ifdef HOM4PS2
+#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
+#endif
+#ifdef BERTINI
 #include "EVADE/SolverPolicies/SolverBertini.hpp"
+#endif
 
 #include "EVADE/Models/ModelDummy.hpp"
 #include "EVADE/Models/MSSM.hpp"
@@ -14,9 +19,8 @@
 #include <algorithm>
 #include <cmath>
 
-#ifdef HOM4PS2
-#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
 
+#ifdef HOM4PS2
 TEST_CASE("Dummy no scaling", "[unit][statconds][hom4ps2]") {
   StationarityConditions<ModelDummy, ScalingNone, SolverHom4ps2> statconds;
 
@@ -217,6 +221,7 @@ TEST_CASE("MSSM with and without gscaling", "[functional][MSSM][gscaling][statco
 }
 #endif
 
+#ifdef BERTINI
 TEST_CASE("MSSM statconds scaling bertini", "[unit][mssm][statconds][bertini][gscaling]") {
   auto statconds = StationarityConditions<MSSM, ScalingGeneric, SolverBertini>();
 
@@ -281,3 +286,4 @@ TEST_CASE("MSSM statconds scaling bertini", "[unit][mssm][statconds][bertini][gs
                       FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0 }, -1.03793e+16)) != result.end());
   }
 }
+#endif

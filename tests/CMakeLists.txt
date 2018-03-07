@@ -4,6 +4,8 @@ add_library(Catch test_main.cpp)
 target_include_directories(Catch INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 
 set(PARSE_CATCH_TESTS_ADD_TO_CONFIGURE_DEPENDS ON)
+option(PARSE_CATCH_TESTS_ADD_TARGET_IN_TEST_NAME OFF)
+
 
 file(GLOB SOURCE_FILES "*.cpp")
 add_executable(tests ${SOURCE_FILES}
