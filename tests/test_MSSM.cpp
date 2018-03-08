@@ -1,5 +1,7 @@
 #include "catch.hpp"
 
+#include "config.h"
+
 #include "EVADE/StationarityConditions.hpp"
 #include "EVADE/TunnelingCalculator.hpp"
 #include "ParameterReader.hpp"
@@ -17,7 +19,7 @@
 #include <cmath>
 
 
-
+#ifdef HOM4PS2
 TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
   StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2> statconds;
   std::vector<double> testpars{
@@ -67,8 +69,9 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
                                     -1.03793e+16,
                                     3291.94)) != result.end());
 }
+#endif
 
-
+#ifdef HOM4PS2
 TEST_CASE("MSSM full testpoints", "[functional][mssm][hom4ps2][gscaling][reader][writer]") {
   ParameterReader reader(TESTDIR + std::string("/testdata_names.in"), MSSM::ParameterNames());
 
@@ -107,3 +110,4 @@ TEST_CASE("MSSM full testpoints", "[functional][mssm][hom4ps2][gscaling][reader]
     }
   }
 }
+#endif

@@ -17,7 +17,7 @@
 #include <algorithm>
 #include <cmath>
 
-
+#ifdef HOM4PS2
 TEST_CASE("Dummy no scaling", "[unit][statconds][hom4ps2]") {
   StationarityConditions<ModelDummy, ScalingNone, SolverHom4ps2> statconds;
 
@@ -36,7 +36,9 @@ TEST_CASE("Dummy no scaling", "[unit][statconds][hom4ps2]") {
                       FieldspacePoint({ 0., 0. }, -1000.)) != result.end());
   }
 }
+#endif
 
+#ifdef HOM4PS2
 TEST_CASE("Dummy generic scaling", "[unit][statconds][hom4ps2][gscaling]") {
   StationarityConditions<ModelDummy, ScalingGeneric, SolverHom4ps2> statconds;
 
@@ -55,7 +57,9 @@ TEST_CASE("Dummy generic scaling", "[unit][statconds][hom4ps2][gscaling]") {
                       FieldspacePoint({ 0., 0. }, -1000.)) != result.end());
   }
 }
+#endif
 
+#ifdef HOM4PS2
 TEST_CASE("MSSM statconds no scaling", "[unit][statconds][hom4ps2][mssm]") {
   StationarityConditions<MSSM, ScalingNone, SolverHom4ps2> statconds;
   std::vector<double> testpars{
@@ -115,9 +119,9 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][hom4ps2][mssm]") {
                       FieldspacePoint({ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0)) != result.end());
   }
 }
+#endif
 
-
-
+#ifdef HOM4PS2
 TEST_CASE("MSSM statconds generic scaling", "[unit][mssm][statconds][hom4ps2][gscaling]") {
   StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2> statconds;
   std::vector<double> testpars{
@@ -181,7 +185,9 @@ TEST_CASE("MSSM statconds generic scaling", "[unit][mssm][statconds][hom4ps2][gs
                       FieldspacePoint({ 36873.5, 0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0 }, -1.03793e+16)) != result.end());
   }
 }
+#endif
 
+#ifdef HOM4PS2
 TEST_CASE("MSSM with and without gscaling", "[functional][MSSM][gscaling][statconds][HOM4PS2]") {
   StationarityConditions<MSSM, ScalingNone, SolverHom4ps2>    noScale;
   StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2> withScale;
@@ -216,6 +222,7 @@ TEST_CASE("MSSM with and without gscaling", "[functional][MSSM][gscaling][statco
     REQUIRE(std::find(resScalingGeneric.begin(), resScalingGeneric.end(), x) != resScalingGeneric.end());
   }
 }
+#endif
 
 #ifdef BERTINI
 TEST_CASE("MSSM statconds scaling bertini", "[unit][mssm][statconds][bertini][gscaling]") {

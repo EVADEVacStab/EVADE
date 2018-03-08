@@ -1,11 +1,14 @@
 #include "catch.hpp"
+
+#include "config.h"
+
 #include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
 #include "EVADE/Polynomial.hpp"
 
 #include <algorithm>
 #include <cmath>
 
-
+#ifdef HOM4PS2
 TEST_CASE("HOM4PS2", "[unit][hom4ps2]") {
   Polynomial eq1;
 
@@ -63,3 +66,4 @@ TEST_CASE("HOM4PS2", "[unit][hom4ps2]") {
     REQUIRE(result[3][1] == CatchApprox(2.));
   }
 }
+#endif

@@ -1,0 +1,29 @@
+find_program(HOM4PS2 hom4ps2 HINTS "${TOOLSDIR}/HOM4PS2" DOC "path to hom4ps2")
+
+
+IF(NOT HOM4PS2)
+  IF (HOM4PS2_FIND_REQUIRED)
+		MESSAGE(STATUS "Downloading HOM4PS2")
+		file(MAKE_DIRECTORY ${TOOLSDIR})
+		file(
+			DOWNLOAD
+				http://www.math.nsysu.edu.tw/~leetsung/works/HOM4PS_soft_files/HOM4PS2_64-bit.tar.gz
+				${CMAKE_BINARY_DIR}/HOM4PS2.tar.gz
+			EXPECTED_MD5
+				134a2539faf2c0596eaf039e7ccc1677
+		)
+		execute_process(
+			COMMAND
+				${CMAKE_COMMAND} -E tar xzf ${CMAKE_BINARY_DIR}/HOM4PS2.tar.gz
+			WORKING_DIRECTORY
+				${TOOLSDIR}
+		)
+		find_program(HOM4PS2 hom4ps2 HINTS "${TOOLSDIR}/HOM4PS2" DOC "path to hom4ps2")
+	ELSE(HOM4PS2_FIND_REQUIRED)
+		MESSAGE(STATUS "Could not find HOM4PS2. Disabled the HOM4PS2 Solver...")
+	ENDIF (HOM4PS2_FIND_REQUIRED)
+ENDIF(NOT HOM4PS2)
+
+IF(HOM4PS2 AND NOT HOM4PS2_FIND_QUIETLY)
+	MESSAGE(STATUS "Found hom4ps2: ${HOM4PS2}")
+ENDIF(HOM4PS2 AND NOT HOM4PS2_FIND_QUIETLY)
