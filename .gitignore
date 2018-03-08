@@ -51,9 +51,7 @@ src/lib/Models/*.cpp
 !src/lib/Models/ModelDummy.cpp
 
 # HOM4PS2
-tools/*
-!tools/Mathematica/GenerateModel.m
-!tools/cmake
+tools/HOM4PS2
 
 # bin
 bin/*
