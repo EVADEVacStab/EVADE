@@ -51,7 +51,7 @@ slhapars = {mu -> SLHA::HMIX[1], v0 -> SLHA::HMIX[3],
    Tb -> SLHA::TD[3, 3], Tl -> SLHA::TE[3, 3]};
 V = ComplexExpand[
    V0 /. slhapars /. {Hup -> hup/norm, Hdm -> hdm/norm,
-      Hu0 -> hu0/norm, Hd0 -> hd0/norm, S -> s /norm, bl -> bl/norm,
+      Hu0 -> hu0/norm, Hd0 -> hd0/norm, bl -> bl/norm,
       br -> br/norm, tl -> tl/norm, tr -> tr/norm, ll -> ll/norm,
       lr -> lr/norm, vl -> vl/norm} /. {hup -> vhurp + I vhuip,
      hdm -> vhdrm + I vhdim, hu0 -> vhur0 + I vhui0,
