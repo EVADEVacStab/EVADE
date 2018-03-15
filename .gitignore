@@ -59,3 +59,8 @@ bin/*
 
 # Plots
 Plots/*
+
+# Python
+tools/python/*
+!tools/python/EVADEPlotting.py
+!tools/python/MSSM_functions.py
