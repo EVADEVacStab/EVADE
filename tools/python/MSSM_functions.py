@@ -2,9 +2,9 @@ import numpy as np
 
 def index():
     from pandaslha import slhakey_to_index
-    blocks = ['MINPAR']+['SMINPUTS']*7+['GAUGE']*4+['HMIX']*9+['MSOFT']*6 +['YU']*10+['YD']*10+['YE']*10 +['TU']*10+['TD']*10+['TE']*10 +['MSQ2']*10+['MSL2']*10+['MSD2']*10+['MSU2']*10+['MSE2']*10
+    blocks = ['MINPAR']+['SMINPUTS']*7+['GAUGE']*4+['HMIX']*9+['MSOFT']*6 +['YU']*10+['YD']*10+['YE']*10 +['TU']*10+['TD']*10+['TE']*10+['AU']*10+['AD']*10+['AE']*10 +['MSQ2']*10+['MSL2']*10+['MSD2']*10+['MSU2']*10+['MSE2']*10
 
-    keys = [3, 1, 2, 3, 4, 5, 6, 7, 'Q', 1, 2, 3, 'Q', 1, 2, 3, 4, 10, 101, 102, 103, 'Q', 1, 2, 3, 21, 22]+['Q', (1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)]*11
+    keys = [3, 1, 2, 3, 4, 5, 6, 7, 'Q', 1, 2, 3, 'Q', 1, 2, 3, 4, 10, 101, 102, 103, 'Q', 1, 2, 3, 21, 22]+['Q', (1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)]*14
 
     return [slhakey_to_index(x) for x in zip(blocks,keys)]
 
@@ -44,10 +44,16 @@ def createpoint(tbeta,mu,mAsq=None,mHcsq=None,Tu3=None,Td3=None,Te3=None,At=None
 
     if Tu3==None:
         Tu3 = At * m_top/v_ew*np.sqrt(2)/np.sin(beta)
+    if At==None:
+        At = Tu3 / (m_top/v_ew*np.sqrt(2)/np.sin(beta))
     if Td3==None:
         Td3 = Ab * m_bot/v_ew*np.sqrt(2)/np.cos(beta)
+    if Ab==None:
+        Ab = Td3 / (m_bot/v_ew*np.sqrt(2)/np.cos(beta))
     if Te3==None:
         Te3 = Al * m_tau/v_ew*np.sqrt(2)/np.cos(beta)
+    if Al==None:
+        Al = Te3 / (m_tau/v_ew*np.sqrt(2)/np.cos(beta))
     if mAsq==None:
         mAsq = mHcsq - 80.385**2
 
@@ -151,6 +157,39 @@ def createpoint(tbeta,mu,mAsq=None,mHcsq=None,Tu3=None,Td3=None,Te3=None,At=None
         0.,
         0.,
         Te3,
+        # AU
+        msusy,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        At,
+        # AD
+        msusy,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        Ab,
+        # AE
+        msusy,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        0.,
+        Al,
         # MSQ2
         msusy,
         msq2[0],
@@ -290,8 +329,9 @@ def categorize(df,kind,tol=1e-3):
     b = (vev('vdlr3'))&(vev('vdrr3'))
     l = (vev('velr3'))&(vev('verr3'))
     v = (vev('vvlr3'))
-    return {r"$H$ vevs":h&np.invert(t|b|l|v|stable),
-    r"$H,\tilde{t}$ vevs":h&t&np.invert(b|l|v|stable),
-    r"$H,\tilde{b}$ vevs":h&b&np.invert(t|l|v|stable),
-    r"$H,\tilde{\tau}$ vevs":h&l&np.invert(t|b|v|stable),
-    r"$H,\tilde{\tau},\tilde{\nu}$ vevs":h&l&v&np.invert(t|b|stable)}
+    return [
+        [h&t&np.invert(b|l|v|stable),{"label":r"$H,\tilde{t}$ vevs",'c':'C1'}],
+        [h&b&np.invert(t|l|v|stable),{'label':r"$H,\tilde{b}$ vevs",'c':'C0'}],
+        [h&l&np.invert(t|b|v|stable),{'label':r"$H,\tilde{\tau}$ vevs",'c':'C2'}],
+        [h&l&v&np.invert(t|b|stable),{'label':r"$H,\tilde{\tau},\tilde{\nu}$ vevs",'c':'C4'}],
+        [h&np.invert(t|b|l|v|stable),{'label':r"$H$ vevs",'c':'C5'}]]

@@ -26,6 +26,6 @@ def plotStability(ax,df,x,y,plotsettings):
         ax.scatter(df[error][x],df[error][y],c="C6",label="ERROR",**plotsettings)
 
 def plotMinimum(ax,df,x,y,categorize,kind,plotsettings):
-    for index,(name,key) in enumerate(categorize(df,kind).items()):
+    for key,options in categorize(df,kind):
         if(np.any(key)):
-            ax.scatter(df[key][x],df[key][y],label=name,c='C'+str(index),**plotsettings)
+            ax.scatter(df[key][x],df[key][y],**options,**plotsettings)
