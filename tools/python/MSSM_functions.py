@@ -264,19 +264,9 @@ def check_tree_masssq(s):
             return s['stable']
     return min(tree_masssq(s))>-1e-3
 
-def resum_delta_b(s):
-    """
-    Performs a resummation of the bottom Yukawa coupling. Returns false if the required squark masses are negative.
-    """
-    from math import log,pi
+def stop_masssq(s):
     from numpy.linalg import eigvalsh
-    import numpy as np
-    def Ii(a, b, c):
-        if abs(c)<1e-10:
-            return log(a**2/b**2)/(a**2-b**2)
-        else:
-            return (a**2*b**2*log(a**2/b**2) + b**2*c**2*log(b**2/c**2) + c**2*a**2*log(c**2/a**2))/((a**2 - b**2) * (b**2 - c**2) * (a**2 - c**2))
-    mst2 = eigvalsh([
+    return eigvalsh([
         [s['MSQ2_3_3']+s['HMIX_103']**2*s['YU_3_3']**2,
             s['HMIX_103']*s['TU_3_3']-s['HMIX_1']*s['HMIX_102']*s['YU_3_3']
             ],
@@ -284,11 +274,10 @@ def resum_delta_b(s):
             s['MSU2_3_3']+s['HMIX_103']**2*s['YU_3_3']**2
             ]
         ])
-    if np.min(mst2)<0:
-        return False
-    mst = np.sqrt(mst2)
 
-    msb2 = eigvalsh([
+def sbot_masssq(s):
+    from numpy.linalg import eigvalsh
+    return eigvalsh([
         [s['MSQ2_3_3']+s['HMIX_102']**2*s['YD_3_3']**2,
             s['HMIX_102']*s['TD_3_3']-s['HMIX_1']*s['HMIX_103']*s['YD_3_3']
             ],
@@ -296,6 +285,24 @@ def resum_delta_b(s):
             s['MSD2_3_3']+s['HMIX_102']**2*s['YD_3_3']**2,
             ]
         ])
+
+def resum_delta_b(s):
+    """
+    Performs a resummation of the bottom Yukawa coupling. Returns false if the required squark masses are negative.
+    """
+    from math import log,pi
+    import numpy as np
+    def Ii(a, b, c):
+        if abs(c)<1e-10:
+            return log(a**2/b**2)/(a**2-b**2)
+        else:
+            return (a**2*b**2*log(a**2/b**2) + b**2*c**2*log(b**2/c**2) + c**2*a**2*log(c**2/a**2))/((a**2 - b**2) * (b**2 - c**2) * (a**2 - c**2))
+    mst2 = stop_masssq(s)
+    if np.min(mst2)<0:
+        return False
+    mst = np.sqrt(mst2)
+
+    msb2 = sbot_masssq(s)
     if np.min(msb2)<0:
         return False
     msb = np.sqrt(msb2)
