@@ -29,7 +29,7 @@ int main(
   if ((argc != 2) ||
       (static_cast<std::string>("-h").compare(argv[1]) == 0) ||
       (static_cast<std::string>("--help").compare(argv[1]) == 0)) {
-    std::cerr << "Usage: " << std::endl << argv[0] << " path_to_cfg_file" << std::endl;
+    std::cerr << "Usage: \n" << argv[0] << " path_to_cfg_file\n";
     return(EXIT_FAILURE);
   }
 
@@ -65,22 +65,22 @@ int main(
   std::vector<double> pars;
   std::string         pointID;
 
-  std::cout << "Starting EVADE run in the N2HDM using HOM4PS2." << std::endl;
-  std::cout << "-----------------------" << std::endl;
+  std::cout << "Starting EVADE run in the N2HDM using HOM4PS2.\n";
+  std::cout << "-----------------------\n";
 
   while (reader.GetPoint(pointID, pars)) {
-    std::cout << "Running point: " << pointID << std::endl;
+    std::cout << "Running point: " << pointID << "\n";
     std::vector<FieldspacePoint> result;
     for (const auto& fieldSet: fieldSets) {
       std::cout << "Solving stationarity conditions for field set [ ";
       for (const auto& field:fieldSet) {
         std::cout << field << " ";
       }
-      std::cout << " ] ..." << std::endl;
+      std::cout << " ] ...\n";
       auto tempRes = statconds.SolveForFields(pars, fieldSet);
       result.insert(result.end(), tempRes.begin(), tempRes.end());
     }
-    std::cout << "Calculating bounce actions..." << std::endl;
+    std::cout << "Calculating bounce actions...\n";
     std::sort(result.begin(), result.end());
     result.erase(std::unique(result.begin(), result.end()), result.end());
     auto tunnel = TunnelCalc(pars);
@@ -88,13 +88,13 @@ int main(
       tunnel.CalculateBounce(x);
     }
     writer.Write(pointID, result);
-    std::cout << "-----------------------" << std::endl;
+    std::cout << "-----------------------\n";
   }
 }
 
 
 
 catch (std::exception& ex) {
-  std::cerr << ex.what() << std::endl;
+  std::cerr << ex.what() << "\n";
   return(EXIT_FAILURE);
 }
