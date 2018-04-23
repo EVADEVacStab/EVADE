@@ -90,7 +90,7 @@ def categorize(df, kind, tol=1e-3):
     import matplotlib.pyplot as plt
     def vev(name):
         return np.abs(df[kind + name]) > tol
-    stable = df.fast_B == -2
+    stable = (df.fast_B == -2)|(df.fast_B == -3)|(df.fast_B == -4)
     rd = (vev('vh1r0')) & (vev('vh2r0'))
     s = vev('vhsr0')
     cp = vev('vh2i0')

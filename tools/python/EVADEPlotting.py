@@ -1,16 +1,20 @@
 import matplotlib.pyplot as plt
-import pandas as pd
 import numpy as np
-import sys
-sys.path.insert(0,"/home/jonasw/EVADE/tools/python")
 
 def plotStability(ax,df,x,y,plotsettings):
+    uncalculated   = -1
+    initial        = -2
+    initDegenerate = -3
+    notDeeper      = -4
+    unbounded      = -5
+
     long_lived = df.fast_B>460
     med_lived = (df.fast_B>380)&(df.fast_B<460)
     short_lived = (df.fast_B>0)&(df.fast_B<380)
     tachyonic = (df.fast_B==0)
-    stable = df.fast_B==-2
-    error = (df.fast_B<0)&(df.fast_B!=-2)
+    stable = (df.fast_B==initial)|(df.fast_B==initDegenerate)|(df.fast_B==notDeeper)
+    unbounded = df.stat_nUnbounded>0
+    error = (df.fast_B<-3)|(df.fast_B==-1)
     if np.any(med_lived):
         ax.scatter(df[med_lived][x],df[med_lived][y],c="C1",label=r"$\tau\approx T_H$",**plotsettings)
     if np.any(short_lived):
@@ -21,6 +25,8 @@ def plotStability(ax,df,x,y,plotsettings):
         ax.scatter(df[stable][x],df[stable][y],c="C2",label="stable",**plotsettings)
     if np.any(long_lived):
         ax.scatter(df[long_lived][x],df[long_lived][y],c="C0",label=r"$\tau>10^3T_H$",**plotsettings)
+    if np.any(unbounded):
+        ax.scatter(df[unbounded][x],df[unbounded][y],c="C5",label=r"$unbounded$",**plotsettings)
     if np.any(error):
         ax.scatter(df[error][x],df[error][y],c="C6",label="ERROR",**plotsettings)
 

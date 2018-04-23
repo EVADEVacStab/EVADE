@@ -1,5 +1,7 @@
 #include "EVADE/BouncePolicies/BounceQuartic.hpp"
 
+#include "EVADE/FieldspacePoint.hpp"
+
 static constexpr double pi = 3.141592653589793238462643383279502884197169399375105820974944592307816406286;
 
 #include <stdexcept>
@@ -16,10 +18,10 @@ double QuarticBounce(
     return 0.; // no minimum at initial point
   }
   if (lam < 0) {
-    throw std::runtime_error("Unbounded.");
+    return static_cast<double>(BounceCodes::unbounded);
   }
   if (msq > A * A / 4. / lam) {
-    return -3;
+    return static_cast<double>(BounceCodes::notDeeper);
   }
 
   using std::pow;

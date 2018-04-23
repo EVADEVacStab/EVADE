@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <exception>
 
+
+
 StabilityOutput::StabilityOutput(
   const std::string&       filepath,
   std::vector<std::string> fieldnames) :
@@ -10,14 +12,18 @@ StabilityOutput::StabilityOutput(
   if (file_.fail()) {
     throw std::runtime_error("ParameterReader cannot open the output file " + filepath);
   }
-  file_ << "index\tinit_V";
+  file_ << "index\tstat_nTot\tstat_nDeep\tstat_nDeg\tstat_nUnbounded";
+  file_ << "\tinit_V";
   for (const auto& x : fieldnames) {
     file_ << "\tinit_" << x;
   }
+
+
   file_ << "\tfast_B\tfast_V";
   for (const auto& x : fieldnames) {
     file_ << "\tfast_" << x;
   }
+
   file_ << "\tdeep_B\tdeep_V";
   for (const auto& x : fieldnames) {
     file_ << "\tdeep_" << x;
@@ -30,10 +36,16 @@ StabilityOutput::StabilityOutput(
 void StabilityOutput::Write(
     const std::string&           pointID,
     std::vector<FieldspacePoint> results) {
-  file_ << pointID << "\t"
-        << GetInitial(results).ToString(false, false, 6, "\t") << "\t"
+  auto stats = CountStatistics(results);
+
+  file_ << pointID << "\t";
+  for (size_t x : CountStatistics(results)) {
+    file_ << x << "\t";
+  }
+
+  file_ << GetInitial(results).ToString(false, false, 6, "\t") << "\t"
         << GetFastest(results).ToString(false, true, 6, "\t") << "\t"
-        << GetDeepest(results).ToString(false, true, 6, "\t") << std::endl;
+        << GetDeepest(results).ToString(false, true, 6, "\t") << "\n";
 }
 
 
@@ -46,8 +58,8 @@ const FieldspacePoint& GetFastest(const std::vector<FieldspacePoint>& points) {
 
 const FieldspacePoint& GetDeepest(const std::vector<FieldspacePoint>& points) {
   auto lessNoBounce = [](FieldspacePoint a, FieldspacePoint b) {
-                        a.SetBounce(-1.);
-                        b.SetBounce(-1.);
+                        a.SetBounce(BounceCodes::uncalculated);
+                        b.SetBounce(BounceCodes::uncalculated);
                         return a < b;
                       };
 
@@ -58,7 +70,7 @@ const FieldspacePoint& GetDeepest(const std::vector<FieldspacePoint>& points) {
 
 const FieldspacePoint& GetInitial(const std::vector<FieldspacePoint>& points) {
   auto isInitial = [](const FieldspacePoint x) {
-                     return x.GetBounce() < -1.5 && x.GetBounce() > -2.5;
+                     return static_cast<BounceCodes>(x.GetBounce()) == BounceCodes::initial;
                    };
 
   auto it = std::find_if(points.begin(), points.end(), isInitial);
@@ -69,4 +81,31 @@ const FieldspacePoint& GetInitial(const std::vector<FieldspacePoint>& points) {
   } else {
     return *it;
   }
+}
+
+
+
+std::vector<size_t> CountStatistics(const std::vector<FieldspacePoint>& points) {
+  auto isInitialOrDegenerate = [](const FieldspacePoint x) {
+                                 return (static_cast<BounceCodes>(x.GetBounce()) == BounceCodes::initial) ||
+                                        (static_cast<BounceCodes>(x.GetBounce()) == BounceCodes::initDegenerate);
+                               };
+  size_t nDegenerate = std::count_if(points.begin(), points.end(), isInitialOrDegenerate);
+
+  auto isTunnelTarget = [](const FieldspacePoint x) {
+                          return x.GetBounce() >= 0.;
+                        };
+  size_t nDeep = std::count_if(points.begin(), points.end(), isTunnelTarget);
+
+  size_t nTot = points.size();
+
+  auto isUnbounded = [](const FieldspacePoint x) {
+                       return static_cast<BounceCodes>(x.GetBounce()) == BounceCodes::unbounded;
+                     };
+
+  size_t nUnbounded = std::count_if(points.begin(), points.end(), isUnbounded);
+
+  return {
+           nTot, nDeep, nDegenerate, nUnbounded
+  };
 }

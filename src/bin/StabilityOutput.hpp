@@ -72,4 +72,13 @@ const FieldspacePoint& GetFastest(const std::vector<FieldspacePoint>& points);
 const FieldspacePoint& GetInitial(const std::vector<FieldspacePoint>& points);
 
 
+/**
+ * Counts the number of points, the number of deeper points and the number of
+ * points degenerate with the initial vacuum.
+ * @param  points the points to look in
+ * @return        {# of points, # of deeper points, # of degenerate points}
+ */
+std::vector<size_t> CountStatistics(const std::vector<FieldspacePoint>& points);
+
+
 #endif

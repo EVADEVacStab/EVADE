@@ -7,6 +7,20 @@
 #include <iosfwd>
 #include <string>
 
+
+/**
+ * Status codes for the bounce. If the bounce has a negative value it will correspond to one of these status codes.
+ */
+enum class BounceCodes
+{
+  uncalculated   = -1, //< The bounce has not yet been calculated. Should never appear in the output.
+  initial        = -2, //< This point is the initial vacuum, no tunneling possible.
+  initDegenerate = -3, //< This point is degenerate with the initial vacuum, no tunneling possible.
+  notDeeper      = -4, //< There is no deeper minimum un this direction.
+  unbounded      = -5  //< The potential is unbounded in this direction.
+};
+
+
 /**
  * A utility class containing a vector of fields with a corresponding value of
  * the potential at that point. This defines comparison operators which order
@@ -54,14 +68,12 @@ public:
                         const FieldspacePoint& rhs);
 
   /**
-   * Checks if this point has a strictly deeper value of the potential than the
-   * given one. This condition has to be fulfilled for tunneling from the given
-   * point to this one to be possible.
-   * This takes the appropriate numerical tolerance into account.
+   * Checks if the this points value of the potential is equal within numerical
+   * tolerance to the given point.
    * @param  comp the point to compare with
-   * @return      is this deeper than comp
+   * @return      is this degenerate with comp
    */
-  bool StrictlyDeeperThan(const FieldspacePoint& comp);
+  bool PotentialDegenerate(const FieldspacePoint& comp);
 
   /**
    * Constructs a FieldspacePoint.
@@ -72,7 +84,7 @@ public:
   explicit FieldspacePoint(
     const std::vector<double>& fields,
     double                     pot,
-    double                     bounce = -1.);
+    double                     bounce = static_cast<double>(BounceCodes::uncalculated));
 
   /**
    * Constructs a FieldspacePoint.
@@ -83,7 +95,7 @@ public:
   explicit FieldspacePoint(
     std::vector<double>&& fields,
     double                pot,
-    double                bounce = -1.);
+    double                bounce = static_cast<double>(BounceCodes::uncalculated));
 
   /**
    * Get the value of the potential.
@@ -108,6 +120,12 @@ public:
    * @param value bounce for this FieldspacePoint
    */
   void SetBounce(double value) noexcept;
+
+  /**
+   * Set the bounce to a special value.
+   * @param status status code to set
+   */
+  void SetBounce(BounceCodes status) noexcept;
 
   /**
    * Allow iteration over the field values.

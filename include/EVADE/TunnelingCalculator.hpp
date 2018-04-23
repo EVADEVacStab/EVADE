@@ -47,17 +47,24 @@ public:
   /**
    * Calculates the bounce according to BouncePolicy and OptimizationPolicy.
    * Calls OptimizationPolicy::Run with the direction from the initial vacuuum
-   * to the target point and the BouncePolicy object as arguments. If the
-   * argument is the initial vacuum its bounce value is instead set to the -2.
+   * to the target point and the BouncePolicy object as arguments.
+   * If the argument is the initial vacuum its bounce value is instead set to
+   * BounceCodes::initial. If the target point is degenerate with the
+   * initial point it is set to BounceCodes::initDegenerate. If it is not deeper
+   * it is set to BounceCodes::notDeeper.
    * @param  toPoint the target point
    * @return         the optimized bounce action
    */
   void CalculateBounce(FieldspacePoint& toPoint) {
     if (toPoint == initialVac_) {
-      toPoint.SetBounce(-2.);
-    } else if (toPoint.StrictlyDeeperThan(initialVac_)) {
+      toPoint.SetBounce(BounceCodes::initial);
+    } else if (toPoint.PotentialDegenerate(initialVac_)) {
+      toPoint.SetBounce(BounceCodes::initDegenerate);
+    } else if (toPoint.GetPot() < initialVac_.GetPot()) {
       std::vector<double> direction = ToDirection(initialVac_, toPoint);
       toPoint.SetBounce(OptimizationPolicy::Run(direction, bounce_));
+    } else {
+      toPoint.SetBounce(BounceCodes::notDeeper);
     }
   }
 };

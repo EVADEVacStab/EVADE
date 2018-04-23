@@ -9,14 +9,24 @@
 
 TEST_CASE("Calculate tunneling for Dummy", "[unit][tunneling]") {
   TunnelingCalculator<ModelDummy, OptimizationNone, BounceQuartic> test({});
-  FieldspacePoint testpoint1({ 1., 0. }, -10);
-  FieldspacePoint testpoint2({ 100., 2. }, -10000);
-  test.CalculateBounce(testpoint1);
-  test.CalculateBounce(testpoint2);
 
+  std::vector<FieldspacePoint> testpoints{
+    FieldspacePoint(ModelDummy::InitialVacuum({}),
+                    ModelDummy::V({}, ModelDummy::InitialVacuum({}))), // initial
+    FieldspacePoint({ 1., 0. }, -1000),                                // degenerate
+    FieldspacePoint({ 100., 2. }, -10000),                             // deeper and valid
+    FieldspacePoint({ -100., 2. }, 100)                                // not deeper
+  };
 
-  REQUIRE(testpoint1.GetBounce() == CatchApprox(-1.));
-  REQUIRE(testpoint2.GetBounce() == CatchApprox(990.884));
+  for (auto& x : testpoints) {
+    test.CalculateBounce(x);
+  }
+  INFO(ModelDummy::V({}, ModelDummy::InitialVacuum({})));
+
+  REQUIRE(testpoints[0].GetBounce() == CatchApprox(static_cast<double>(BounceCodes::initial)));
+  REQUIRE(testpoints[1].GetBounce() == CatchApprox(static_cast<double>(BounceCodes::initDegenerate)));
+  REQUIRE(testpoints[2].GetBounce() == CatchApprox(990.884));
+  REQUIRE(testpoints[3].GetBounce() == CatchApprox(static_cast<double>(BounceCodes::notDeeper)));
 }
 
 TEST_CASE("Calculate tunneling MSSM", "[unit][tunneling][MSSM]") {

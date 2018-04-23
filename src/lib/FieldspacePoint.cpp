@@ -84,6 +84,12 @@ void FieldspacePoint::SetBounce(double value) noexcept {
 
 
 
+void FieldspacePoint::SetBounce(BounceCodes status) noexcept {
+  bounce_ = static_cast<double>(status);
+}
+
+
+
 std::vector<double>::const_iterator FieldspacePoint::begin() const noexcept {
   return fields_.begin();
 }
@@ -180,8 +186,8 @@ bool operator<(
 
 
 
-bool FieldspacePoint::StrictlyDeeperThan(const FieldspacePoint& comp) {
-  return (pot_ < comp.pot_) && !EqualPot(comp);
+bool FieldspacePoint::PotentialDegenerate(const FieldspacePoint& comp) {
+  return EqualPot(comp);
 }
 
 
