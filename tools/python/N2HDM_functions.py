@@ -1,5 +1,22 @@
 import numpy as np
 
+def fromScannerS(input, output):
+    import pandas as pd
+
+    df = pd.read_table(input,index_col=False)
+    list(df)
+    df.rename(columns={
+        'p_mH1':'mH1','p_mH2':'mH2','p_mH3':'mH3','p_mA':'mA','p_mHc':'mHc',
+        'p_tbeta':'tbeta','p_a1':'a1','p_a2':'a2','p_a3':'a3',
+        'p_m12sq':'m12sq','p_vs':'vs',
+        'p_L1':'L1', 'p_L2':'L2', 'p_L3':'L3', 'p_L4':'L4', 'p_L5':'L5', 'p_L6':'L6', 'p_L7':'L7', 'p_L8':'L8',
+        'p_u11sq':'m11sq', 'p_u22sq':'m22sq', 'p_ussq':'mssq'},inplace=True)
+
+    df['beta'] = np.arctan(df['tbeta'])
+    df['vSM'] = 246.21845810181634
+
+    df.to_csv(output,sep='\t')
+
 
 def index():
     return [
@@ -70,6 +87,7 @@ def process_df(df):
 
 
 def categorize(df, kind, tol=1e-3):
+    import matplotlib.pyplot as plt
     def vev(name):
         return np.abs(df[kind + name]) > tol
     stable = df.fast_B == -2
