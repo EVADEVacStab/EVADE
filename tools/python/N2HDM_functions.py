@@ -97,16 +97,18 @@ def categorize(df, kind, tol=1e-3):
     cb = vev('vh2rp')
     return [
         [rd & np.invert(s | cp | cb | stable), {
-            "label": r"normal $H$ vevs", 'c': 'C1'}],
+            "label": r"normal $H$ VEVs", 'c': 'C0'}],
         [rd & s & np.invert(cp | cb | stable), {
-            "label": r"normal $H, S$ vevs", 'c': 'C2'}],
+            "label": r"normal $H, S$ VEVs", 'c': 'C1'}],
+        [s & np.invert(cp | cb | rd | stable), {
+            "label": r"only $S$ VEVs", 'c': 'C2'}],
         [rd & cp & np.invert(s | cb | stable), {
-            "label": r"CP-breaking $H$ vevs", 'c': 'C3'}],
+            "label": r"CP-breaking $H$ VEVs", 'c': 'C3'}],
         [rd & cp & s & np.invert(cb | stable), {
-            "label": r"CP-breaking $H, S$ vevs", 'c': 'C4'}],
-        [rd & cb & np.invert(s | cb | stable), {
-            "label": r"$e$-breaking $H$ vevs", 'c': 'C5'}],
-        [rd & cb & s & np.invert(cb | stable), {"label": r"$e$-breaking $H, S$ vevs", 'c': 'C6'}]]
+            "label": r"CP-breaking $H, S$ VEVs", 'c': 'C4'}],
+        [rd & cb & np.invert(s | cp | stable), {
+            "label": r"$e$-breaking $H$ VEVs", 'c': 'C5'}],
+        [rd & cb & s & np.invert(cp | stable), {"label": r"$e$-breaking $H, S$ VEVs", 'c': 'C6'}]]
 
 
 def bounded_cstyle(r):
