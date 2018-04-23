@@ -16,7 +16,7 @@
 class ParameterReader {
   std::ifstream file_;
   std::vector<size_t> columns_;
-
+  size_t nPoints_ = 0;
 public:
 
   /**
@@ -50,6 +50,12 @@ public:
    */
   bool GetPoint(std::string&         pointID,
                 std::vector<double>& parameters);
+
+  /**
+   * Get the total number of parameter points in the current file.
+   * @return number of points
+   */
+  size_t NPoints() const;
 };
 
 

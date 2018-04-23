@@ -7,6 +7,22 @@
 #include <algorithm>
 
 
+namespace {
+size_t CountLines(const std::string& filepath) {
+  size_t n = 0;
+
+  std::string s;
+
+  std::ifstream linecount(filepath);
+  while (!linecount.eof()) {
+    std::getline(linecount, s);
+    ++n;
+  }
+  return n - 1;
+}
+}
+
+
 ParameterReader::ParameterReader(
   const std::string& filepath,
   size_t             nParams) :
@@ -16,6 +32,8 @@ ParameterReader::ParameterReader(
   if (file_.fail()) {
     throw std::runtime_error("ParameterReader cannot open the input file " + filepath);
   }
+  nPoints_ = CountLines(filepath) - 1;
+
   columns_.resize(nParams);
   size_t i = 0;
   for (auto& x : columns_) {
@@ -34,6 +52,7 @@ ParameterReader::ParameterReader(
   if (file_.fail()) {
     throw std::runtime_error("ParameterReader cannot open the input file " + filepath);
   }
+  nPoints_ = CountLines(filepath) - 1;
 }
 
 
@@ -47,6 +66,7 @@ ParameterReader::ParameterReader(
   if (file_.fail()) {
     throw std::runtime_error("ParameterReader cannot open the input file " + filepath);
   }
+  nPoints_ = CountLines(filepath) - 1;
 
   size_t nParam = columnNames.size();
   //read first row and split into words
@@ -123,4 +143,10 @@ bool ParameterReader::GetPoint(
     }
   }
   return false;
+}
+
+
+
+size_t ParameterReader::NPoints() const {
+  return nPoints_;
 }
