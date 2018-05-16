@@ -8,8 +8,8 @@ def plotStability(ax,df,x,y,plotsettings):
     notDeeper      = -4
     unbounded      = -5
 
-    long_lived = df.fast_B>460
-    med_lived = (df.fast_B>380)&(df.fast_B<460)
+    long_lived = df.fast_B>430
+    med_lived = (df.fast_B>380)&(df.fast_B<430)
     short_lived = (df.fast_B>0)&(df.fast_B<380)
     tachyonic = (df.fast_B==0)
     stable = (df.fast_B==initial)|(df.fast_B==initDegenerate)|(df.fast_B==notDeeper)
