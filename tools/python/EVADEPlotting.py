@@ -18,13 +18,13 @@ def plotStability(ax,df,x,y,plotsettings):
     if np.any(med_lived):
         ax.scatter(df[med_lived][x],df[med_lived][y],c="C1",label=r"$\tau\approx T_H$",**plotsettings)
     if np.any(short_lived):
-        ax.scatter(df[short_lived][x],df[short_lived][y],c="C3",label=r"$\tau<10^{-3}T_H$",**plotsettings)
+        ax.scatter(df[short_lived][x],df[short_lived][y],c="C3",label=r"$short-lived$",**plotsettings)
     if np.any(tachyonic):
         ax.scatter(df[tachyonic][x],df[tachyonic][y],c="C4",label="tachyonic",**plotsettings)
     if np.any(stable):
         ax.scatter(df[stable][x],df[stable][y],c="C2",label="stable",**plotsettings)
     if np.any(long_lived):
-        ax.scatter(df[long_lived][x],df[long_lived][y],c="C0",label=r"$\tau>10^3T_H$",**plotsettings)
+        ax.scatter(df[long_lived][x],df[long_lived][y],c="C0",label=r"$long-lived$",**plotsettings)
     if np.any(unbounded):
         ax.scatter(df[unbounded][x],df[unbounded][y],c="C5",label=r"$unbounded$",**plotsettings)
     if np.any(error):
