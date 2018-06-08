@@ -1,74 +1,63 @@
 #include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
-
 #include "SolverUtils.hpp"
 #include "config.h"
 
-#include <fstream>
-#include <limits>
 #include <algorithm>
-#include <iostream>
 #include <complex>
+#include <fstream>
+#include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 
-
-SolverHom4ps2::SolverHom4ps2(
-  const std::string& path,
-  HomType            homtype) : folder_{path + "/HOM4PS2_"}, homtype_{homtype} {
+SolverHom4ps2::SolverHom4ps2(const std::string &path, HomType homtype)
+    : folder_{path + "/HOM4PS2_"},
+      command_{"cd " + folder_.Path() + ";" + "echo '" +
+               std::to_string(static_cast<int>(homtype)) + "\\n' | " +
+               "./hom4ps2 evade.sym >/dev/null"} {
   folder_.MakeSubfolder("bin");
   std::string linkpath(HOM4PS2);
   folder_.MakeSymlink(linkpath, "hom4ps2"),
-  linkpath.erase(linkpath.rfind("hom4ps2"), std::string::npos);
+      linkpath.erase(linkpath.rfind("hom4ps2"), std::string::npos);
   folder_.MakeSymlink(linkpath + "bin/flwcrv", "bin/flwcrv");
   folder_.MakeSymlink(linkpath + "bin/sym2num", "bin/sym2num");
-  folder_.SetCleanup({ "evade.sym", "data.roots", "bin/input.num" });
+  folder_.SetCleanup({"evade.sym", "data.roots", "bin/input.num"});
 }
 
-
-
-std::vector<std::vector<double> > SolverHom4ps2::Call(
-    const std::vector<Polynomial>&  equations,
-    const std::vector<std::string>& varnames) {
+std::vector<std::vector<double>>
+SolverHom4ps2::Call(const std::vector<Polynomial> &equations,
+                    const std::vector<std::string> &varnames) {
   WriteInput(equations, varnames);
-  int status = Run();
+  int status = std::system(command_.c_str());
   if (status != 0) {
-    throw(std::runtime_error("HOM4PS2 returned non-zero exit status: " + std::to_string(status)));
+    folder_.DontClean("evade.sym");
+    throw(std::runtime_error(
+        "HOM4PS2 returned non-zero exit status: " + std::to_string(status) +
+        ". Check input file " + folder_.Path() +
+        "evade.sym. HOM4PS2 was called using: " + command_));
   }
   return ReadResult(varnames);
 }
 
-
-
-void SolverHom4ps2::WriteInput(
-    const std::vector<Polynomial>&  equations,
-    const std::vector<std::string>& varnames) {
+void SolverHom4ps2::WriteInput(const std::vector<Polynomial> &equations,
+                               const std::vector<std::string> &varnames) {
   std::ofstream ofile;
   ofile.open(folder_.Path() + std::string("evade.sym"));
   ofile << "{\n";
-  for (const auto& eq : equations) {  // iterate over equations, each one gets a row
+  for (const auto &eq :
+       equations) { // iterate over equations, each one gets a row
     ofile << eq.ToString(
-      varnames,
-      std::numeric_limits<double>::max_digits10,
-      "^");                           // format polynomial for HOM4PS2 with maximum precision
-    ofile << ";" << std::endl;        // finish the equation and line
+        varnames, std::numeric_limits<double>::max_digits10,
+        "^"); // format polynomial for HOM4PS2 with maximum precision
+    ofile << ";" << std::endl; // finish the equation and line
   }
-  ofile << "}" << std::endl;          // finish the file
+  ofile << "}" << std::endl; // finish the file
   ofile.close();
 }
 
-
-
-int SolverHom4ps2::Run() {
-  std::string command = "cd " + folder_.Path() + ";" +
-                        "echo '" + std::to_string(static_cast<int>(homtype_)) + "\\n' | " +
-                        "./hom4ps2 evade.sym >/dev/null";
-  return std::system(command.c_str());
-}
-
-
-
-std::vector<std::vector<double> > SolverHom4ps2::ReadResult(const std::vector<std::string>& varnames) {
-  std::vector<std::vector<double> > result;
+std::vector<std::vector<double>>
+SolverHom4ps2::ReadResult(const std::vector<std::string> &varnames) {
+  std::vector<std::vector<double>> result;
   std::ifstream ifile(folder_.Path() + std::string("data.roots"));
   if (ifile) {
     std::string temp;
@@ -101,13 +90,13 @@ std::vector<std::vector<double> > SolverHom4ps2::ReadResult(const std::vector<st
     }
     size_t n_blow;
     ifile >> n_blow;
-    //check for blowup
+    // check for blowup
     if (n_blow > 0) {
       std::cerr << "WARNING: Blowup in Hom4PS2!" << std::endl;
     }
 
     // create point buffer
-    std::vector<std::complex<double> > point(varnames.size(), 0);
+    std::vector<std::complex<double>> point(varnames.size(), 0);
     // go back to beginning
     ifile.seekg(0, ifile.beg);
 

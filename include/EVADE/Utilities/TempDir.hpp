@@ -41,9 +41,16 @@ public:
 
   /**
    * Sets additional files to be deleted from the TempDir on destruction
-   * @param filesToClean list of filepaths remative to the TempDir
+   * @param filesToClean list of filepaths relative to the TempDir
    */
   void SetCleanup(const std::vector<std::string>& filesToClean);
+
+  /**
+   * Do not clean the specified file.
+   * Call this for easier debugging if an error occurs.
+   * @param file filepath relative to the TempDir
+   */
+  void DontClean(const std::string & file);
 
   /**
    * @return the path to the TempDir

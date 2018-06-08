@@ -50,11 +50,10 @@ private:
   void WriteInput(const std::vector<Polynomial>&  equations,
                   const std::vector<std::string>& varnames);
 
-  int Run();
-
   std::vector<std::vector<double> > ReadResult(const std::vector<std::string>& varnames);
 
-  const HomType homtype_;
+  const std::string command_;
+
 };
 
 #endif
