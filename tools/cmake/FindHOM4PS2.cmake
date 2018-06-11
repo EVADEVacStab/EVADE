@@ -1,5 +1,13 @@
-find_program(HOM4PS2_EXECUTABLE hom4ps2 HINTS "${TOOLSDIR}/HOM4PS2" DOC "path to hom4ps2")
+find_program(
+  HOM4PS2_EXECUTABLE hom4ps2
+  HINTS "${TOOLSDIR}/HOM4PS2"
+  DOC "path to hom4ps2"
+)
 
+# If it is already there the user is responsible for checking if the program works
+if(HOM4PS2_EXECUTABLE)
+  set(HOM4PS2_WORKING TRUE)
+endif()
 
 IF(NOT HOM4PS2_EXECUTABLE)
   IF (HOM4PS2_FIND_REQUIRED)
@@ -18,15 +26,25 @@ IF(NOT HOM4PS2_EXECUTABLE)
 			WORKING_DIRECTORY
 				${TOOLSDIR}
 		)
-		find_program(HOM4PS2 hom4ps2 HINTS "${TOOLSDIR}/HOM4PS2" DOC "path to hom4ps2")
+    find_program(
+      HOM4PS2_EXECUTABLE hom4ps2
+      HINTS "${TOOLSDIR}/HOM4PS2"
+      DOC "path to hom4ps2"
+    )
+    message(STATUS "Testing the downloaded HOM4PS2...")
+    execute_process(
+      COMMAND echo 1
+      COMMAND ./hom4ps2 equations/barry.sym
+      RESULT_VARIABLE HOM4PS2_RESULT
+      WORKING_DIRECTORY "${TOOLSDIR}/HOM4PS2"
+    )
+    if(HOM4PS2_RESULT EQUAL 0)
+      set(HOM4PS2_WORKING TRUE)
+    else()
+      set(HOM4PS2_WORKING FALSE)
+    endif()
 	ENDIF (HOM4PS2_FIND_REQUIRED)
 ENDIF(NOT HOM4PS2_EXECUTABLE)
-
-execute_process(
-  COMMAND ./hom4ps2 equations/barry.sym
-  COMMAND echo 1
-  RESULT_VARIABLE HOM4PS2_WORKING
-)
 
 find_package_handle_standard_args( HOM4PS2
   FOUND_VAR
