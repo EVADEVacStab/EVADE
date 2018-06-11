@@ -1,13 +1,11 @@
-find_program(BERTINI bertini DOC "bertini executable" )
+find_program(
+  BERTINI_EXECUTABLE bertini
+  DOC "bertini executable"
+)
 
-IF (BERTINI)
-    IF (NOT BERTINI_FIND_QUIETLY)
-	MESSAGE(STATUS "Found bertini: ${BERTINI}")
-    ENDIF (NOT  BERTINI_FIND_QUIETLY)
-ELSE(BERTINI)
-    IF (BERTINI_FIND_REQUIRED)
-	     MESSAGE(FATAL_ERROR "Could not find the BERTINI executable! Make sure it is in your PATH.")
-		ELSE(BERTINI_FIND_REQUIRED)
-			MESSAGE(STATUS "Could not find the BERTINI executable! Make sure it is in your PATH.\n   Disabled the Bertini Solver...")
-		ENDIF (BERTINI_FIND_REQUIRED)
-ENDIF(BERTINI)
+find_package_handle_standard_args( BERTINI
+  FOUND_VAR
+    BERTINI_FOUND
+  REQUIRED_VARS
+    BERTINI_EXECUTABLE
+)

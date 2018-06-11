@@ -1,4 +1,4 @@
-#cmakedefine HOM4PS2 "@HOM4PS2@"
-#cmakedefine BERTINI "@BERTINI@"
+#cmakedefine HOM4PS2_EXECUTABLE "@HOM4PS2_EXECUTABLE@"
+#cmakedefine BERTINI_FOUND "@BERTINI_FOUND@"
 
 #cmakedefine TESTDIR "@TESTDIR@"

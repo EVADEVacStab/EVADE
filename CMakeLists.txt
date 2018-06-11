@@ -36,14 +36,14 @@ set(TESTDIR "${CMAKE_SOURCE_DIR}/tests")
 set(TOOLSDIR "${CMAKE_SOURCE_DIR}/tools")
 
 
-find_package(Config++ REQUIRED)
 find_package(Doxygen)
 find_package(Bertini)
 find_package(HOM4PS2 REQUIRED)
 
+find_package(Config++ REQUIRED)
 
 
-
+message(${HOM4PS2_EXECUTABLE})
 configure_file(config.h.in config.h)
 
 if(DOXYGEN_FOUND)

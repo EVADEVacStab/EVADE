@@ -1,35 +1,32 @@
-#include "catch.hpp"
-
-#include "config.h"
-
-#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
 #include "EVADE/Polynomial.hpp"
+#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
+#include "catch.hpp"
+#include "config.h"
 
 #include <algorithm>
 #include <cmath>
 
-#ifdef HOM4PS2
+#ifdef HOM4PS2_EXECUTABLE
 TEST_CASE("HOM4PS2", "[unit][hom4ps2]") {
   Polynomial eq1;
 
-  eq1[{ 2, 0 }] = 1.;
-  eq1[{ 1, 1 }] = -2.;
-  eq1[{ 0, 2 }] = -1.;
-  eq1[{ 0, 0 }] = 4.;
+  eq1[{2, 0}] = 1.;
+  eq1[{1, 1}] = -2.;
+  eq1[{0, 2}] = -1.;
+  eq1[{0, 0}] = 4.;
 
   Polynomial eq2;
 
-  eq2[{ 2, 0 }] = 1.;
-  eq2[{ 1, 1 }] = -3.;
-  eq2[{ 0, 2 }] = 2.;
+  eq2[{2, 0}] = 1.;
+  eq2[{1, 1}] = -3.;
+  eq2[{0, 2}] = 2.;
 
-  std::vector<std::string> varnames{
-    "x1", "x2"
-  };
+  std::vector<std::string> varnames{"x1", "x2"};
   SECTION("solve simple example with linear homotopy") {
     SolverHom4ps2 hom4ps2(".", SolverHom4ps2::HomType::linear);
 
-    std::vector<std::vector<double> > result = hom4ps2.Call({ eq1, eq2 }, varnames);
+    std::vector<std::vector<double>> result =
+        hom4ps2.Call({eq1, eq2}, varnames);
 
     std::sort(result.begin(), result.end());
 
@@ -49,7 +46,8 @@ TEST_CASE("HOM4PS2", "[unit][hom4ps2]") {
   SECTION("solve simple example with polyhedral homotopy") {
     SolverHom4ps2 hom4ps2(".", SolverHom4ps2::HomType::polyhedral);
 
-    std::vector<std::vector<double> > result = hom4ps2.Call({ eq1, eq2 }, varnames);
+    std::vector<std::vector<double>> result =
+        hom4ps2.Call({eq1, eq2}, varnames);
 
     std::sort(result.begin(), result.end());
 

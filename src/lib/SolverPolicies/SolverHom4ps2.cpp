@@ -12,11 +12,11 @@
 
 SolverHom4ps2::SolverHom4ps2(const std::string &path, HomType homtype)
     : folder_{path + "/HOM4PS2_"},
-      command_{"cd " + folder_.Path() + ";" + "echo '" +
-               std::to_string(static_cast<int>(homtype)) + "\\n' | " +
+      command_{"cd " + folder_.Path() + ";" + "echo " +
+               std::to_string(static_cast<int>(homtype)) + " | " +
                "./hom4ps2 evade.sym >/dev/null"} {
   folder_.MakeSubfolder("bin");
-  std::string linkpath(HOM4PS2);
+  std::string linkpath(HOM4PS2_EXECUTABLE);
   folder_.MakeSymlink(linkpath, "hom4ps2"),
       linkpath.erase(linkpath.rfind("hom4ps2"), std::string::npos);
   folder_.MakeSymlink(linkpath + "bin/flwcrv", "bin/flwcrv");
