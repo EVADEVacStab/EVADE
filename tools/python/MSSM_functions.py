@@ -339,6 +339,7 @@ def categorize(df,kind,tol=1e-3):
     return [
         [h&t&np.invert(b|l|v|stable),{"label":r"$H,\tilde{t}$ vevs",'c':'C1'}],
         [h&b&np.invert(t|l|v|stable),{'label':r"$H,\tilde{b}$ vevs",'c':'C0'}],
+        [h&b&t&np.invert(l|v|stable),{'label':r"$H,\tilde{t},\tilde{b}$ vevs",'c':'C3'}],
         [h&l&np.invert(t|b|v|stable),{'label':r"$H,\tilde{\tau}$ vevs",'c':'C2'}],
         [h&l&v&np.invert(t|b|stable),{'label':r"$H,\tilde{\tau},\tilde{\nu}$ vevs",'c':'C4'}],
         [h&np.invert(t|b|l|v|stable),{'label':r"$H$ vevs",'c':'C5'}]]

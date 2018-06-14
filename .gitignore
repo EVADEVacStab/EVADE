@@ -63,5 +63,4 @@ Plots/*
 # Python
 tools/python/*
 !tools/python/EVADEPlotting.py
-!tools/python/MSSM_functions.py
-!tools/python/N2HDM_functions.py
+!tools/python/*_functions.py
