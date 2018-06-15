@@ -7,11 +7,15 @@
 #include "EVADE/Utilities/Polynomial.hpp"
 
 namespace EVADE {
-class ScalingGeneric;
-class SolverHom4ps2;
 
+namespace Scaling {
+class Generic;
+}
+namespace Solver {
+class Hom4ps2;
+}
 namespace Detail {
-/** @relates StationarityConditions
+/**
  * Looks for the target strings in the source vector and returns a list of
  * indices they can be found at.
  * @param  targets the target strings to look for
@@ -29,8 +33,8 @@ PositionsOfElementsIn(const std::vector<std::string> &targets,
  * @tparam ScalingPolicy the ScalingPolicy to use, public base class
  * @tparam SolverPolicy the solver to use, public base class
  */
-template <class Model, class ScalingPolicy = ScalingGeneric,
-          class SolverPolicy = SolverHom4ps2>
+template <class Model, class ScalingPolicy = Scaling::Generic,
+          class SolverPolicy = Solver::Hom4ps2>
 class StationarityConditions : public ScalingPolicy, public SolverPolicy {
 public:
   /**

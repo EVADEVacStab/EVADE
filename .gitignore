@@ -46,7 +46,7 @@ doc/html
 
 # Generated code
 include/EVADE/Models/*.hpp
-!include/EVADE/Models/ModelDummy.hpp
+!include/EVADE/Models/Dummy.hpp
 src/lib/Models/*.cpp
 !src/lib/Models/ModelDummy.cpp
 

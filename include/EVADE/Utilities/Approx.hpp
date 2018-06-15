@@ -46,19 +46,20 @@ public:
   Approx &Rel(double relTol);
 
   /**
-   * Implements lhs < rhs.value && lhs != rhs. Implemented in terms of
-   * operator!=.
+   * Implements lhs < rhs.value && lhs != rhs.
+   * Implemented in terms of operator!=.
    */
   friend bool operator<(double lhs, const Approx &rhs);
 
   /**
-   * Implements lhs.value < rhs && lhs != rhs. Implemented in terms of
-   * operator!=.
+   * Implements lhs.value < rhs && lhs != rhs.
+   * Implemented in terms of operator!=.
    */
   friend bool operator<(const Approx &lhs, double rhs);
 
   /**
-   * Implements the AlmostEqualRelativeAndAbs algorithm from
+   * Implements lhs ~ rrhs.
+   * Uses the AlmostEqualRelativeAndAbs algorithm from
    * [here](https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/)
    * (with improved handling of infinities).
    */

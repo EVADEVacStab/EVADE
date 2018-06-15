@@ -1,0 +1,231 @@
+namespace EVADE {
+namespace Models {
+
+/** @class MSSM
+ * Implements the Minimal Supersymmetric Standard Model.
+ *
+ * @fn MSSM::FieldNames
+ * Get the names of the fields.
+ * Currently all higgs and third generation sfermion fields are implemented.
+ * @returns vector of the field names
+ *
+ * @fn MSSM::ParameterNames
+ * Get the names of the parameters.
+ * @returns vector of the parameter names
+ *
+ * @fn MSSM::VPoly
+ * Get the scalar potential for a given parameter point.
+ * @param parameters  model parameters ordered as in MSSM::ParameterNames
+ * @returns the scalar potential as a Polynomial
+ *
+ * @fn MSSM::V
+ * Evaluate the scalar potential for given model parameters at a point in
+ * fieldspace.
+ * @param parameters  model parameters ordered as in MSSM::ParameterNames
+ * @param fields      field values ordered as in MSSM::FieldNames
+ * @returns           value of the scalar potential
+ *
+ * @fn MSSM::InitialVacuum
+ * Field values at the initial vacuum for given model parameters.
+ * @param parameters  model parameters ordered as in MSSM::ParameterNames
+ * @returns           field values at the initial vacuum ordered as in
+ *                    MSSM::FieldNames
+ *
+ * @fn MSSM::MSSM(const std::vector<double>&)
+ * Constructs an MSSM parameter point for given model parameters.
+ * @param parameters  model parameters ordered as in MSSM::ParameterNames
+ *
+ * @fn MSSM::MSSM(std::vector<double>&&)
+ * Constructs an MSSM parameter point for given model parameters.
+ * @param parameters  model parameters ordered as in MSSM::ParameterNames
+ *
+ * @fn MSSM::Msq
+ * Quadratic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    MSSM::FieldNames
+ * @returns           quadratic coefficient
+ *
+ * @fn MSSM::A
+ * Cubic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    MSSM::FieldNames
+ * @returns           cubic coefficient
+ *
+ * @fn MSSM::Lam
+ * Quartic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    MSSM::FieldNames
+ * @returns           quartic coefficient
+ */
+
+/** @class NMSSM
+ * Implements the Next-to Minimal Supersymmetric Standard Model.
+ *
+ * @fn NMSSM::FieldNames
+ * Get the names of the fields.
+ * Currently all higgs and third generation sfermion fields are implemented.
+ * @returns vector of the field names
+ *
+ * @fn NMSSM::ParameterNames
+ * Get the names of the parameters.
+ * @returns vector of the parameter names
+ *
+ * @fn NMSSM::VPoly
+ * Get the scalar potential for a given parameter point.
+ * @param parameters  model parameters ordered as in NMSSM::ParameterNames
+ * @returns the scalar potential as a Polynomial
+ *
+ * @fn NMSSM::V
+ * Evaluate the scalar potential for given model parameters at a point in
+ * fieldspace.
+ * @param parameters  model parameters ordered as in NMSSM::ParameterNames
+ * @param fields      field values ordered as in NMSSM::FieldNames
+ * @returns           value of the scalar potential
+ *
+ * @fn NMSSM::InitialVacuum
+ * Field values at the initial vacuum for given model parameters.
+ * @param parameters  model parameters ordered as in NMSSM::ParameterNames
+ * @returns           field values at the initial vacuum ordered as in
+ *                    NMSSM::FieldNames
+ *
+ * @fn NMSSM::NMSSM(const std::vector<double>&)
+ * Constructs an NMSSM parameter point for given model parameters.
+ * @param parameters  model parameters ordered as in NMSSM::ParameterNames
+ *
+ * @fn NMSSM::NMSSM(std::vector<double>&&)
+ * Constructs an NMSSM parameter point for given model parameters.
+ * @param parameters  model parameters ordered as in NMSSM::ParameterNames
+ *
+ * @fn NMSSM::Msq
+ * Quadratic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    NMSSM::FieldNames
+ * @returns           quadratic coefficient
+ *
+ * @fn NMSSM::A
+ * Cubic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    NMSSM::FieldNames
+ * @returns           cubic coefficient
+ *
+ * @fn NMSSM::Lam
+ * Quartic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    NMSSM::FieldNames
+ * @returns           quartic coefficient
+ */
+
+/** @class N2HDM
+ * Implements the Next-to 2 Higgs Doublet Model.
+ *
+ * @fn N2HDM::FieldNames
+ * Get the names of the fields.
+ * @returns vector of the field names
+ *
+ * @fn N2HDM::ParameterNames
+ * Get the names of the parameters.
+ * @returns vector of the parameter names
+ *
+ * @fn N2HDM::VPoly
+ * Get the scalar potential for a given parameter point.
+ * @param parameters  model parameters ordered as in N2HDM::ParameterNames
+ * @returns the scalar potential as a Polynomial
+ *
+ * @fn N2HDM::V
+ * Evaluate the scalar potential for given model parameters at a point in
+ * fieldspace.
+ * @param parameters  model parameters ordered as in N2HDM::ParameterNames
+ * @param fields      field values ordered as in N2HDM::FieldNames
+ * @returns           value of the scalar potential
+ *
+ * @fn N2HDM::InitialVacuum
+ * Field values at the initial vacuum for given model parameters.
+ * @param parameters  model parameters ordered as in N2HDM::ParameterNames
+ * @returns           field values at the initial vacuum ordered as in
+ *                    N2HDM::FieldNames
+ *
+ * @fn N2HDM::N2HDM(const std::vector<double>&)
+ * Constructs an N2HDM parameter point for given model parameters.
+ * @param parameters  model parameters ordered as in N2HDM::ParameterNames
+ *
+ * @fn N2HDM::N2HDM(std::vector<double>&&)
+ * Constructs an N2HDM parameter point for given model parameters.
+ * @param parameters  model parameters ordered as in N2HDM::ParameterNames
+ *
+ * @fn N2HDM::Msq
+ * Quadratic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    N2HDM::FieldNames
+ * @returns           quadratic coefficient
+ *
+ * @fn N2HDM::A
+ * Cubic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    N2HDM::FieldNames
+ * @returns           cubic coefficient
+ *
+ * @fn N2HDM::Lam
+ * Quartic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    N2HDM::FieldNames
+ * @returns           quartic coefficient
+ */
+
+/** @class CDN2HDM
+ * Implements the N2HDM with a CP violating dark sector.
+ *
+ * @fn CDN2HDM::FieldNames
+ * Get the names of the fields.
+ * @returns vector of the field names
+ *
+ * @fn CDN2HDM::ParameterNames
+ * Get the names of the parameters.
+ * @returns vector of the parameter names
+ *
+ * @fn CDN2HDM::VPoly
+ * Get the scalar potential for a given parameter point.
+ * @param parameters  model parameters ordered as in CDN2HDM::ParameterNames
+ * @returns the scalar potential as a Polynomial
+ *
+ * @fn CDN2HDM::V
+ * Evaluate the scalar potential for given model parameters at a point in
+ * fieldspace.
+ * @param parameters  model parameters ordered as in CDN2HDM::ParameterNames
+ * @param fields      field values ordered as in CDN2HDM::FieldNames
+ * @returns           value of the scalar potential
+ *
+ * @fn CDN2HDM::InitialVacuum
+ * Field values at the initial vacuum for given model parameters.
+ * @param parameters  model parameters ordered as in CDN2HDM::ParameterNames
+ * @returns           field values at the initial vacuum ordered as in
+ *                    CDN2HDM::FieldNames
+ *
+ * @fn CDN2HDM::CDN2HDM(const std::vector<double>&)
+ * Constructs an CDN2HDM parameter point for given model parameters.
+ * @param parameters  model parameters ordered as in CDN2HDM::ParameterNames
+ *
+ * @fn CDN2HDM::CDN2HDM(std::vector<double>&&)
+ * Constructs an CDN2HDM parameter point for given model parameters.
+ * @param parameters  model parameters ordered as in CDN2HDM::ParameterNames
+ *
+ * @fn CDN2HDM::Msq
+ * Quadratic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    CDN2HDM::FieldNames
+ * @returns           quadratic coefficient
+ *
+ * @fn CDN2HDM::A
+ * Cubic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    CDN2HDM::FieldNames
+ * @returns           cubic coefficient
+ *
+ * @fn CDN2HDM::Lam
+ * Quartic coefficient looking into a fieldspace direction.
+ * @param direction   normalized field space direction, ordered as in
+ *                    CDN2HDM::FieldNames
+ * @returns           quartic coefficient
+ */
+
+} // namespace Models
+} // namespace EVADE

@@ -6,8 +6,12 @@
 
 namespace EVADE {
 
-class NoOptimization;
-template <class> class BounceQuartic;
+namespace Optimization {
+class Unoptimized;
+}
+namespace Bounce {
+template <class> class Quartic;
+}
 
 namespace Detail {
 /**
@@ -27,8 +31,8 @@ std::vector<double> ToDirection(const FieldspacePoint &from,
  * @tparam OptimizationPolicy The optimizations to perform on the direction of
  * the bounce.
  */
-template <class Model, class OptimizationPolicy = NoOptimization,
-          template <class> class BouncePolicy = BounceQuartic>
+template <class Model, class OptimizationPolicy = Optimization::Unoptimized,
+          template <class> class BouncePolicy = Bounce::Quartic>
 class TunnelingCalculator : public OptimizationPolicy {
   BouncePolicy<Model> bounce_;
   FieldspacePoint initialVac_;

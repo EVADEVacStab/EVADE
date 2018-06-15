@@ -1,5 +1,5 @@
 #pragma once
-
+/** @file */
 #include <atomic>
 #include <string>
 #include <vector>

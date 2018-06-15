@@ -32,6 +32,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_BINARY_DIR}/incl
 
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/bin")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/lib")
 set(TESTDIR "${CMAKE_SOURCE_DIR}/tests")
 set(TOOLSDIR "${CMAKE_SOURCE_DIR}/tools")
 
@@ -39,11 +40,8 @@ set(TOOLSDIR "${CMAKE_SOURCE_DIR}/tools")
 find_package(Doxygen)
 find_package(Bertini)
 find_package(HOM4PS2 REQUIRED)
-
 find_package(Config++ REQUIRED)
 
-
-message(${HOM4PS2_EXECUTABLE})
 configure_file(config.h.in include/EVADE/config.h)
 
 if(DOXYGEN_FOUND)

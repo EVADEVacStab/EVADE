@@ -5,7 +5,7 @@
 namespace EVADE {
 namespace Bounce {
 
-/** @relates BounceQuartic
+/** @relates Quartic
  * This function calculates the bounce along a path given by a quartic
  * polynomial \f$ \mathrm{lam} x^4 - \mathrm{a} x^3 + \mathrm{msq} x^2 \f$. The
  * initial vacuum is at \f$x=0\f$ and the path has to be *appropriately

@@ -88,7 +88,7 @@ DivergenceForNonZero(const Polynomial &poly,
                      const std::vector<size_t> &nonZeroVariables);
 
 namespace Detail {
-/** @relates Polynomial
+/** @relates EVADE::Utilities::Polynomial
  * Checks whether the given term of a Polynomial is zero provided a list of
  * variables that are zero. Is true if and only if at least one of the zero
  * variables has non-zero power in the term.
@@ -99,7 +99,7 @@ namespace Detail {
 bool TermIsZero(const Polynomial::value_type &term,
                 const std::vector<bool> &varIsZero);
 
-/** @relates Polynomial
+/** @relates EVADE::Utilities::Polynomial
  * Takes the derivative of a single term of a polynomial.
  * @param  term the term to derivate
  * @param  var  index of the variable to derivate by
