@@ -3,6 +3,7 @@ find_program(
   DOC "bertini executable"
 )
 
+include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args( BERTINI
   FOUND_VAR
     BERTINI_FOUND

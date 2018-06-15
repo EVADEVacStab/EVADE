@@ -6,6 +6,7 @@ FIND_LIBRARY(ConfigXX_LIBRARY
   NAMES config++
 )
 
+include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args( ConfigXX
   FOUND_VAR
     ConfigXX_FOUND

@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.1)
 project(EVADE)
 set(VERSION_MAJOR   0   CACHE STRING "Project major version number.")
-set(VERSION_MINOR   0   CACHE STRING "Project minor version number.")
-set(VERSION_PATCH   1   CACHE STRING "Project patch version number.")
+set(VERSION_MINOR   1   CACHE STRING "Project minor version number.")
+set(VERSION_PATCH   0   CACHE STRING "Project patch version number.")
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/tools/cmake")
 
 if(POLICY CMP0057)
@@ -37,10 +37,11 @@ set(TESTDIR "${CMAKE_SOURCE_DIR}/tests")
 set(TOOLSDIR "${CMAKE_SOURCE_DIR}/tools")
 
 
-find_package(Doxygen)
-find_package(Bertini)
 find_package(HOM4PS2 REQUIRED)
 find_package(Config++ REQUIRED)
+find_package(Doxygen)
+find_package(Bertini)
+
 
 configure_file(config.h.in include/EVADE/config.h)
 

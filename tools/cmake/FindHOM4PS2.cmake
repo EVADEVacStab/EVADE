@@ -46,6 +46,7 @@ IF(NOT HOM4PS2_EXECUTABLE)
 	ENDIF (HOM4PS2_FIND_REQUIRED)
 ENDIF(NOT HOM4PS2_EXECUTABLE)
 
+include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args( HOM4PS2
   FOUND_VAR
     HOM4PS2_FOUND
