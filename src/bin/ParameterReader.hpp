@@ -1,9 +1,8 @@
-#ifndef EVADE_PARAMETERREADER_H
-#define EVADE_PARAMETERREADER_H
+#pragma once
 /** @file */
+#include <fstream>
 #include <string>
 #include <vector>
-#include <fstream>
 
 /**
  * A class to read parameter points from a file. Files have to be whitespace
@@ -17,29 +16,26 @@ class ParameterReader {
   std::ifstream file_;
   std::vector<size_t> columns_;
   size_t nPoints_ = 0;
-public:
 
+public:
   /**
    * Constructs a ParameterReader reading the first n columns from the file.
    * @param  filepath the input file
    * @param  nParams  the number of parameters to read
    */
-  explicit ParameterReader(const std::string& filepath,
-                           size_t             nParams);
+  explicit ParameterReader(const std::string &filepath, size_t nParams);
 
   /**
    * Constructs a ParameterReader reading the specified columns from the file.
    * @param  filepath the input file
    * @param  columns  the columns of the file to read
    */
-  explicit ParameterReader(const std::string&  filepath,
+  explicit ParameterReader(const std::string &filepath,
                            std::vector<size_t> columns);
 
-
-  explicit ParameterReader(const std::string&       filepath,
+  explicit ParameterReader(const std::string &filepath,
                            std::vector<std::string> columnNames,
-                           bool                     namedIndexCol = false);
-
+                           bool namedIndexCol = false);
 
   /**
    * Reads the next point in the file and stores it in pointID and parameters.
@@ -48,8 +44,7 @@ public:
    * @param  parameters the model parameters
    * @return            if the read was succesful
    */
-  bool GetPoint(std::string&         pointID,
-                std::vector<double>& parameters);
+  bool GetPoint(std::string &pointID, std::vector<double> &parameters);
 
   /**
    * Get the total number of parameter points in the current file.
@@ -57,6 +52,3 @@ public:
    */
   size_t NPoints() const;
 };
-
-
-#endif

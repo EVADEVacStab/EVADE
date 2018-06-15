@@ -1,11 +1,12 @@
-#include "catch.hpp"
-
 #include "EVADE/FieldspacePoint.hpp"
+#include "catch.hpp"
 
 #include <cmath>
 
+using namespace EVADE;
+
 TEST_CASE("FieldspacePoints basic", "[unit][fspoint]") {
-  FieldspacePoint test({ 10., 20., 30., 40., 50. }, -1000);
+  FieldspacePoint test({10., 20., 30., 40., 50.}, -1000);
 
   SECTION("getting values") {
     REQUIRE(test.size() == 5);
@@ -22,9 +23,10 @@ TEST_CASE("FieldspacePoints basic", "[unit][fspoint]") {
   }
 }
 
-TEST_CASE("Comparing FieldspacePoints by potential values", "[unit][fspoint][approx]") {
-  std::vector<double> testfields = { 10., 20., 30., 40., 50. };
-  FieldspacePoint     test(testfields, -1000);
+TEST_CASE("Comparing FieldspacePoints by potential values",
+          "[unit][fspoint][approx]") {
+  std::vector<double> testfields = {10., 20., 30., 40., 50.};
+  FieldspacePoint test(testfields, -1000);
 
   SECTION("equal FPs are equal") {
     FieldspacePoint test2(test);
@@ -58,30 +60,31 @@ TEST_CASE("Comparing FieldspacePoints by potential values", "[unit][fspoint][app
   }
 }
 
-TEST_CASE("Comparing FieldspacePoints by field values", "[unit][fspoint][approx]") {
-  double          testpot = -1000;
-  FieldspacePoint test({ 10., 20., 30., 40., 50. }, testpot);
+TEST_CASE("Comparing FieldspacePoints by field values",
+          "[unit][fspoint][approx]") {
+  double testpot = -1000;
+  FieldspacePoint test({10., 20., 30., 40., 50.}, testpot);
 
   SECTION("sign flip ordering") {
-    FieldspacePoint test2({ -10., 20., 30., 40., 50. }, testpot);
+    FieldspacePoint test2({-10., 20., 30., 40., 50.}, testpot);
 
     REQUIRE(test < test2);
     REQUIRE_FALSE(test == test2);
   }
   SECTION("slightly different field value ignored") {
-    FieldspacePoint test2({ 9.9, 20., 30., 40., 50. }, testpot);
+    FieldspacePoint test2({9.9, 20., 30., 40., 50.}, testpot);
 
     REQUIRE(test == test2);
   }
   SECTION("also works for elements other than the first") {
-    FieldspacePoint test2({ 10., 20., 30., 40., 0. }, testpot);
+    FieldspacePoint test2({10., 20., 30., 40., 0.}, testpot);
 
     REQUIRE(test < test2);
     REQUIRE_FALSE(test == test2);
   }
   SECTION("lexicographical ordering, only first difference counts") {
-    FieldspacePoint test2({ 10., 30., -20, -20, -20 }, testpot);
-    FieldspacePoint test3({ 10., 20., -20, -20, -20 }, testpot);
+    FieldspacePoint test2({10., 30., -20, -20, -20}, testpot);
+    FieldspacePoint test3({10., 20., -20, -20, -20}, testpot);
 
     REQUIRE_FALSE(test == test2);
     REQUIRE_FALSE(test3 == test);
@@ -92,7 +95,7 @@ TEST_CASE("Comparing FieldspacePoints by field values", "[unit][fspoint][approx]
     REQUIRE(test2 < test3);
   }
   SECTION("changing the tolerances") {
-    FieldspacePoint test2({ 9.9, 21., 40., 40., 50. }, testpot);
+    FieldspacePoint test2({9.9, 21., 40., 40., 50.}, testpot);
 
     REQUIRE(test > test2);
     REQUIRE_FALSE(test == test2);
@@ -115,7 +118,7 @@ TEST_CASE("Comparing FieldspacePoints by field values", "[unit][fspoint][approx]
 TEST_CASE("Comparing FieldspacePoints by bounce", "[unit][fspoint][approx]") {
   double testpot = -1000;
 
-  std::vector<double> testfields = { 10., 20., 30., 40., 50. };
+  std::vector<double> testfields = {10., 20., 30., 40., 50.};
 
   FieldspacePoint test(testfields, testpot, 10);
 

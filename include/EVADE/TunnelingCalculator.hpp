@@ -1,23 +1,24 @@
-#ifndef TUNNELING_BASE_H
-#define TUNNELING_BASE_H
+#pragma once
 /** @file */
 #include <vector>
 
 #include "EVADE/FieldspacePoint.hpp"
 
-class NoOptimization;
-template<class>
-class BounceQuartic;
+namespace EVADE {
 
+class NoOptimization;
+template <class> class BounceQuartic;
+
+namespace Detail {
 /**
  * Gets the normalized direction pointing from one FieldspacePoint to another.
  * @param  from source point
  * @param  to   target point
  * @return      the direction to the target from the source
  */
-std::vector<double> ToDirection(const FieldspacePoint& from,
-                                const FieldspacePoint& to);
-
+std::vector<double> ToDirection(const FieldspacePoint &from,
+                                const FieldspacePoint &to);
+} // namespace Detail
 
 /**
  * Template class to evaluate the stability of a model parameter point by
@@ -26,23 +27,22 @@ std::vector<double> ToDirection(const FieldspacePoint& from,
  * @tparam OptimizationPolicy The optimizations to perform on the direction of
  * the bounce.
  */
-template<class Model, class OptimizationPolicy = NoOptimization, template<class> class BouncePolicy = BounceQuartic>
+template <class Model, class OptimizationPolicy = NoOptimization,
+          template <class> class BouncePolicy = BounceQuartic>
 class TunnelingCalculator : public OptimizationPolicy {
   BouncePolicy<Model> bounce_;
   FieldspacePoint initialVac_;
-public:
 
+public:
   /**
    * Constructor which forwards the modeParams to the BouncePolicy and gets the
    * FieldspacePoint describing the initial vacuum from the model.
    * @param modelParams the model parameters
    */
-  TunnelingCalculator(const std::vector<double> modelParams) :
-    OptimizationPolicy{},
-    bounce_{modelParams},
-    initialVac_{
-                Model::InitialVacuum(modelParams),
-                Model::V(modelParams, Model::InitialVacuum(modelParams))} {}
+  TunnelingCalculator(const std::vector<double> modelParams)
+      : OptimizationPolicy{}, bounce_{modelParams},
+        initialVac_{Model::InitialVacuum(modelParams),
+                    Model::V(modelParams, Model::InitialVacuum(modelParams))} {}
 
   /**
    * Calculates the bounce according to BouncePolicy and OptimizationPolicy.
@@ -55,13 +55,13 @@ public:
    * @param  toPoint the target point
    * @return         the optimized bounce action
    */
-  void CalculateBounce(FieldspacePoint& toPoint) {
+  void CalculateBounce(FieldspacePoint &toPoint) {
     if (toPoint == initialVac_) {
       toPoint.SetBounce(BounceCodes::initial);
     } else if (toPoint.PotentialDegenerate(initialVac_)) {
       toPoint.SetBounce(BounceCodes::initDegenerate);
     } else if (toPoint.GetPot() < initialVac_.GetPot()) {
-      std::vector<double> direction = ToDirection(initialVac_, toPoint);
+      std::vector<double> direction = Detail::ToDirection(initialVac_, toPoint);
       toPoint.SetBounce(OptimizationPolicy::Run(direction, bounce_));
     } else {
       toPoint.SetBounce(BounceCodes::notDeeper);
@@ -69,6 +69,4 @@ public:
   }
 };
 
-
-
-#endif
+} // namespace EVADE

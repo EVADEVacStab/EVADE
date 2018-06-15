@@ -1,6 +1,6 @@
-#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
-#include "SolverUtils.hpp"
-#include "config.h"
+#include "EVADE/SolverPolicies/Hom4ps2.hpp"
+#include "EVADE/Utilities/SolverUtils.hpp"
+#include "EVADE/config.h"
 
 #include <algorithm>
 #include <complex>
@@ -10,7 +10,7 @@
 #include <stdexcept>
 #include <string>
 
-SolverHom4ps2::SolverHom4ps2(const std::string &path, HomType homtype)
+EVADE::Solver::Hom4ps2::Hom4ps2(const std::string &path, HomType homtype)
     : folder_{path + "/HOM4PS2_"},
       command_{"cd " + folder_.Path() + ";" + "echo " +
                std::to_string(static_cast<int>(homtype)) + " | " +
@@ -24,9 +24,9 @@ SolverHom4ps2::SolverHom4ps2(const std::string &path, HomType homtype)
   folder_.SetCleanup({"evade.sym", "data.roots", "bin/input.num"});
 }
 
-std::vector<std::vector<double>>
-SolverHom4ps2::Call(const std::vector<Polynomial> &equations,
-                    const std::vector<std::string> &varnames) {
+std::vector<std::vector<double>> EVADE::Solver::Hom4ps2::Call(
+    const std::vector<Utilities::Polynomial> &equations,
+    const std::vector<std::string> &varnames) {
   WriteInput(equations, varnames);
   int status = std::system(command_.c_str());
   if (status != 0) {
@@ -39,8 +39,9 @@ SolverHom4ps2::Call(const std::vector<Polynomial> &equations,
   return ReadResult(varnames);
 }
 
-void SolverHom4ps2::WriteInput(const std::vector<Polynomial> &equations,
-                               const std::vector<std::string> &varnames) {
+void EVADE::Solver::Hom4ps2::WriteInput(
+    const std::vector<Utilities::Polynomial> &equations,
+    const std::vector<std::string> &varnames) {
   std::ofstream ofile;
   ofile.open(folder_.Path() + std::string("evade.sym"));
   ofile << "{\n";
@@ -56,7 +57,7 @@ void SolverHom4ps2::WriteInput(const std::vector<Polynomial> &equations,
 }
 
 std::vector<std::vector<double>>
-SolverHom4ps2::ReadResult(const std::vector<std::string> &varnames) {
+EVADE::Solver::Hom4ps2::ReadResult(const std::vector<std::string> &varnames) {
   std::vector<std::vector<double>> result;
   std::ifstream ifile(folder_.Path() + std::string("data.roots"));
   if (ifile) {
@@ -71,7 +72,7 @@ SolverHom4ps2::ReadResult(const std::vector<std::string> &varnames) {
     // extract order of variables
     std::vector<size_t> order;
     while (ifile >> temp && temp.compare("===============>") != 0) {
-      order.push_back(FindStringLocationIn(temp, varnames));
+      order.push_back(Utilities::FindStringLocationIn(temp, varnames));
     }
     // get the total number of solutions and the number of real solutions
     while (ifile >> temp && temp.compare("=") != 0) { // jump to next single =
@@ -107,8 +108,8 @@ SolverHom4ps2::ReadResult(const std::vector<std::string> &varnames) {
         ifile >> point.at(order[i]);
       }
       // if point is real write it to a vev configuration...
-      if (IsRealVector(point)) {
-        result.push_back(RealPart(point));
+      if (Utilities::IsRealVector(point)) {
+        result.push_back(Utilities::RealPart(point));
       }
       // skip over the remaining lines for this point
       while (ifile >> temp) {

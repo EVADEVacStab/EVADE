@@ -1,172 +1,116 @@
 #include "EVADE/FieldspacePoint.hpp"
+#include "EVADE/Utilities/Approx.hpp"
 
 #include <exception>
-#include <ostream>
 #include <iomanip>
 #include <numeric>
+#include <ostream>
 #include <sstream>
 
-#include "Approx.hpp"
+double EVADE::FieldspacePoint::rtolPot_ = -1;
+double EVADE::FieldspacePoint::atolPot_;
+double EVADE::FieldspacePoint::rtolFields_;
+double EVADE::FieldspacePoint::atolFields_;
+double EVADE::FieldspacePoint::rtolBounce_;
+double EVADE::FieldspacePoint::atolBounce_;
 
-double FieldspacePoint::rtolPot_ = -1;
-double FieldspacePoint::atolPot_;
-double FieldspacePoint::rtolFields_;
-double FieldspacePoint::atolFields_;
-double FieldspacePoint::rtolBounce_;
-double FieldspacePoint::atolBounce_;
-
-void FieldspacePoint::SetTol(
-    double rtolPot,
-    double atolPot,
-    double rtolFields,
-    double atolFields,
-    double rtolBounce,
-    double atolBounce) {
-  rtolPot_    = rtolPot;
-  atolPot_    = atolPot;
+void EVADE::FieldspacePoint::SetTol(double rtolPot, double atolPot,
+                                    double rtolFields, double atolFields,
+                                    double rtolBounce, double atolBounce) {
+  rtolPot_ = rtolPot;
+  atolPot_ = atolPot;
   rtolFields_ = rtolFields;
   atolFields_ = atolFields;
   rtolBounce_ = rtolBounce;
   atolBounce_ = atolBounce;
 }
 
-
-
-FieldspacePoint::FieldspacePoint(
-  const std::vector<double>& fields,
-  double                     pot,
-  double                     bounce) :
-  fields_{fields},
-  pot_{pot},
-  bounce_{bounce} {
+EVADE::FieldspacePoint::FieldspacePoint(const std::vector<double> &fields,
+                                        double pot, double bounce)
+    : fields_{fields}, pot_{pot}, bounce_{bounce} {
   if (rtolPot_ < 0) {
     SetTol();
   }
 }
 
-
-
-FieldspacePoint::FieldspacePoint(
-  std::vector<double>&& fields,
-  double                pot,
-  double                bounce) :
-  fields_{std::move(fields)},
-  pot_{pot},
-  bounce_{bounce} {
+EVADE::FieldspacePoint::FieldspacePoint(std::vector<double> &&fields,
+                                        double pot, double bounce)
+    : fields_{std::move(fields)}, pot_{pot}, bounce_{bounce} {
   if (rtolPot_ < 0) {
     SetTol();
   }
 }
 
+double EVADE::FieldspacePoint::GetPot() const noexcept { return pot_; }
 
-
-double FieldspacePoint::GetPot() const noexcept {
-  return pot_;
-}
-
-
-
-const std::vector<double>& FieldspacePoint::GetFields() const noexcept {
+const std::vector<double> &EVADE::FieldspacePoint::GetFields() const noexcept {
   return fields_;
 }
 
+double EVADE::FieldspacePoint::GetBounce() const noexcept { return bounce_; }
 
-
-double FieldspacePoint::GetBounce() const noexcept {
-  return bounce_;
-}
-
-
-
-void FieldspacePoint::SetBounce(double value) noexcept {
+void EVADE::FieldspacePoint::SetBounce(double value) noexcept {
   bounce_ = value;
 }
 
-
-
-void FieldspacePoint::SetBounce(BounceCodes status) noexcept {
+void EVADE::FieldspacePoint::SetBounce(BounceCodes status) noexcept {
   bounce_ = static_cast<double>(status);
 }
 
-
-
-std::vector<double>::const_iterator FieldspacePoint::begin() const noexcept {
+std::vector<double>::const_iterator EVADE::FieldspacePoint::begin() const
+    noexcept {
   return fields_.begin();
 }
 
-
-
-std::vector<double>::const_iterator FieldspacePoint::end() const noexcept {
+std::vector<double>::const_iterator EVADE::FieldspacePoint::end() const
+    noexcept {
   return fields_.end();
 }
 
+size_t EVADE::FieldspacePoint::size() const noexcept { return fields_.size(); }
 
-
-size_t FieldspacePoint::size() const noexcept {
-  return fields_.size();
+bool EVADE::FieldspacePoint::EqualPot(const FieldspacePoint &comp) const {
+  return Utilities::Approx(pot_).Rel(rtolPot_).Abs(atolPot_) == comp.pot_;
 }
 
-
-
-bool FieldspacePoint::EqualPot(const FieldspacePoint& comp) const {
-  return Approx(pot_).Rel(rtolPot_).Abs(atolPot_) == comp.pot_;
-}
-
-
-
-bool FieldspacePoint::EqualFields(const FieldspacePoint& comp) const {
+bool EVADE::FieldspacePoint::EqualFields(const FieldspacePoint &comp) const {
   auto fieldEqual = [](double a, double b) -> bool {
-                      return a == Approx(b).Rel(rtolFields_).Abs(atolFields_);
-                    };
+    return a == Utilities::Approx(b).Rel(rtolFields_).Abs(atolFields_);
+  };
 
-  return std::equal(
-    fields_.begin(), fields_.end(),
-    comp.begin(),
-    fieldEqual);
+  return std::equal(fields_.begin(), fields_.end(), comp.begin(), fieldEqual);
 }
 
-
-
-bool FieldspacePoint::EqualBounce(const FieldspacePoint& comp) const {
+bool EVADE::FieldspacePoint::EqualBounce(const FieldspacePoint &comp) const {
   if ((bounce_ < 0) && (comp.bounce_ < 0)) {
     return true;
   }
-  return Approx(bounce_).Rel(rtolBounce_).Abs(atolBounce_) == comp.bounce_;
+  return Utilities::Approx(bounce_).Rel(rtolBounce_).Abs(atolBounce_) ==
+         comp.bounce_;
 }
 
-
-
-bool operator==(
-    const FieldspacePoint& lhs,
-    const FieldspacePoint& rhs) {
+bool EVADE::operator==(const FieldspacePoint &lhs, const FieldspacePoint &rhs) {
   if (lhs.size() != rhs.size()) {
-    throw std::out_of_range("Cannot compare FieldspacePoints of different sizes (" +
-                            std::to_string(lhs.size()) +
-                            " vs " +
-                            std::to_string(rhs.size()) +
-                            ").");
+    throw std::out_of_range(
+        "Cannot compare FieldspacePoints of different sizes (" +
+        std::to_string(lhs.size()) + " vs " + std::to_string(rhs.size()) +
+        ").");
   }
   return lhs.EqualPot(rhs) && lhs.EqualFields(rhs) && lhs.EqualBounce(rhs);
 }
 
-
-
-bool operator<(
-    const FieldspacePoint& lhs,
-    const FieldspacePoint& rhs) {
+bool EVADE::operator<(const FieldspacePoint &lhs, const FieldspacePoint &rhs) {
   if (lhs != rhs) {
     if (lhs.EqualBounce(rhs)) {
       if (lhs.EqualPot(rhs)) {
         auto fieldComp = [](double a, double b) -> bool {
-                           return a > Approx(b)
-                                      .Rel(FieldspacePoint::rtolFields_)
-                                      .Abs(FieldspacePoint::atolFields_);
-                         };
+          return a > Utilities::Approx(b)
+                         .Rel(FieldspacePoint::rtolFields_)
+                         .Abs(FieldspacePoint::atolFields_);
+        };
 
-        return std::lexicographical_compare(
-          lhs.begin(), lhs.end(),
-          rhs.begin(), rhs.end(),
-          fieldComp);
+        return std::lexicographical_compare(lhs.begin(), lhs.end(), rhs.begin(),
+                                            rhs.end(), fieldComp);
       } else {
         return lhs.pot_ < rhs.pot_;
       }
@@ -184,19 +128,14 @@ bool operator<(
   }
 }
 
-
-
-bool FieldspacePoint::PotentialDegenerate(const FieldspacePoint& comp) {
+bool EVADE::FieldspacePoint::PotentialDegenerate(const FieldspacePoint &comp) {
   return EqualPot(comp);
 }
 
-
-
-std::string FieldspacePoint::ToString(
-    bool               printLabels,
-    bool               showInvalidBounces,
-    int                precision,
-    const std::string& seperator) const {
+std::string
+EVADE::FieldspacePoint::ToString(bool printLabels, bool showInvalidBounces,
+                                 int precision,
+                                 const std::string &seperator) const {
   std::stringstream ss;
 
   ss.precision(precision);
@@ -225,21 +164,15 @@ std::string FieldspacePoint::ToString(
   return ss.str();
 }
 
-
-
-std::ostream& operator<<(
-    std::ostream&          os,
-    const FieldspacePoint& obj) {
+std::ostream &EVADE::operator<<(std::ostream &os, const FieldspacePoint &obj) {
   os << obj.ToString();
   return os;
 }
 
-
-
-std::vector<double>& ReinsertZeroFields(
-    std::vector<double>&       reducedFields,
-    const std::vector<size_t>& nonZeroFields,
-    size_t                     nFields) {
+std::vector<double> &
+EVADE::ReinsertZeroFields(std::vector<double> &reducedFields,
+                          const std::vector<size_t> &nonZeroFields,
+                          size_t nFields) {
   std::vector<double> result(nFields, 0);
   for (size_t i = 0; i != reducedFields.size(); ++i) {
     result[nonZeroFields[i]] = reducedFields[i];

@@ -1,27 +1,25 @@
-#include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
+#include "EVADE/ScalingPolicies/Generic.hpp"
 
-#include <exception>
-#include <cmath>
 #include <algorithm>
+#include <cmath>
 #include <eigen3/Eigen/Core>
 #include <eigen3/Eigen/Dense>
+#include <exception>
 
-ScalingGeneric::ScalingGeneric() : varscale_{} {}
-
-#include <iostream>
-void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
-  std::vector<Polynomial> tmpEq;
-  // drop terms with zero coefficients and logtransform the remaining coefficients
-  for (const auto& poly : equations) {
+void EVADE::Scaling::Generic::ScaleSystem(
+    std::vector<Utilities::Polynomial> &equations) {
+  std::vector<Utilities::Polynomial> tmpEq;
+  // drop terms with zero coefficients and logtransform the remaining
+  // coefficients
+  for (const auto &poly : equations) {
     if (equations.size() != poly.begin()->first.size()) {
-      throw std::out_of_range("Can only scale system with as many equations as variabels (" +
-                              std::to_string(equations.size()) +
-                              " vs " +
-                              std::to_string(poly.begin()->first.size()) +
-                              ").");
+      throw std::out_of_range(
+          "Can only scale system with as many equations as variabels (" +
+          std::to_string(equations.size()) + " vs " +
+          std::to_string(poly.begin()->first.size()) + ").");
     }
-    Polynomial tmpPoly;
-    for (const auto& term : poly) {
+    Utilities::Polynomial tmpPoly;
+    for (const auto &term : poly) {
       if (std::abs(term.second) > 0) {
         tmpPoly[term.first] = std::log10(std::abs(term.second));
       }
@@ -40,7 +38,7 @@ void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
   for (int s = 0; s != N; s++) {
     for (int i = 0; i != N; i++) {
       double sum = 0;
-      for (const auto& term : tmpEq[static_cast<size_t>(i)]) {
+      for (const auto &term : tmpEq[static_cast<size_t>(i)]) {
         sum += term.first[static_cast<size_t>(s)];
       }
       alpha(N + s, i) = sum;
@@ -49,9 +47,10 @@ void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
   for (int s = 0; s != N; s++) {
     for (int k = 0; k != N; k++) {
       double sum = 0;
-      for (const auto& poly : tmpEq) {
-        for (const auto& term : poly) {
-          sum += term.first[static_cast<size_t>(s)] * term.first[static_cast<size_t>(k)];
+      for (const auto &poly : tmpEq) {
+        for (const auto &term : poly) {
+          sum += term.first[static_cast<size_t>(s)] *
+                 term.first[static_cast<size_t>(k)];
         }
       }
       alpha(N + s, N + k) = sum;
@@ -60,7 +59,7 @@ void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
   for (int s = 0; s != N; s++) {
     for (int k = 0; k != N; k++) {
       double sum = 0;
-      for (const auto& term : tmpEq[static_cast<size_t>(s)]) {
+      for (const auto &term : tmpEq[static_cast<size_t>(s)]) {
         sum += term.first[static_cast<size_t>(k)];
       }
       alpha(s, N + k) = sum;
@@ -71,15 +70,15 @@ void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
   Eigen::VectorXd beta(2 * N);
   for (int s = 0; s != N; s++) {
     double sum = 0;
-    for (const auto& term : tmpEq[static_cast<size_t>(s)]) {
+    for (const auto &term : tmpEq[static_cast<size_t>(s)]) {
       sum += term.second;
     }
     beta(s) = -sum;
   }
   for (int s = 0; s != N; s++) {
     double sum = 0;
-    for (const auto& poly : tmpEq) {
-      for (const auto& term : poly) {
+    for (const auto &poly : tmpEq) {
+      for (const auto &term : poly) {
         sum += term.second * term.first[static_cast<size_t>(s)];
       }
     }
@@ -94,7 +93,7 @@ void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
 
   // calculate the scaled coefficients
   for (size_t i = 0; i != equations.size(); i++) {
-    for (auto& term : equations[i]) {
+    for (auto &term : equations[i]) {
       double DUM = std::abs(term.second);
       if (DUM == 0.0) {
         term.second = 0.0;
@@ -109,14 +108,13 @@ void ScalingGeneric::ScaleSystem(std::vector<Polynomial>& equations) {
   }
 }
 
-
-
-void ScalingGeneric::UnscaleSolutions(std::vector<std::vector<double> >& solutions) {
-  for (auto& fields : solutions) {
+void EVADE::Scaling::Generic::UnscaleSolutions(
+    std::vector<std::vector<double>> &solutions) {
+  for (auto &fields : solutions) {
     assert(varscale_.size() == fields.size());
-    std::transform(fields.begin(), fields.end(),
-                   varscale_.begin(),
-                   fields.begin(),
-                   [](double field, double scale) -> double { return field * std::pow(10, scale); });
+    std::transform(fields.begin(), fields.end(), varscale_.begin(),
+                   fields.begin(), [](double field, double scale) -> double {
+                     return field * std::pow(10, scale);
+                   });
   }
 }

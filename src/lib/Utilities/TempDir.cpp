@@ -1,14 +1,14 @@
+#include "EVADE/Utilities/SolverUtils.hpp"
 #include "EVADE/Utilities/TempDir.hpp"
-#include "SolverUtils.hpp"
 
+#include <algorithm>
 #include <cstdio>
 #include <errno.h>
 #include <sys/stat.h>
 #include <system_error>
 #include <unistd.h>
-#include <algorithm>
 
-TempDir::TempDir(const std::string &prefixPath)
+EVADE::Utilities::TempDir::TempDir(const std::string &prefixPath)
     : path_{RemoveDoubleSlashes(prefixPath)}, filesToClean_{}, dirsToClean_{} {
   path_ += std::to_string(getpid()) + "_";
   path_ += std::to_string(++count_) + "/";
@@ -26,7 +26,7 @@ TempDir::TempDir(const std::string &prefixPath)
   }
 }
 
-void TempDir::MakeSubfolder(const std::string &location) {
+void EVADE::Utilities::TempDir::MakeSubfolder(const std::string &location) {
   std::string s = RemoveDoubleSlashes(path_ + location);
   if ((mkdir(s.c_str(), S_IRWXU) != 0) && (errno != EEXIST)) {
     throw(std::system_error(errno, std::system_category(),
@@ -35,8 +35,8 @@ void TempDir::MakeSubfolder(const std::string &location) {
   dirsToClean_.push_back(s);
 }
 
-void TempDir::MakeSymlink(const std::string &original,
-                          const std::string &location) {
+void EVADE::Utilities::TempDir::MakeSymlink(const std::string &original,
+                                            const std::string &location) {
   std::string s = RemoveDoubleSlashes(path_ + location);
   if (symlink(original.c_str(), s.c_str()) != 0) {
     throw(std::system_error(errno, std::system_category(),
@@ -46,19 +46,20 @@ void TempDir::MakeSymlink(const std::string &original,
   filesToClean_.push_back(s);
 }
 
-void TempDir::SetCleanup(const std::vector<std::string> &filesToClean) {
+void EVADE::Utilities::TempDir::SetCleanup(
+    const std::vector<std::string> &filesToClean) {
   for (const auto &file : filesToClean) {
     filesToClean_.push_back(RemoveDoubleSlashes(path_ + file));
   }
 }
 
-void TempDir::DontClean(const std::string &file) {
+void EVADE::Utilities::TempDir::DontClean(const std::string &file) {
   filesToClean_.erase(std::remove(filesToClean_.begin(), filesToClean_.end(),
                                   RemoveDoubleSlashes(path_ + file)),
                       filesToClean_.end());
 }
 
-TempDir::~TempDir() {
+EVADE::Utilities::TempDir::~TempDir() {
   if (!path_.empty()) {
     for (auto rit = filesToClean_.crbegin(); rit != filesToClean_.crend();
          ++rit) {
@@ -71,4 +72,4 @@ TempDir::~TempDir() {
   }
 }
 
-std::atomic<size_t> TempDir::count_(0);
+std::atomic<size_t> EVADE::Utilities::TempDir::count_(0);

@@ -28,7 +28,7 @@ set(CMAKE_CXX_FLAGS_RELEASE
 
 
 
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_BINARY_DIR})
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_BINARY_DIR}/include)
 
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/bin")
@@ -44,7 +44,7 @@ find_package(Config++ REQUIRED)
 
 
 message(${HOM4PS2_EXECUTABLE})
-configure_file(config.h.in config.h)
+configure_file(config.h.in include/EVADE/config.h)
 
 if(DOXYGEN_FOUND)
 		set(doxygen_input "${PROJECT_SOURCE_DIR}/include")

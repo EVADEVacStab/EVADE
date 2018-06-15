@@ -1,21 +1,24 @@
+#include "EVADE/Models/Dummy.hpp"
 #include "EVADE/Models/MSSM.hpp"
-#include "EVADE/Models/ModelDummy.hpp"
-#include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
-#include "EVADE/ScalingPolicies/ScalingNone.hpp"
-#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
+#include "EVADE/ScalingPolicies/Generic.hpp"
+#include "EVADE/ScalingPolicies/Unscaled.hpp"
+#include "EVADE/SolverPolicies/Hom4ps2.hpp"
 #include "EVADE/StationarityConditions.hpp"
+#include "EVADE/config.h"
 #include "catch.hpp"
-#include "config.h"
 #ifdef BERTINI_FOUND
-#include "EVADE/SolverPolicies/SolverBertini.hpp"
+#include "EVADE/SolverPolicies/Bertini.hpp"
 #endif
 
 #include <algorithm>
 #include <cmath>
 
+using namespace EVADE;
+
 #ifdef HOM4PS2_EXECUTABLE
 TEST_CASE("Dummy no scaling", "[unit][statconds][hom4ps2]") {
-  StationarityConditions<ModelDummy, ScalingNone, SolverHom4ps2> statconds;
+  StationarityConditions<Models::Dummy, Scaling::Unscaled, Solver::Hom4ps2>
+      statconds;
 
   auto result = statconds.SolveForFields({}, {"x0", "x1"});
   size_t nsol = result.size();
@@ -35,7 +38,8 @@ TEST_CASE("Dummy no scaling", "[unit][statconds][hom4ps2]") {
 
 #ifdef HOM4PS2_EXECUTABLE
 TEST_CASE("Dummy generic scaling", "[unit][statconds][hom4ps2][gscaling]") {
-  StationarityConditions<ModelDummy, ScalingGeneric, SolverHom4ps2> statconds;
+  StationarityConditions<Models::Dummy, Scaling::Generic, Solver::Hom4ps2>
+      statconds;
 
   auto result = statconds.SolveForFields({}, {"x0", "x1"});
   size_t nsol = result.size();
@@ -55,7 +59,8 @@ TEST_CASE("Dummy generic scaling", "[unit][statconds][hom4ps2][gscaling]") {
 
 #ifdef HOM4PS2_EXECUTABLE
 TEST_CASE("MSSM statconds no scaling", "[unit][statconds][hom4ps2][mssm]") {
-  StationarityConditions<MSSM, ScalingNone, SolverHom4ps2> statconds;
+  StationarityConditions<Models::MSSM, Scaling::Unscaled, Solver::Hom4ps2>
+      statconds;
   std::vector<double> testpars{
       0.36151919899999996, // GAUGE_1
       0.63675145,          // GAUGE_2
@@ -129,7 +134,8 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][hom4ps2][mssm]") {
 #ifdef HOM4PS2_EXECUTABLE
 TEST_CASE("MSSM statconds generic scaling",
           "[unit][mssm][statconds][hom4ps2][gscaling]") {
-  StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2> statconds;
+  StationarityConditions<Models::MSSM, Scaling::Generic, Solver::Hom4ps2>
+      statconds;
   std::vector<double> testpars{
       0.36151919899999996, // GAUGE_1
       0.63675145,          // GAUGE_2
@@ -211,8 +217,10 @@ TEST_CASE("MSSM statconds generic scaling",
 #ifdef HOM4PS2_EXECUTABLE
 TEST_CASE("MSSM with and without gscaling",
           "[functional][MSSM][gscaling][statconds][HOM4PS2]") {
-  StationarityConditions<MSSM, ScalingNone, SolverHom4ps2> noScale;
-  StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2> withScale;
+  StationarityConditions<Models::MSSM, Scaling::Unscaled, Solver::Hom4ps2>
+      noScale;
+  StationarityConditions<Models::MSSM, Scaling::Generic, Solver::Hom4ps2>
+      withScale;
 
   std::vector<double> testpars{
       0.36151919899999996, // GAUGE_1
@@ -253,7 +261,7 @@ TEST_CASE("MSSM with and without gscaling",
 TEST_CASE("MSSM statconds scaling bertini",
           "[unit][mssm][statconds][bertini][gscaling]") {
   auto statconds =
-      StationarityConditions<MSSM, ScalingGeneric, SolverBertini>();
+      StationarityConditions<Models::MSSM, Scaling::Generic, Solver::Bertini>();
 
   std::vector<double> testpars{
       0.36151919899999996, // GAUGE_1

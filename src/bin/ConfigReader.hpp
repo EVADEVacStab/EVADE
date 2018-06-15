@@ -3,9 +3,8 @@
 
 #include "libconfig.h++"
 
-#include <vector>
 #include <string>
-
+#include <vector>
 
 /**
  * This class taked care of reading the requires entries fron the  configuration
@@ -15,13 +14,13 @@
  */
 class ConfigReader {
   libconfig::Config cfg;
-public:
 
+public:
   /**
    * Construct an object reading fron the given configuration file.
    * @param file the configuration file
    */
-  ConfigReader(const std::string& file);
+  ConfigReader(const std::string &file);
 
   /**
    * Gets the path to the input file from the configuration and saves it into
@@ -34,7 +33,7 @@ public:
    * @param  input path to input file will be put in here
    * @return       whether the setting was succesfully found
    */
-  bool GetInputFile(std::string& input) const;
+  bool GetInputFile(std::string &input) const;
 
   /**
    * Gets the path to the output file from the configuration and saves it into
@@ -47,7 +46,7 @@ public:
    * @param  output path to output file will be put in here
    * @return        whether the setting was succesfully found
    */
-  bool GetOutputFile(std::string& output) const;
+  bool GetOutputFile(std::string &output) const;
 
   /**
    * Gets the sets of non-zero fields to use when calcualting the stationary
@@ -63,7 +62,7 @@ public:
    * @param  fieldSets the obtained fieldSets
    * @return           whether the setting was succesfully found
    */
-  bool GetFieldSets(std::vector<std::vector<std::string> >& fieldSets) const;
+  bool GetFieldSets(std::vector<std::vector<std::string>> &fieldSets) const;
 
   /**
    * Gets the path to the HOM4PS2 directory from the configuration and saves it
@@ -80,7 +79,7 @@ public:
    * @param  path path to the HOM4PS2 directory will be put in here
    * @return      whether the setting was succesfully found
    */
-  bool GetHom4ps2Path(std::string& path) const;
+  bool GetHom4ps2Path(std::string &path) const;
 
   /**
    * Gets the number of Bertini MPI threads from the configuration and saves it
@@ -98,7 +97,7 @@ public:
    * @param  nThreads number of threads
    * @return          whether the setting was succesfully found
    */
-  bool GetBertiniThreads(int& nThreads) const;
+  bool GetBertiniThreads(int &nThreads) const;
 
   /**
    * Gets the path to the Bertini working directory from the configuration and
@@ -117,7 +116,7 @@ public:
    * @param  path path to the HOM4PS2 directory will be put in here
    * @return      whether the setting was succesfully found
    */
-  bool GetBertiniPath(std::string& path) const;
+  bool GetBertiniPath(std::string &path) const;
 };
 
 #endif

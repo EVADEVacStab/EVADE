@@ -1,29 +1,25 @@
-#ifndef SOLVERPOLICIES_SOLVERHOM4PS2_H
-#define SOLVERPOLICIES_SOLVERHOM4PS2_H
+#pragma once
 /** @file */
-#include "EVADE/Polynomial.hpp"
+#include "EVADE/Utilities/Polynomial.hpp"
 #include "EVADE/Utilities/TempDir.hpp"
 
 #include <vector>
 
-
+namespace EVADE {
+namespace Solver {
 /**
  * SolverPolicy interfacing with the HOM4PS2 homotopy solver. The interface has
  * to rely on files and is made thread-safe through the use of uniquely named
  * temporary folder (see TempDir). For this reason this is a move-only type.
  */
-class SolverHom4ps2 {
-  TempDir folder_;
+class Hom4ps2 {
 public:
-
   /**
    * The homotopy types available in HOM4PS2.
-   * Linear is usually faster for finding stationary points of quartic polynomials.
+   * Linear is usually faster for finding stationary points of quartic
+   * polynomials.
    */
-  enum class HomType
-  {
-    polyhedral = 1, linear = 2
-  };
+  enum class HomType { polyhedral = 1, linear = 2 };
 
   /**
    * Solves a system of polynomial equations using HOM4PS2. This function is the
@@ -35,25 +31,27 @@ public:
    * contain any whitespace**
    * @return the solutions of the system ordered as varnames
    */
-  std::vector<std::vector<double> > Call(const std::vector<Polynomial>&  equations,
-                                         const std::vector<std::string>& varnames);
+  std::vector<std::vector<double>>
+  Call(const std::vector<Utilities::Polynomial> &equations,
+       const std::vector<std::string> &varnames);
 
   /**
    * Can also be used to change the homotopy type from the default if needed.
    * @param  path    path where the temporary directory will be created
    * @param  homtype homotopy type
    */
-  explicit SolverHom4ps2(const std::string& path = ".",
-                         HomType            homtype = HomType::linear);
+  explicit Hom4ps2(const std::string &path = ".",
+                   HomType homtype = HomType::linear);
 
 private:
-  void WriteInput(const std::vector<Polynomial>&  equations,
-                  const std::vector<std::string>& varnames);
+  void WriteInput(const std::vector<Utilities::Polynomial> &equations,
+                  const std::vector<std::string> &varnames);
 
-  std::vector<std::vector<double> > ReadResult(const std::vector<std::string>& varnames);
+  std::vector<std::vector<double>>
+  ReadResult(const std::vector<std::string> &varnames);
 
+  Utilities::TempDir folder_;
   const std::string command_;
-
 };
-
-#endif
+} // namespace Solver
+} // namespace EVADE

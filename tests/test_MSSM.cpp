@@ -1,21 +1,24 @@
-#include "EVADE/BouncePolicies/BounceQuartic.hpp"
+#include "EVADE/BouncePolicies/Quartic.hpp"
 #include "EVADE/Models/MSSM.hpp"
-#include "EVADE/OptimizationPolicices/OptimizationNone.hpp"
-#include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
-#include "EVADE/SolverPolicies/SolverHom4ps2.hpp"
+#include "EVADE/OptimizationPolicices/Unoptimized.hpp"
+#include "EVADE/ScalingPolicies/Generic.hpp"
+#include "EVADE/SolverPolicies/Hom4ps2.hpp"
 #include "EVADE/StationarityConditions.hpp"
 #include "EVADE/TunnelingCalculator.hpp"
+#include "EVADE/config.h"
 #include "ParameterReader.hpp"
 #include "StabilityOutput.hpp"
 #include "catch.hpp"
-#include "config.h"
 
 #include <algorithm>
 #include <cmath>
 
+using namespace EVADE;
+
 #ifdef HOM4PS2_EXECUTABLE
 TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
-  StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2> statconds;
+  StationarityConditions<Models::MSSM, Scaling::Generic, Solver::Hom4ps2>
+      statconds;
   std::vector<double> testpars{
       0.36151919899999996, // GAUGE_1
       0.63675145,          // GAUGE_2
@@ -43,7 +46,8 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
       testpars, {"vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3"});
   size_t nsol = result.size();
 
-  TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(testpars);
+  TunnelingCalculator<Models::MSSM, Optimization::Unoptimized, Bounce::Quartic>
+      test(testpars);
 
   for (auto &x : result) {
     REQUIRE_NOTHROW(test.CalculateBounce(x));
@@ -71,11 +75,12 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
 TEST_CASE("MSSM full testpoints",
           "[functional][mssm][hom4ps2][gscaling][reader][writer]") {
   ParameterReader reader(TESTDIR + std::string("/testdata_names.in"),
-                         MSSM::ParameterNames());
+                         Models::MSSM::ParameterNames());
 
-  StationarityConditions<MSSM, ScalingGeneric, SolverHom4ps2> statconds;
+  StationarityConditions<Models::MSSM, Scaling::Generic, Solver::Hom4ps2>
+      statconds;
 
-  StabilityOutput writer("test.out", MSSM::FieldNames());
+  StabilityOutput writer("test.out", Models::MSSM::FieldNames());
 
   std::vector<double> testpars;
   std::string pointID;
@@ -88,7 +93,9 @@ TEST_CASE("MSSM full testpoints",
       INFO("EW vacuum + trivial vacuum have to exist");
       REQUIRE(result.size() >= 2);
     }
-    TunnelingCalculator<MSSM, OptimizationNone, BounceQuartic> test(testpars);
+    TunnelingCalculator<Models::MSSM, Optimization::Unoptimized,
+                        Bounce::Quartic>
+        test(testpars);
     {
       INFO("calculating bounce and writing result");
       for (auto &x : result) {

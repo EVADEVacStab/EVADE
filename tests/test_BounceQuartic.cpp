@@ -1,12 +1,10 @@
+#include "EVADE/BouncePolicies/Quartic.hpp"
+#include "EVADE/Models/Dummy.hpp"
 #include "catch.hpp"
 
-#include "EVADE/BouncePolicies/BounceQuartic.hpp"
-#include "EVADE/Models/ModelDummy.hpp"
-
-
+using namespace EVADE;
 
 TEST_CASE("Quartic bounce on ModelDummy", "[unit][bounce][quarticbounce]") {
-  BounceQuartic<ModelDummy> test{{}
-  };
+  Bounce::Quartic<Models::Dummy> test{{}};
   REQUIRE(test({}) == CatchApprox(990.884));
 }

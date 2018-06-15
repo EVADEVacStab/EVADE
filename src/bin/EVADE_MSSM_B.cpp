@@ -1,78 +1,59 @@
 #include "ConfigReader.hpp"
-#include "ParameterReader.hpp"
-#include "StabilityOutput.hpp"
-#include "ProgressBar.hpp"
-
+#include "EVADE/BouncePolicies/Quartic.hpp"
+#include "EVADE/Models/MSSM.hpp"
+#include "EVADE/OptimizationPolicices/Unoptimized.hpp"
+#include "EVADE/ScalingPolicies/Generic.hpp"
+#include "EVADE/SolverPolicies/Bertini.hpp"
 #include "EVADE/StationarityConditions.hpp"
 #include "EVADE/TunnelingCalculator.hpp"
+#include "ParameterReader.hpp"
+#include "ProgressBar.hpp"
+#include "StabilityOutput.hpp"
 
-#include "EVADE/ScalingPolicies/ScalingGeneric.hpp"
-#include "EVADE/SolverPolicies/SolverBertini.hpp"
-#include "EVADE/OptimizationPolicices/OptimizationNone.hpp"
-#include "EVADE/BouncePolicies/BounceQuartic.hpp"
-
-#include "EVADE/Models/MSSM.hpp"
-
-
-#include <iostream>
 #include <algorithm>
+#include <iostream>
 
+using namespace EVADE;
 
-int main(
-    int  argc,
-    char *argv[]) try {
-  using Model      = MSSM;
-  using StatConds  = StationarityConditions<Model, ScalingGeneric, SolverBertini>;
-  using TunnelCalc = TunnelingCalculator<Model, OptimizationNone, BounceQuartic>;
+int main(int argc, char *argv[]) try {
+  using Model = Models::MSSM;
+  using StatConds =
+      StationarityConditions<Model, Scaling::Generic, Solver::Bertini>;
+  using TunnelCalc =
+      TunnelingCalculator<Model, Optimization::Unoptimized, Bounce::Quartic>;
 
-
-
-  if ((argc != 2) ||
-      (static_cast<std::string>("-h").compare(argv[1]) == 0) ||
+  if ((argc != 2) || (static_cast<std::string>("-h").compare(argv[1]) == 0) ||
       (static_cast<std::string>("--help").compare(argv[1]) == 0)) {
     std::cerr << "Usage: \n" << argv[0] << " path_to_cfg_file\n";
-    return(EXIT_FAILURE);
+    return (EXIT_FAILURE);
   }
 
   ConfigReader cfg(argv[1]);
-  std::string  input, output, bertiniPath;
-  int          nThreads;
-  std::vector<std::vector<std::string> > fieldSets;
+  std::string input, output, bertiniPath;
+  int nThreads;
+  std::vector<std::vector<std::string>> fieldSets;
 
-  if (!cfg.GetInputFile(input) ||
-      !cfg.GetOutputFile(output) ||
-      !cfg.GetFieldSets(fieldSets) ||
-      !cfg.GetBertiniThreads(nThreads) ||
+  if (!cfg.GetInputFile(input) || !cfg.GetOutputFile(output) ||
+      !cfg.GetFieldSets(fieldSets) || !cfg.GetBertiniThreads(nThreads) ||
       !cfg.GetBertiniPath(bertiniPath)) {
-    return(EXIT_FAILURE);
+    return (EXIT_FAILURE);
   }
 
+  auto reader = ParameterReader(input, Model::ParameterNames().size());
 
-  auto reader = ParameterReader(
-    input,
-    Model::ParameterNames().size()
-    );
+  auto writer = StabilityOutput(output, Model::FieldNames());
 
-
-
-  auto writer = StabilityOutput(
-    output,
-    Model::FieldNames()
-    );
-
-
-
-  StatConds statconds(SolverBertini(bertiniPath, nThreads));
+  StatConds statconds(Solver::Bertini(bertiniPath, nThreads));
 
   std::vector<double> pars;
-  std::string         pointID;
+  std::string pointID;
 
   std::cout << "Starting EVADE run in the MSSM using Bertini.\n";
   std::cout << "-----------------------\n";
   std::cout << "Solving stationarity conditions for field sets:\n";
-  for (const auto& fieldSet: fieldSets) {
+  for (const auto &fieldSet : fieldSets) {
     std::cout << "[ ";
-    for (const auto& field:fieldSet) {
+    for (const auto &field : fieldSet) {
       std::cout << field << " ";
     }
     std::cout << " ]\n";
@@ -82,23 +63,21 @@ int main(
   while (reader.GetPoint(pointID, pars)) {
     ++pBar;
     std::vector<FieldspacePoint> result;
-    for (const auto& fieldSet: fieldSets) {
+    for (const auto &fieldSet : fieldSets) {
       auto tempRes = statconds.SolveForFields(pars, fieldSet);
       result.insert(result.end(), tempRes.begin(), tempRes.end());
     }
     std::sort(result.begin(), result.end());
     result.erase(std::unique(result.begin(), result.end()), result.end());
     auto tunnel = TunnelCalc(pars);
-    for (auto& x : result) {
+    for (auto &x : result) {
       tunnel.CalculateBounce(x);
     }
     writer.Write(pointID, result);
   }
 }
 
-
-
-catch (std::exception& ex) {
+catch (std::exception &ex) {
   std::cerr << ex.what() << "\n";
-  return(EXIT_FAILURE);
+  return (EXIT_FAILURE);
 }

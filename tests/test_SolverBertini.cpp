@@ -1,24 +1,26 @@
-#include "EVADE/Polynomial.hpp"
+#include "EVADE/Utilities/Polynomial.hpp"
+#include "EVADE/config.h"
 #include "catch.hpp"
-#include "config.h"
 #ifdef BERTINI_FOUND
-#include "EVADE/SolverPolicies/SolverBertini.hpp"
+#include "EVADE/SolverPolicies/Bertini.hpp"
 #endif
 
 #include <algorithm>
 #include <cmath>
 
+using namespace EVADE;
+
 #ifdef BERTINI_FOUND
 TEST_CASE("Bertini working", "[unit][bertini]") {
-  SolverBertini solver;
-  Polynomial eq1;
+  Solver::Bertini solver;
+  Utilities::Polynomial eq1;
 
   eq1[{2, 0}] = 1.;
   eq1[{1, 1}] = -2.;
   eq1[{0, 2}] = -1.;
   eq1[{0, 0}] = 4.;
 
-  Polynomial eq2;
+  Utilities::Polynomial eq2;
 
   eq2[{2, 0}] = 1.;
   eq2[{1, 1}] = -3.;

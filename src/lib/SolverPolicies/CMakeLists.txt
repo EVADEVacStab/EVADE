@@ -1,11 +1,11 @@
-set(Solver_SOURCES)
+set(Solver_SOURCES "")
 
 if(HOM4PS2_FOUND)
-	list(APPEND Solver_SOURCES SolverHom4ps2.cpp)
+	list(APPEND Solver_SOURCES Hom4ps2.cpp)
 endif(HOM4PS2_FOUND)
 
 if(BERTINI_FOUND)
-	list(APPEND Solver_SOURCES SolverBertini.cpp)
+	list(APPEND Solver_SOURCES Bertini.cpp)
 endif(BERTINI_FOUND)
 
 add_library(SolverPolicies ${Solver_SOURCES})

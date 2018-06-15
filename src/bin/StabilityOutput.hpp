@@ -1,11 +1,11 @@
-#ifndef EVADE_STABILITYOUTPUT_H
-#define EVADE_STABILITYOUTPUT_H
+#pragma once
 
+#include "EVADE/FieldspacePoint.hpp"
+
+#include <fstream>
 #include <string>
 #include <vector>
-#include <fstream>
 /** @file */
-#include "EVADE/FieldspacePoint.hpp"
 
 /**
  * Prints the results of the Stability calculations to a file.
@@ -13,9 +13,9 @@
  * If the Model has two fields called `x1` and `x2` the file would look
  * something like:
  * ```
- * index  init_V init_x1 init_x2 fast_B fast_V fast_x1 fast_x2 deep_B deep_V deep_x1 deep_x2
- * point0 -1000. 240.0   11.0    39.0   -3e5   2200.1  -100.   1200.  -6e6   1700.   -2800.
- * point1 ...
+ * index  init_V init_x1 init_x2 fast_B fast_V fast_x1 fast_x2 deep_B deep_V
+ * deep_x1 deep_x2 point0 -1000. 240.0   11.0    39.0   -3e5   2200.1  -100.
+ * 1200.  -6e6   1700.   -2800. point1 ...
  * ```
  * with each whitespace replaced by a single `\t`.
  * The `init_` columns refer to the initial vacuum of the point, the `fast_` to
@@ -26,24 +26,22 @@ class StabilityOutput {
   std::ofstream file_;
 
 public:
-
   /**
    * Constructs an output object which writes to the given file.
    * It also writes a header row using the fieldnames.
    * @param filepath   the file to write to
    * @param fieldnames names of the fields
    */
-  StabilityOutput(
-    const std::string&       filepath,
-    std::vector<std::string> fieldnames);
+  StabilityOutput(const std::string &filepath,
+                  std::vector<std::string> fieldnames);
 
   /**
    * Writes the interesting FieldspacePoints from the results.
    * @param pointID the ID to relate this output to the input
    * @param results the vector of FieldspacePoints with calculated bounces
    */
-  void Write(const std::string&           pointID,
-             std::vector<FieldspacePoint> results);
+  void Write(const std::string &pointID,
+             std::vector<EVADE::FieldspacePoint> results);
 };
 
 /** @relates StabilityOutput
@@ -52,14 +50,16 @@ public:
  * @param  points the points to look in
  * @return        reference to the deepest among the points
  */
-const FieldspacePoint& GetDeepest(const std::vector<FieldspacePoint>& points);
+const EVADE::FieldspacePoint &
+GetDeepest(const std::vector<EVADE::FieldspacePoint> &points);
 
 /** @relates StabilityOutput
  * Find the FieldspacePoint with the fastest tunneling.
  * @param  points the points to look in
  * @return        reference to the fastest among the points
  */
-const FieldspacePoint& GetFastest(const std::vector<FieldspacePoint>& points);
+const EVADE::FieldspacePoint &
+GetFastest(const std::vector<EVADE::FieldspacePoint> &points);
 
 /** @relates StabilityOutput
  * Find the FieldspacePoint with the deepest potential. The tunneling calculator
@@ -69,8 +69,8 @@ const FieldspacePoint& GetFastest(const std::vector<FieldspacePoint>& points);
  * @param  points the points to look in
  * @return        reference to the initial vacuum
  */
-const FieldspacePoint& GetInitial(const std::vector<FieldspacePoint>& points);
-
+const EVADE::FieldspacePoint &
+GetInitial(const std::vector<EVADE::FieldspacePoint> &points);
 
 /**
  * Counts the number of points, the number of deeper points and the number of
@@ -78,7 +78,5 @@ const FieldspacePoint& GetInitial(const std::vector<FieldspacePoint>& points);
  * @param  points the points to look in
  * @return        {# of points, # of deeper points, # of degenerate points}
  */
-std::vector<size_t> CountStatistics(const std::vector<FieldspacePoint>& points);
-
-
-#endif
+std::vector<size_t>
+CountStatistics(const std::vector<EVADE::FieldspacePoint> &points);

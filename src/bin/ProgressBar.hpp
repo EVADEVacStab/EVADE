@@ -1,5 +1,4 @@
-#ifndef PROGRESSBAR_HPP
-#define PROGRESSBAR_HPP
+#pragma once
 
 #include <chrono>
 #include <iostream>
@@ -12,16 +11,18 @@ private:
 
   size_t ticks = 0;
 
-  const std::chrono::steady_clock::time_point startTime = std::chrono::steady_clock::now();
-  std::chrono::steady_clock::time_point lastUpdate      = std::chrono::steady_clock::now();
+  const std::chrono::steady_clock::time_point startTime =
+      std::chrono::steady_clock::now();
+  std::chrono::steady_clock::time_point lastUpdate =
+      std::chrono::steady_clock::now();
 
-  void Update(
-      const std::chrono::steady_clock::time_point& now,
-      bool                                         returnLine = true) {
+  void Update(const std::chrono::steady_clock::time_point &now,
+              bool returnLine = true) {
     float progress = static_cast<float>(ticks) / static_cast<float>(totalTicks);
-    int   pos      = static_cast<int>(barWidth * progress);
-    float runtime  = static_cast<float>(
-      std::chrono::duration_cast<std::chrono::milliseconds>(now - startTime).count());
+    int pos = static_cast<int>(barWidth * progress);
+    float runtime = static_cast<float>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(now - startTime)
+            .count());
 
     std::cout << "[";
     for (int i = 0; i < barWidth; ++i) {
@@ -29,7 +30,7 @@ private:
         std::cout << '=';
       } else if (i == pos) {
         std::cout << '>';
-      } else{
+      } else {
         std::cout << ' ';
       }
     }
@@ -44,14 +45,14 @@ private:
   void CheckUpdate() {
     auto now = std::chrono::steady_clock::now();
 
-    if (std::chrono::duration_cast<std::chrono::milliseconds>(now - lastUpdate).count() > 200) {
+    if (std::chrono::duration_cast<std::chrono::milliseconds>(now - lastUpdate)
+            .count() > 200) {
       lastUpdate = now;
       Update(now);
     }
   }
 
 public:
-
   ProgressBar(size_t total) : totalTicks{total} {}
 
   size_t operator++() {
@@ -68,5 +69,3 @@ public:
     std::cout << "\n";
   }
 };
-
-#endif

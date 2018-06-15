@@ -2,9 +2,9 @@
 
 #include <algorithm>
 
-std::vector<size_t> PositionsOfElementsIn(
-    const std::vector<std::string>& targets,
-    const std::vector<std::string>& source) {
+std::vector<size_t>
+EVADE::Detail::PositionsOfElementsIn(const std::vector<std::string> &targets,
+                                     const std::vector<std::string> &source) {
   std::vector<size_t> result;
 
   for (size_t i = 0; i < source.size(); ++i) {

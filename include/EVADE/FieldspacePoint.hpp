@@ -1,33 +1,32 @@
-#ifndef FIELDSPACEPOINT_H
-#define FIELDSPACEPOINT_H
+#pragma once
 
 /** @file */
 
-#include <vector>
 #include <iosfwd>
 #include <string>
+#include <vector>
 
-
+namespace EVADE {
 /**
- * Status codes for the bounce. If the bounce has a negative value it will correspond to one of these status codes.
+ * Status codes for the bounce. If the bounce has a negative value it will
+ * correspond to one of these status codes.
  */
-enum class BounceCodes
-{
-  uncalculated   = -1, //< The bounce has not yet been calculated. Should never appear in the output.
-  initial        = -2, //< This point is the initial vacuum, no tunneling possible.
-  initDegenerate = -3, //< This point is degenerate with the initial vacuum, no tunneling possible.
-  notDeeper      = -4, //< There is no deeper minimum un this direction.
-  unbounded      = -5  //< The potential is unbounded in this direction.
+enum class BounceCodes {
+  uncalculated = -1, //< The bounce has not yet been calculated. Should never
+                     // appear in the output.
+  initial = -2, //< This point is the initial vacuum, no tunneling possible.
+  initDegenerate = -3, //< This point is degenerate with the initial vacuum, no
+                       // tunneling possible.
+  notDeeper = -4,      //< There is no deeper minimum un this direction.
+  unbounded = -5       //< The potential is unbounded in this direction.
 };
-
 
 /**
  * A utility class containing a vector of fields with a corresponding value of
  * the potential at that point. This defines comparison operators which order
  * them and check for approximate equality.
  */
-class FieldspacePoint
-{
+class FieldspacePoint {
   std::vector<double> fields_;
   double pot_;
   double bounce_;
@@ -39,19 +38,17 @@ class FieldspacePoint
   static double rtolBounce_;
   static double atolBounce_;
 
-
-  bool EqualPot(const FieldspacePoint& comp) const;
-  bool EqualFields(const FieldspacePoint& comp) const;
-  bool EqualBounce(const FieldspacePoint& comp) const;
+  bool EqualPot(const FieldspacePoint &comp) const;
+  bool EqualFields(const FieldspacePoint &comp) const;
+  bool EqualBounce(const FieldspacePoint &comp) const;
 
 public:
-
   /**
    * Compares two fieldspace points. Uses Approx for the comparisons with the
    * tolerances given by SetTol().
    */
-  friend bool operator==(const FieldspacePoint& lhs,
-                         const FieldspacePoint& rhs);
+  friend bool operator==(const FieldspacePoint &lhs,
+                         const FieldspacePoint &rhs);
 
   /**
    * Compares two fieldspace points.
@@ -64,8 +61,7 @@ public:
    * This imposes a strict ordering with the physically most interesting points
    * first.
    */
-  friend bool operator<(const FieldspacePoint& lhs,
-                        const FieldspacePoint& rhs);
+  friend bool operator<(const FieldspacePoint &lhs, const FieldspacePoint &rhs);
 
   /**
    * Checks if the this points value of the potential is equal within numerical
@@ -73,29 +69,29 @@ public:
    * @param  comp the point to compare with
    * @return      is this degenerate with comp
    */
-  bool PotentialDegenerate(const FieldspacePoint& comp);
+  bool PotentialDegenerate(const FieldspacePoint &comp);
 
   /**
    * Constructs a FieldspacePoint.
    * @param  fields field values
    * @param  pot    corresponding value of the potential
-   * @param  bounce the value of the bounce action when tunneling to this FieldspacePoint
+   * @param  bounce the value of the bounce action when tunneling to this
+   * FieldspacePoint
    */
   explicit FieldspacePoint(
-    const std::vector<double>& fields,
-    double                     pot,
-    double                     bounce = static_cast<double>(BounceCodes::uncalculated));
+      const std::vector<double> &fields, double pot,
+      double bounce = static_cast<double>(BounceCodes::uncalculated));
 
   /**
    * Constructs a FieldspacePoint.
    * @param  fields field values
    * @param  pot    corresponding value of the potential
-   * @param  bounce the value of the bounce action when tunneling to this FieldspacePoint
+   * @param  bounce the value of the bounce action when tunneling to this
+   * FieldspacePoint
    */
   explicit FieldspacePoint(
-    std::vector<double>&& fields,
-    double                pot,
-    double                bounce = static_cast<double>(BounceCodes::uncalculated));
+      std::vector<double> &&fields, double pot,
+      double bounce = static_cast<double>(BounceCodes::uncalculated));
 
   /**
    * Get the value of the potential.
@@ -107,7 +103,7 @@ public:
    * Get the fields.
    * @return field values for this FieldspacePoint
    */
-  const std::vector<double>& GetFields() const noexcept;
+  const std::vector<double> &GetFields() const noexcept;
 
   /**
    * Get the bounce.
@@ -154,28 +150,24 @@ public:
    * @param rtolBounce relative tolerance for comparisons of bounce values
    * @param atolBounce absolute tolerance for comparisons of bounce values
    */
-  static void SetTol(double rtolPot = 1e-5,
-                     double atolPot = 100.,
-                     double rtolFields = 1e-3,
-                     double atolFields = 0.1,
-                     double rtolBounce = 1e-3,
-                     double atolBounce = 0.1);
-
+  static void SetTol(double rtolPot = 1e-5, double atolPot = 100.,
+                     double rtolFields = 1e-3, double atolFields = 0.1,
+                     double rtolBounce = 1e-3, double atolBounce = 0.1);
 
   /**
    * Converts a FieldspacePoint into a string.
    * Includes the bounce (if present), potential value and field vector.
-   * @param  printLabels        If true, formats the output with labels and braces around the field vector, else, simply outputs the values.
-   * @param  showInvalidBounces Include the value of the bounce even if it is negative. Negative values are reserved for status information.
+   * @param  printLabels        If true, formats the output with labels and
+   * braces around the field vector, else, simply outputs the values.
+   * @param  showInvalidBounces Include the value of the bounce even if it is
+   * negative. Negative values are reserved for status information.
    * @param  precision          The floating point precision to use.
    * @param  seperator          The seperator betweent the individual values.
    * @return                    A string representation of the FieldspacePoint.
    */
-  std::string ToString(
-    bool               printLabels = true,
-    bool               showInvalidBounces = true,
-    int                precision = 6,
-    const std::string& seperator = ", ") const;
+  std::string ToString(bool printLabels = true, bool showInvalidBounces = true,
+                       int precision = 6,
+                       const std::string &seperator = ", ") const;
 };
 
 /** @relates FieldspacePoint
@@ -185,64 +177,48 @@ public:
  * @param obj the FieldspacePoint to print
  * @return    the output stream
  */
-std::ostream& operator<<(std::ostream&          os,
-                         const FieldspacePoint& obj);
+std::ostream &operator<<(std::ostream &os, const FieldspacePoint &obj);
 
 /** @relates FieldspacePoint
  * Canonical implementation in terms of operator==().
  */
-inline bool operator!=(
-    const FieldspacePoint& lhs,
-    const FieldspacePoint& rhs) {
+inline bool operator!=(const FieldspacePoint &lhs, const FieldspacePoint &rhs) {
   return !(lhs == rhs);
 }
 
-
-
 /** @relates FieldspacePoint
  * Canonical implementation in terms of operator<().
  */
-inline bool operator>(
-    const FieldspacePoint& lhs,
-    const FieldspacePoint& rhs) {
+inline bool operator>(const FieldspacePoint &lhs, const FieldspacePoint &rhs) {
   return rhs < lhs;
 }
 
-
-
 /** @relates FieldspacePoint
  * Canonical implementation in terms of operator<().
  */
-inline bool operator<=(
-    const FieldspacePoint& lhs,
-    const FieldspacePoint& rhs) {
+inline bool operator<=(const FieldspacePoint &lhs, const FieldspacePoint &rhs) {
   return !(rhs < lhs);
 }
 
-
-
 /** @relates FieldspacePoint
  * Canonical implementation in terms of operator<().
  */
-inline bool operator>=(
-    const FieldspacePoint& lhs,
-    const FieldspacePoint& rhs) {
+inline bool operator>=(const FieldspacePoint &lhs, const FieldspacePoint &rhs) {
   return !(lhs < rhs);
 }
-
-
 
 /** @relates FieldspacePoint
  * Reinsert previously dropped fields which are zero.
  * @param reducedFields the non-zero Fields
  * @param nonZeroFields the indices of the non-zero fields in the original
  * fieldspace
- * @param nFields       the dimensionality of the origina fieldspace
+ * @param nFields       the dimensionality of the original fieldspace
  */
-std::vector<double>& ReinsertZeroFields(
-  std::vector<double>&       reducedFields,
-  const std::vector<size_t>& nonZeroFields,
-  size_t                     nFields);
+std::vector<double> &
+ReinsertZeroFields(std::vector<double> &reducedFields,
+                   const std::vector<size_t> &nonZeroFields, size_t nFields);
 
+bool operator==(const FieldspacePoint &lhs, const FieldspacePoint &rhs);
+bool operator<(const FieldspacePoint &lhs, const FieldspacePoint &rhs);
 
-#endif
+} // namespace EVADE
