@@ -80,7 +80,8 @@ TEST_CASE("MSSM full testpoints",
   StationarityConditions<Models::MSSM, Scaling::Generic, Solver::Hom4ps2>
       statconds;
 
-  StabilityOutput writer("test.out", Models::MSSM::FieldNames());
+  StabilityOutput writer("test.out", OutputType::stability,
+                         Models::MSSM::FieldNames());
 
   std::vector<double> testpars;
   std::string pointID;

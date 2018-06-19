@@ -3,13 +3,42 @@
 #include <algorithm>
 #include <exception>
 
-StabilityOutput::StabilityOutput(const std::string &filepath,
-                                 std::vector<std::string> fieldnames)
-    : file_{filepath} {
+StabilityOutput::StabilityOutput(const std::string &filepath, OutputType type,
+                                 const std::vector<std::string> &fieldnames)
+    : file_{filepath}, type_{type} {
   if (file_.fail()) {
-    throw std::runtime_error("ParameterReader cannot open the output file " +
+    throw std::runtime_error("StabilityOutput cannot open the output file " +
                              filepath);
   }
+  switch (type_) {
+  case OutputType::stability:
+    HeaderStability(fieldnames);
+    break;
+  case OutputType::vevs:
+    HeaderVevs(fieldnames);
+    break;
+  default:
+    throw std::runtime_error("Invalid output type requested.");
+  }
+}
+
+void StabilityOutput::Write(
+    const std::string &pointID,
+    const std::vector<EVADE::FieldspacePoint> &results) {
+  switch (type_) {
+  case OutputType::stability:
+    WriteStability(pointID, results);
+    break;
+  case OutputType::vevs:
+    WriteVevs(pointID, results);
+    break;
+  default:
+    throw std::runtime_error("Invalid output type requested.");
+  }
+}
+
+void StabilityOutput::HeaderStability(
+    const std::vector<std::string> &fieldnames) {
   file_ << "index\tstat_nTot\tstat_nDeep\tstat_nDeg\tstat_nUnbounded";
   file_ << "\tinit_V";
   for (const auto &x : fieldnames) {
@@ -28,10 +57,9 @@ StabilityOutput::StabilityOutput(const std::string &filepath,
   file_ << std::endl;
 }
 
-void StabilityOutput::Write(const std::string &pointID,
-                            std::vector<EVADE::FieldspacePoint> results) {
-  auto stats = CountStatistics(results);
-
+void StabilityOutput::WriteStability(
+    const std::string &pointID,
+    const std::vector<EVADE::FieldspacePoint> &results) {
   file_ << pointID << "\t";
   for (size_t x : CountStatistics(results)) {
     file_ << x << "\t";
@@ -40,6 +68,23 @@ void StabilityOutput::Write(const std::string &pointID,
   file_ << GetInitial(results).ToString(false, false, 6, "\t") << "\t"
         << GetFastest(results).ToString(false, true, 6, "\t") << "\t"
         << GetDeepest(results).ToString(false, true, 6, "\t") << "\n";
+}
+
+void StabilityOutput::HeaderVevs(const std::vector<std::string> &fieldnames) {
+  file_ << "index\tB\tV";
+  for (const auto &x : fieldnames) {
+    file_ << "\t" << x;
+  }
+  file_ << std::endl;
+}
+
+void StabilityOutput::WriteVevs(
+    const std::string &pointID,
+    const std::vector<EVADE::FieldspacePoint> &results) {
+  for (const auto &v : results) {
+    file_ << pointID << "\t" << v.ToString(false, true, 6, "\t") << "\n";
+  }
+  std::flush(file_);
 }
 
 const EVADE::FieldspacePoint &

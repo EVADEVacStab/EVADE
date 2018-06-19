@@ -1,4 +1,5 @@
 #include "ConfigReader.hpp"
+#include "StabilityOutput.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -85,5 +86,26 @@ bool ConfigReader::GetBertiniPath(std::string &path) const {
               << nfex.getPath() << "." << std::endl;
     return false;
   }
+  return true;
+}
+
+bool ConfigReader::GetOutputType(OutputType &type) const {
+  std::string buffer;
+  try {
+    buffer = cfg.getRoot()["EVADE"]["outputType"].c_str();
+  } catch (const libconfig::SettingNotFoundException &nfex) {
+    std::cerr << "OutputType not found at " << nfex.getPath() << "."
+              << std::endl;
+    return false;
+  }
+  if (buffer == "stability") {
+    type = OutputType::stability;
+  } else if (buffer == "vevs") {
+    type = OutputType::vevs;
+  } else {
+    std::cerr << "Invalid output type " << buffer << " requested." << std::endl;
+    return false;
+  }
+
   return true;
 }

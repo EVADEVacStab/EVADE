@@ -32,16 +32,17 @@ int main(int argc, char *argv[]) try {
   std::string input, output, bertiniPath;
   int nThreads;
   std::vector<std::vector<std::string>> fieldSets;
+  OutputType outType;
 
   if (!cfg.GetInputFile(input) || !cfg.GetOutputFile(output) ||
       !cfg.GetFieldSets(fieldSets) || !cfg.GetBertiniThreads(nThreads) ||
-      !cfg.GetBertiniPath(bertiniPath)) {
+      !cfg.GetBertiniPath(bertiniPath) || !cfg.GetOutputType(outType)) {
     return (EXIT_FAILURE);
   }
 
   auto reader = ParameterReader(input, Model::ParameterNames().size());
 
-  auto writer = StabilityOutput(output, Model::FieldNames());
+  auto writer = StabilityOutput(output, outType, Model::FieldNames());
 
   StatConds statconds(Solver::Bertini(bertiniPath, nThreads));
 

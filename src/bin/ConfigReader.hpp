@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+enum class OutputType;
+
 /**
  * This class taked care of reading the requires entries fron the  configuration
  * file. This class uses [libconfig](https://hyperrealm.github.io/libconfig/)
@@ -117,6 +119,22 @@ public:
    * @return      whether the setting was succesfully found
    */
   bool GetBertiniPath(std::string &path) const;
+
+  /**
+  * Get the requested output type.
+  * The output type is a string and can be:
+  *  - stability: Uses StabilityOutput, for parameter scans
+  *  - vevs: Uses VevOutput, for detailes studies of vacuum behaviour
+  * The setting is required to be at:
+  * ```
+  * EVADE {
+  *   outputType = "..."
+  * }
+  * ```
+  * @param  type enum specifying the selected type
+  * @return      whether the setting was succesfully found
+  */
+  bool GetOutputType(OutputType &type) const;
 };
 
 #endif

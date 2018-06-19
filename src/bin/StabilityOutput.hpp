@@ -8,23 +8,29 @@
 /** @file */
 
 /**
- * Prints the results of the Stability calculations to a file.
- * The resulting file is a tab seperated tabular file.
- * If the Model has two fields called `x1` and `x2` the file would look
- * something like:
+ * Specifies the type of output.
+ * @elem stability Outputs the most important information in a compressed form.
+ * If the Model has one fields called `x1` the file would look something like:
  * ```
- * index  init_V init_x1 init_x2 fast_B fast_V fast_x1 fast_x2 deep_B deep_V
- * deep_x1 deep_x2 point0 -1000. 240.0   11.0    39.0   -3e5   2200.1  -100.
- * 1200.  -6e6   1700.   -2800. point1 ...
+ * index  init_V init_x1 fast_B fast_V fast_x1 deep_B deep_V deep_x1
+ * point0 -1000. 240.0   39.0   -3e5   2200.1  1200.  -6e6   1700.
+ * point1 ...
  * ```
  * with each whitespace replaced by a single `\t`.
  * The `init_` columns refer to the initial vacuum of the point, the `fast_` to
  * the point with the lowest bounce action and the `deep_` to the one with the
  * lowest value of the potential.
+ * @elem vevs     Outputs all considered stationary points one per line, where
+ * only the index in the first column specifies the related parameter point.
+ */
+enum class OutputType { stability, vevs };
+
+/**
+ * Prints the results of the stability calculations to a file.
+ * The form of the output depends on the OutputType.
+ *
  */
 class StabilityOutput {
-  std::ofstream file_;
-
 public:
   /**
    * Constructs an output object which writes to the given file.
@@ -32,8 +38,8 @@ public:
    * @param filepath   the file to write to
    * @param fieldnames names of the fields
    */
-  StabilityOutput(const std::string &filepath,
-                  std::vector<std::string> fieldnames);
+  StabilityOutput(const std::string &filepath, OutputType type,
+                  const std::vector<std::string> &fieldnames);
 
   /**
    * Writes the interesting FieldspacePoints from the results.
@@ -41,7 +47,19 @@ public:
    * @param results the vector of FieldspacePoints with calculated bounces
    */
   void Write(const std::string &pointID,
-             std::vector<EVADE::FieldspacePoint> results);
+             const std::vector<EVADE::FieldspacePoint> &results);
+
+private:
+  std::ofstream file_;
+  OutputType type_;
+
+  void HeaderStability(const std::vector<std::string> &fieldnames);
+  void WriteStability(const std::string &pointID,
+                      const std::vector<EVADE::FieldspacePoint> &results);
+
+  void HeaderVevs(const std::vector<std::string> &fieldnames);
+  void WriteVevs(const std::string &pointID,
+                 const std::vector<EVADE::FieldspacePoint> &results);
 };
 
 /** @relates StabilityOutput

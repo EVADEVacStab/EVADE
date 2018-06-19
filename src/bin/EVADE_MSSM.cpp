@@ -31,17 +31,19 @@ int main(int argc, char *argv[]) try {
   ConfigReader cfg(argv[1]);
   std::string input, output, hom4ps2Path;
   std::vector<std::vector<std::string>> fieldSets;
+  OutputType outType;
 
   if (!cfg.GetInputFile(input) || !cfg.GetOutputFile(output) ||
-      !cfg.GetFieldSets(fieldSets)) {
+      !cfg.GetFieldSets(fieldSets) || !cfg.GetOutputType(outType)) {
     return (EXIT_FAILURE);
   }
+
   if (!cfg.GetHom4ps2Path(hom4ps2Path))
     hom4ps2Path = "/tmp/";
 
   auto reader = ParameterReader(input, Model::ParameterNames());
 
-  auto writer = StabilityOutput(output, Model::FieldNames());
+  auto writer = StabilityOutput(output, outType, Model::FieldNames());
 
   auto statconds = StatConds(Solver::Hom4ps2(hom4ps2Path));
 
