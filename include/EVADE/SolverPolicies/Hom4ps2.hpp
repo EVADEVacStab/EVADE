@@ -3,6 +3,7 @@
 #include "EVADE/Utilities/Polynomial.hpp"
 #include "EVADE/Utilities/TempDir.hpp"
 
+#include <exception>
 #include <vector>
 
 namespace EVADE {
@@ -44,14 +45,37 @@ public:
                    HomType homtype = HomType::linear);
 
 private:
+  enum class OnBlowup { throwEx, ignore };
+
   void WriteInput(const std::vector<Utilities::Polynomial> &equations,
                   const std::vector<std::string> &varnames);
 
+  void Run();
+
   std::vector<std::vector<double>>
-  ReadResult(const std::vector<std::string> &varnames);
+  ReadResult(const std::vector<std::string> &varnames,
+             OnBlowup inBlowup = OnBlowup::throwEx);
 
   Utilities::TempDir folder_;
   const std::string command_;
 };
+
+class Hom4ps2Blowup : public std::runtime_error {
+public:
+  Hom4ps2Blowup();
+};
+
+class Hom4ps2RunError : public std::runtime_error {
+public:
+  Hom4ps2RunError(int exitStatus, EVADE::Utilities::TempDir &folder,
+                  const std::string &callCommand);
+};
+
+class Hom4ps2ReadError : public std::runtime_error {
+public:
+  Hom4ps2ReadError(EVADE::Utilities::TempDir &folder, size_t nTot,
+                   size_t nReal);
+};
+
 } // namespace Solver
 } // namespace EVADE

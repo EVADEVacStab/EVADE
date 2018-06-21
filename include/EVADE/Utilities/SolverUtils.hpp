@@ -5,6 +5,9 @@
 
 namespace EVADE {
 namespace Utilities {
+
+bool IsReal(const std::complex<double> & x);
+
 /**
  * Checks if the given vector is real.
  * @param  vec complex input vektor

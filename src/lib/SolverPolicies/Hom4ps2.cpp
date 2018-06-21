@@ -28,13 +28,12 @@ std::vector<std::vector<double>> EVADE::Solver::Hom4ps2::Call(
     const std::vector<Utilities::Polynomial> &equations,
     const std::vector<std::string> &varnames) {
   WriteInput(equations, varnames);
-  int status = std::system(command_.c_str());
-  if (status != 0) {
-    folder_.DontClean("evade.sym");
-    throw(std::runtime_error(
-        "HOM4PS2 returned non-zero exit status: " + std::to_string(status) +
-        ". Check input file " + folder_.Path() +
-        "evade.sym. HOM4PS2 was called using: " + command_));
+  Run();
+  try {
+    auto result = ReadResult(varnames);
+  } catch (Hom4ps2Blowup &) {
+    Run();
+    auto result = ReadResult(varnames, OnBlowup::ignore);
   }
   return ReadResult(varnames);
 }
@@ -56,8 +55,16 @@ void EVADE::Solver::Hom4ps2::WriteInput(
   ofile.close();
 }
 
+void EVADE::Solver::Hom4ps2::Run() {
+  int status = std::system(command_.c_str());
+  if (status != 0) {
+    throw(Hom4ps2RunError(status, folder_, command_));
+  }
+}
+
 std::vector<std::vector<double>>
-EVADE::Solver::Hom4ps2::ReadResult(const std::vector<std::string> &varnames) {
+EVADE::Solver::Hom4ps2::ReadResult(const std::vector<std::string> &varnames,
+                                   OnBlowup onBlowup) {
   std::vector<std::vector<double>> result;
   std::ifstream ifile(folder_.Path() + std::string("data.roots"));
   if (ifile) {
@@ -91,9 +98,9 @@ EVADE::Solver::Hom4ps2::ReadResult(const std::vector<std::string> &varnames) {
     }
     size_t n_blow;
     ifile >> n_blow;
-    // check for blowup
-    if (n_blow > 0) {
-      std::cerr << "WARNING: Blowup in Hom4PS2!" << std::endl;
+
+    if (n_blow > 0 && onBlowup == OnBlowup::throwEx) {
+      throw Hom4ps2Blowup{};
     }
 
     // create point buffer
@@ -120,16 +127,34 @@ EVADE::Solver::Hom4ps2::ReadResult(const std::vector<std::string> &varnames) {
       n_read++;
     }
     ifile.close();
-    if (n_read != n_roots) {
-      std::cerr << "Not all HOM4PS2 roots read!" << std::endl;
-    }
-    if (result.size() > n_r_roots) {
-      std::cerr << "More real roots were read than expected." << std::endl;
-    } else if (result.size() < n_r_roots) {
-      std::cerr << "Not all real HOM4PS2 roots read!" << std::endl;
+    if (n_read != n_roots || result.size() != n_r_roots) {
+      throw(Hom4ps2ReadError(folder_, n_read, n_r_roots));
     }
   } else {
     std::cerr << "HOM4PS2 result file could not be opened!" << std::endl;
   }
   return result;
+}
+
+EVADE::Solver::Hom4ps2Blowup::Hom4ps2Blowup()
+    : std::runtime_error{"Blowup in Hom4ps2"} {}
+
+EVADE::Solver::Hom4ps2RunError::Hom4ps2RunError(
+    int exitStatus, EVADE::Utilities::TempDir &folder,
+    const std::string &callCommand)
+    : std::runtime_error{
+          "HOM4PS2 returned non-zero exit status: " +
+          std::to_string(exitStatus) + ". Check input file " + folder.Path() +
+          "evade.sym. HOM4PS2 was called using: " + callCommand} {
+  folder.DontClean("evade.sym");
+}
+
+EVADE::Solver::Hom4ps2ReadError::Hom4ps2ReadError(
+    EVADE::Utilities::TempDir &folder, size_t nTot, size_t nReal)
+    : std::runtime_error{"Could not read all roots from HOM4PS2. " +
+                         std::to_string(nReal) + "/" + std::to_string(nTot) +
+                         " of the read roots are real."
+                         "Check output file " +
+                         folder.Path() + "data.roots."} {
+  folder.DontClean("data.roots");
 }
