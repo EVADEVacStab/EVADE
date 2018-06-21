@@ -6,12 +6,19 @@
 namespace EVADE {
 namespace Utilities {
 
+
+/**
+ * Checks whether a complex number is real up to numerical uncertainties.
+ * Tuned to deal with the solutions of HOM4PS2.
+ * @param  x a complex number
+ * @return   whether \f$\Re(x) \gg \Im(x)\f$
+ */
 bool IsReal(const std::complex<double> & x);
 
 /**
  * Checks if the given vector is real.
  * @param  vec complex input vektor
- * @return     real or not
+ * @return     IsReal for every element
  */
 bool IsRealVector(const std::vector<std::complex<double>> &vec);
 

@@ -60,19 +60,49 @@ private:
   const std::string command_;
 };
 
+/**
+ * Exception class that gets thrown when HOM4PS2 notices a blowup.
+ * This is caught within Solver::Hom4ps2 and triggers a rerun of the
+ * calculation. Since blowups depend on the internal random numbers of HOM4PS2
+ * they can be circumvented by retrying.
+ */
 class Hom4ps2Blowup : public std::runtime_error {
 public:
-  Hom4ps2Blowup();
+  Hom4ps2Blowup(); //!<
 };
 
+/**
+ * Reports a serious error in running HOM4PS2.
+ * This exception leaves the solver since it usually requires manual
+ * intervention. The what() output contains the location of the failing input
+ * file as well as the verbatim command used to invoke HOM4PS2.
+ */
 class Hom4ps2RunError : public std::runtime_error {
 public:
+  /**
+   * Constructs a Hom4ps2RunError.
+   * @param exitStatus  HOM4PS2 exit status
+   * @param folder      the Utilities::TempDir instance
+   * @param callCommand the command used to call HOM4PS2
+   */
   Hom4ps2RunError(int exitStatus, EVADE::Utilities::TempDir &folder,
                   const std::string &callCommand);
 };
 
+/**
+ * Reports an error in reading the roots from the HOM4PS2 output.
+ * This is usually triggered by numerical issues with judging whether a root is
+ * real or complex. The what() output contains the location of the output file
+ * as well as how many real and total roots were read.
+ */
 class Hom4ps2ReadError : public std::runtime_error {
 public:
+  /**
+   * Constructs a Hom4ps2ReadError.
+   * @param folder the Utilities::TempDir instance
+   * @param nTot   the total number of roots read
+   * @param nReal  the number of real roots read
+   */
   Hom4ps2ReadError(EVADE::Utilities::TempDir &folder, size_t nTot,
                    size_t nReal);
 };
