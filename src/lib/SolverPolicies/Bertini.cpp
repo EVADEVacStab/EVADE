@@ -8,7 +8,12 @@
 #include <stdexcept>
 
 EVADE::Solver::Bertini::Bertini(std::string path, int nThreads)
-    : folder_{path + "/Bertini"}, nThreads_{nThreads} {}
+    : folder_{path + "/Bertini"}, nThreads_{nThreads} {
+  folder_.SetCleanup({"failed_paths", "finite_solutions", "input", "main_data",
+                      "midpath_data", "nonsingular_solutions", "output",
+                      "raw_data", "raw_solutions", "real_finite_solutions",
+                      "singular_solutions", "start"});
+}
 
 std::vector<std::vector<double>> EVADE::Solver::Bertini::Call(
     const std::vector<Utilities::Polynomial> &equations,

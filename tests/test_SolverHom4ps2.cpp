@@ -66,5 +66,11 @@ TEST_CASE("HOM4PS2", "[unit][hom4ps2]") {
     REQUIRE(result[3][0] == CatchApprox(4.));
     REQUIRE(result[3][1] == CatchApprox(2.));
   }
+
+  SECTION("invalid input throws") {
+    Solver::Hom4ps2 hom4ps2(".", Solver::Hom4ps2::HomType::linear);
+
+    REQUIRE_THROWS_AS(hom4ps2.Call({eq1}, varnames), Solver::Hom4ps2RunError);
+  }
 }
 #endif
