@@ -9,19 +9,19 @@
  * #include "EVADE/EVADE.hpp"
  * #include "EVADE/Models/YourModel.hpp"
  *
- * // ...
+ * void RunEVADE(const std::vector<std::vector<double>> &fieldSets,
+ *               const std::vector<std::vector<double>> &parameterPoints) {
  *    using Model = EVADE::Models::YourModel;
- *    std::vector<std::vector<double>>
- *           fieldSets{ { "v1", "v2" },{ "v1", "v3" } };
  *    StationarityConditions<Model> statConds;
  *    // now loop over the parameter points
- *    for(const auto & parameters : parameterPoints) {
+ *    for(const auto &parameters : parameterPoints) {
  *      auto result = SolveForFieldSets(statConds, parameters,
  *                                      fieldSets);
  *      CalculateTunneling<Model>(result, parameters);
- *      std::cout<<result[0];
+ *      if( CheckStability(result[0]))
+ *        std::cout<<result[0];
  *    }
- * // ...
+ * }
  * ```
  * The user only has to supply the fieldSets and the parameterPoints.
  * See the documentation of EVADE::FieldspacePoint for more information on what
@@ -82,6 +82,29 @@ void CalculateTunneling(std::vector<EVADE::FieldspacePoint> &stationaryPoints,
     tunnel.CalculateBounce(x);
   }
   std::sort(stationaryPoints.begin(), stationaryPoints.end());
+}
+
+/**
+ * Which bound on the bounce action to use to judge the stability of a parameter
+ * point.
+ * The different cuts reflect the uncertainty from the unknown prefactor when
+ * converting the bounce action to a lifetime as well as the uncertainties from
+ * approximations int he boucne calculation.
+ */
+enum class StabilityConstraint {
+  strict = 430,  //!< Unstable if B < 430, conservative constraint
+  generous = 380 //!< Unstable if B < 380, only exclude if certainly unstable
+};
+
+/**
+ * Check the stability of tunneling to the given point in fieldspace.
+ * @param targetPoint the point in fieldspace to tunnel to
+ * @param constraint  the bound to use tu judge the stability
+ */
+bool CheckStability(const EVADE::FieldspacePoint & targetPoint,
+  StabilityConstraint constraint = StabilityConstraint::generous) {
+  return targetPoint.GetBounce() > 0 &&
+         targetPoint.GetBounce() < static_cast<int>(constraint);
 }
 
 } // namespace EVADE

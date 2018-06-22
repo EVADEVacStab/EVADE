@@ -4,5 +4,11 @@ add_subdirectory(ScalingPolicies)
 add_subdirectory(SolverPolicies)
 add_subdirectory(Utilities)
 
-add_library(${PROJECT_NAME} FieldspacePoint.cpp StationarityConditions.cpp TunnelingCalculator.cpp)
-target_link_libraries(${PROJECT_NAME} Models ScalingPolicies SolverPolicies BouncePolicies Utilities)
+add_library(${PROJECT_NAME}
+  FieldspacePoint.cpp StationarityConditions.cpp TunnelingCalculator.cpp
+  $<TARGET_OBJECTS:BouncePolicies>
+  $<TARGET_OBJECTS:ScalingPolicies>
+  $<TARGET_OBJECTS:SolverPolicies>
+  $<TARGET_OBJECTS:Utilities>
+)
+target_link_libraries(${PROJECT_NAME})

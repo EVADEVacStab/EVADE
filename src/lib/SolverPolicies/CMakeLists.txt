@@ -8,5 +8,4 @@ if(BERTINI_FOUND)
 	list(APPEND Solver_SOURCES Bertini.cpp)
 endif(BERTINI_FOUND)
 
-add_library(SolverPolicies ${Solver_SOURCES})
-target_link_libraries(SolverPolicies PRIVATE Utilities)
+add_library(SolverPolicies OBJECT ${Solver_SOURCES})

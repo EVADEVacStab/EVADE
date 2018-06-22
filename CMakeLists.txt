@@ -1,8 +1,9 @@
 cmake_minimum_required(VERSION 3.1)
-project(EVADE)
-set(VERSION_MAJOR   0   CACHE STRING "Project major version number.")
-set(VERSION_MINOR   1   CACHE STRING "Project minor version number.")
-set(VERSION_PATCH   0   CACHE STRING "Project patch version number.")
+project(EVADE
+  VERSION 0.1.0
+  LANGUAGES CXX
+)
+
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/tools/cmake")
 
 if(POLICY CMP0057)
@@ -32,7 +33,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_BINARY_DIR}/incl
 
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/bin")
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/lib")
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/lib")
 set(TESTDIR "${CMAKE_SOURCE_DIR}/tests")
 set(TOOLSDIR "${CMAKE_SOURCE_DIR}/tools")
 

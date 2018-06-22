@@ -2,7 +2,8 @@ PROJECT_NAME           = "@CMAKE_PROJECT_NAME@"
 PROJECT_NUMBER         = @VERSION_MAJOR@.@VERSION_MINOR@.@VERSION_PATCH@
 STRIP_FROM_PATH        = @PROJECT_SOURCE_DIR@ \
                          @PROJECT_BINARY_DIR@
-INPUT                  = @doxygen_input@
+INPUT                  = @doxygen_input@ @PROJECT_SOURCE_DIR@/README.md
+USE_MDFILE_AS_MAINPAGE = @PROJECT_SOURCE_DIR@/README.md
 FILE_PATTERNS          = *.hpp *.cpp *.dox
 EXCLUDE				         = @PROJECT_SOURCE_DIR@/tests/catch.hpp
 RECURSIVE              = YES
