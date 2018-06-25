@@ -1,10 +1,6 @@
-stages:
-  - doc
-
 image: registry.gitlab.com/jonaswittbrodt/evade
 
-doc:
-  stage: doc
+pages:
   script:
   - mkdir build && cd build
   - cmake -DCMAKE_BUILD_TYPE=RELEASE ..
