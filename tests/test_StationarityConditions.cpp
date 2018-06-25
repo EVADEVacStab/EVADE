@@ -21,7 +21,6 @@ TEST_CASE("Dummy no scaling", "[unit][statconds][hom4ps2]") {
       statconds;
 
   auto result = statconds.SolveForFields({}, {"x0", "x1"});
-  size_t nsol = result.size();
 
   SECTION("checking contained fieldspace points") {
     REQUIRE(result.size() == 2);

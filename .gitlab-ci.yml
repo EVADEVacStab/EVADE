@@ -1,0 +1,17 @@
+stages:
+  - doc
+
+image: gcc
+
+doc:
+  stage: doc
+  script:
+  - apt-get update && apt-get install -y doxygen cmake libconfig++-dev
+  - mkdir build && cd build
+  - cmake -DCMAKE_BUILD_TYPE=RELEASE ..
+  - make doc
+  artifacts:
+    paths:
+    - doc/html
+  only:
+  - web

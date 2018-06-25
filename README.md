@@ -4,18 +4,6 @@ A c++-11 library to efficiently obtain constraints from vacuum stability in BSM 
 
 ### Usage
 
-#### Models
-
-The code for the models is not currently included in the repository. It needs to
-be generated using Mathematica and the corresponding scripts in the
-`tools/Mathematica` directory, e.g. for the MSSM:
-
-```Mathematica
-<< GenerateModel.m
-<< MSSM.m
-generateMSSM[]
-```
-
 #### Compilation
 
 The code compiles using cmake. If you cloned the repository and want to get
@@ -71,6 +59,21 @@ To link external code to the library you need to link the `lib/libEVADE` and
 `lib/libEVADEModels` libraries and include the corresponding headers. A good
 place to start is the `EVADE/EVADE.hpp` header file which includes the
 recommended set of headers and provides convenience functions.
+
+
+### Adding Models
+
+The code for the models is generated using Mathematica and the corresponding scripts in the
+`tools/Mathematica` directory, e.g. for the MSSM:
+
+```Mathematica
+<< GenerateModel.m
+<< MSSM.m
+generateMSSM[]
+```
+
+The content of the `Model.m` file defines all necessary input to generate a new model. Only the scalar potential, the electroweak vacuum as well as variable and field names are required.
+
 
 <!-- Links -->
 

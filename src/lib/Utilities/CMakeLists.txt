@@ -1,2 +1,6 @@
-file(GLOB SOURCE_FILES "*.cpp")
-add_library(Utilities OBJECT ${SOURCE_FILES})
+add_library(Utilities OBJECT
+  Approx.cpp
+  Polynomial.cpp
+  SolverUtils.cpp
+  TempDir.cpp
+)
