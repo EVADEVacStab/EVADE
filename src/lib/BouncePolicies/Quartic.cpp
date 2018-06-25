@@ -5,7 +5,6 @@
 static constexpr double pi = 3.141592653589793238462643383279502884197169399375;
 
 #include <cmath>
-#include <stdexcept>
 
 double EVADE::Bounce::QuarticBounce(double msq, double A, double lam) {
   if (A < 0) {
