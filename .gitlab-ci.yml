@@ -7,6 +7,7 @@ pages:
   - cmake -DCMAKE_BUILD_TYPE=RELEASE ..
   - make doc
   - cd .. && mv doc/html/ public/
+  - cp -r /usr/share/javascript/mathjax/ public/
   artifacts:
     paths:
     - public
