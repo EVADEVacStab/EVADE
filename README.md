@@ -1,6 +1,6 @@
 ## EVADE
 
-A c++-11 library to efficiently obtain constraints from vacuum stability in BSM models with many scalar fields.
+A c++-11 library to efficiently obtain constraints from vacuum stability in BSM models with many scalar fields. The documentation for the library is available at [jonaswittbrodt.gitlab.io/EVADE][doc].
 
 ### Usage
 
@@ -80,3 +80,5 @@ The content of the `Model.m` file defines all necessary input to generate a new 
 [hom4ps2]: http://www.math.nsysu.edu.tw/~leetsung/works/HOM4PS_soft_files/HOM4PS_Linux.htm
 
 [bertini]: https://bertini.nd.edu/
+
+[doc]: https://jonaswittbrodt.gitlab.io/EVADE
