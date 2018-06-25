@@ -44,12 +44,6 @@ doc/html
 # Mathematica
 *.nb
 
-# Generated code
-include/EVADE/Models/*.hpp
-!include/EVADE/Models/Dummy.hpp
-src/lib/Models/*.cpp
-!src/lib/Models/ModelDummy.cpp
-
 # HOM4PS2
 tools/HOM4PS2
 
