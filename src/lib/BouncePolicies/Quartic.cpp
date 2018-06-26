@@ -14,10 +14,10 @@ double EVADE::Bounce::QuarticBounce(double msq, double A, double lam) {
     return 0.; // no minimum at initial point
   }
   if (lam < 0) {
-    return static_cast<double>(EVADE::BounceCodes::unbounded);
+    return static_cast<double>(EVADE::BounceCode::unbounded);
   }
   if (msq > A * A / 4. / lam) {
-    return static_cast<double>(EVADE::BounceCodes::notDeeper);
+    return static_cast<double>(EVADE::BounceCode::notDeeper);
   }
 
   using std::pow;

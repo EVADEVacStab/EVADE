@@ -94,12 +94,12 @@ GetFastest(const std::vector<EVADE::FieldspacePoint> &points) {
 
 const EVADE::FieldspacePoint &
 GetDeepest(const std::vector<EVADE::FieldspacePoint> &points) {
-  using EVADE::BounceCodes;
+  using EVADE::BounceCode;
   using EVADE::FieldspacePoint;
 
   auto lessNoBounce = [](FieldspacePoint a, FieldspacePoint b) {
-    a.SetBounce(BounceCodes::uncalculated);
-    b.SetBounce(BounceCodes::uncalculated);
+    a.SetBounce(BounceCode::uncalculated);
+    b.SetBounce(BounceCode::uncalculated);
     return a < b;
   };
 
@@ -108,11 +108,11 @@ GetDeepest(const std::vector<EVADE::FieldspacePoint> &points) {
 
 const EVADE::FieldspacePoint &
 GetInitial(const std::vector<EVADE::FieldspacePoint> &points) {
-  using EVADE::BounceCodes;
+  using EVADE::BounceCode;
   using EVADE::FieldspacePoint;
 
   auto isInitial = [](const FieldspacePoint &x) {
-    return static_cast<BounceCodes>(x.GetBounce()) == BounceCodes::initial;
+    return static_cast<BounceCode>(x.GetBounce()) == BounceCode::initial;
   };
 
   auto it = std::find_if(points.begin(), points.end(), isInitial);
@@ -128,15 +128,15 @@ GetInitial(const std::vector<EVADE::FieldspacePoint> &points) {
 
 std::vector<size_t>
 CountStatistics(const std::vector<EVADE::FieldspacePoint> &points) {
-  using EVADE::BounceCodes;
+  using EVADE::BounceCode;
   using EVADE::FieldspacePoint;
 
   auto isInitialOrDegenerate = [](const FieldspacePoint &x) {
     double b = x.GetBounce();
     if (b > 0)
       return false;
-    return (static_cast<BounceCodes>(b) == BounceCodes::initial) ||
-           (static_cast<BounceCodes>(b) == BounceCodes::initDegenerate);
+    return (static_cast<BounceCode>(b) == BounceCode::initial) ||
+           (static_cast<BounceCode>(b) == BounceCode::initDegenerate);
   };
   size_t nDegenerate =
       std::count_if(points.begin(), points.end(), isInitialOrDegenerate);
@@ -149,7 +149,7 @@ CountStatistics(const std::vector<EVADE::FieldspacePoint> &points) {
   size_t nTot = points.size();
 
   auto isUnbounded = [](const FieldspacePoint &x) {
-    return static_cast<BounceCodes>(x.GetBounce()) == BounceCodes::unbounded;
+    return static_cast<BounceCode>(x.GetBounce()) == BounceCode::unbounded;
   };
 
   size_t nUnbounded = std::count_if(points.begin(), points.end(), isUnbounded);

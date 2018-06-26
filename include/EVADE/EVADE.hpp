@@ -101,7 +101,7 @@ enum class StabilityConstraint {
  * @param targetPoint the point in fieldspace to tunnel to
  * @param constraint  the bound to use tu judge the stability
  */
-bool CheckStability(const EVADE::FieldspacePoint & targetPoint,
+inline bool CheckStability(const EVADE::FieldspacePoint & targetPoint,
   StabilityConstraint constraint = StabilityConstraint::generous) {
   return targetPoint.GetBounce() > 0 &&
          targetPoint.GetBounce() < static_cast<int>(constraint);

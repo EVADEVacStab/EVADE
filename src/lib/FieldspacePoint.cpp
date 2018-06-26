@@ -53,7 +53,7 @@ void EVADE::FieldspacePoint::SetBounce(double value) noexcept {
   bounce_ = value;
 }
 
-void EVADE::FieldspacePoint::SetBounce(BounceCodes status) noexcept {
+void EVADE::FieldspacePoint::SetBounce(BounceCode status) noexcept {
   bounce_ = static_cast<double>(status);
 }
 
