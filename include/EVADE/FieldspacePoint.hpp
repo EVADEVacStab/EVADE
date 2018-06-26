@@ -7,18 +7,19 @@
 #include <vector>
 
 namespace EVADE {
+
 /**
  * Status codes for the bounce. If the bounce has a negative value it will
  * correspond to one of these status codes.
  */
-enum class BounceCodes {
-  uncalculated = -1, //< The bounce has not yet been calculated. Should never
-                     // appear in the output.
-  initial = -2, //< This point is the initial vacuum, no tunneling possible.
-  initDegenerate = -3, //< This point is degenerate with the initial vacuum, no
-                       // tunneling possible.
-  notDeeper = -4,      //< There is no deeper minimum un this direction.
-  unbounded = -5       //< The potential is unbounded in this direction.
+enum class BounceCode {
+  uncalculated = -1, //!< The bounce has not yet been calculated, should never
+                     //! appear in the output.
+  initial = -2, //!< This point is the initial vacuum, no tunneling possible.
+  initDegenerate = -3, //!< This point is degenerate with the initial vacuum, no
+                       //! tunneling possible.
+  notDeeper = -4,      //!< There is no deeper minimum un this direction.
+  unbounded = -5       //!< The potential is unbounded in this direction.
 };
 
 /**
@@ -44,8 +45,8 @@ class FieldspacePoint {
 
 public:
   /**
-   * Compares two fieldspace points. Uses Approx for the comparisons with the
-   * tolerances given by SetTol().
+   * Compares two fieldspace points. Uses Utilities::Approx for the comparisons
+   * with the tolerances given by SetTol().
    */
   friend bool operator==(const FieldspacePoint &lhs,
                          const FieldspacePoint &rhs);
@@ -80,7 +81,7 @@ public:
    */
   explicit FieldspacePoint(
       const std::vector<double> &fields, double pot,
-      double bounce = static_cast<double>(BounceCodes::uncalculated));
+      double bounce = static_cast<double>(BounceCode::uncalculated));
 
   /**
    * Constructs a FieldspacePoint.
@@ -91,7 +92,7 @@ public:
    */
   explicit FieldspacePoint(
       std::vector<double> &&fields, double pot,
-      double bounce = static_cast<double>(BounceCodes::uncalculated));
+      double bounce = static_cast<double>(BounceCode::uncalculated));
 
   /**
    * Get the value of the potential.
@@ -121,7 +122,7 @@ public:
    * Set the bounce to a special value.
    * @param status status code to set
    */
-  void SetBounce(BounceCodes status) noexcept;
+  void SetBounce(BounceCode status) noexcept;
 
   /**
    * Allow iteration over the field values.
@@ -142,7 +143,8 @@ public:
   size_t size() const noexcept;
 
   /**
-   * Set the tolerances used in the Approx comparison of FieldspacePoints.
+   * Set the tolerances used in the Utilities::Approx comparison of
+   * FieldspacePoints.
    * @param rtolPot   relative tolerance for comparisons of potential values
    * @param atolPot   absolute tolerance for comparisons of potential values
    * @param rtolFields relative tolerance for comparisons of field values

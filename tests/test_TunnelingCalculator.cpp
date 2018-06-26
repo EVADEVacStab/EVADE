@@ -27,12 +27,12 @@ TEST_CASE("Calculate tunneling for Dummy", "[unit][tunneling]") {
   INFO(Models::Dummy::V({}, Models::Dummy::InitialVacuum({})));
 
   REQUIRE(testpoints[0].GetBounce() ==
-          CatchApprox(static_cast<double>(BounceCodes::initial)));
+          CatchApprox(static_cast<double>(BounceCode::initial)));
   REQUIRE(testpoints[1].GetBounce() ==
-          CatchApprox(static_cast<double>(BounceCodes::initDegenerate)));
+          CatchApprox(static_cast<double>(BounceCode::initDegenerate)));
   REQUIRE(testpoints[2].GetBounce() == CatchApprox(990.884));
   REQUIRE(testpoints[3].GetBounce() ==
-          CatchApprox(static_cast<double>(BounceCodes::notDeeper)));
+          CatchApprox(static_cast<double>(BounceCode::notDeeper)));
 }
 
 TEST_CASE("Calculate tunneling MSSM", "[unit][tunneling][MSSM]") {

@@ -7,11 +7,12 @@ namespace Bounce {
 
 /** @relates Quartic
  * This function calculates the bounce along a path given by a quartic
- * polynomial \f$ \mathrm{lam}\cdot x^4 - \mathrm{a}\cdot x^3 + \mathrm{msq}\cdot x^2 \f$. The
- * initial vacuum is at \f$x=0\f$ and the path has to be *appropriately
- * normalized*. If there is no wall in the given direction this function returns
- * 0. while if the direction is unbounded it throws. For more information see
- * [hep-ph/9302321](https://arxiv.org/abs/hep-ph/9302321).
+ * polynomial \f$ \mathrm{lam}\cdot x^4 - \mathrm{a}\cdot x^3 +
+ * \mathrm{msq}\cdot x^2 \f$. The initial vacuum is at \f$x=0\f$ and the path
+ * has to be *appropriately normalized*. If there is no wall in the given
+ * direction this function returns 0. If the direction is unbounded or there is
+ * no deeper minimum it returns the appropriate EVADE::BounceCode. For more information
+ * see [hep-ph/9302321](https://arxiv.org/abs/hep-ph/9302321).
  * @param  msq quadratic coefficient
  * @param  a   cubic coefficient
  * @param  lam quartic coefficient
