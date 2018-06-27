@@ -71,4 +71,12 @@ parameters = {SLHA::GAUGE[1], SLHA::GAUGE[2], SLHA::GAUGE[3],
   SLHA::MSD2[3, 3], SLHA::MSL2[3, 3], SLHA::MSE2[3, 3],
   SLHA::TU[3, 3], SLHA::TD[3, 3], SLHA::TE[3, 3]};
 
-generateMSSM[]:= generateModel[name,V,fields,parameters,ewvacuum,parnameRules->SlhaVarnameRule]
+  SLHALibPars = {"Gauge_g1.real()", "Gauge_g2.real()", "Gauge_g3.real()", "HMix_MUE.real()",
+    "HMix_VEV.real()", "HMix_MA02.real()", "std::atan(MinPar_TB.real())", "Yu_Yt.real()", "Yd_Yb.real()",
+    "Ye_Ytau.real()", "MSoft_MHd2.real()", "MSoft_MHu2.real()", "MSQ2_MSQ2(3,3).real()", "MSU2_MSU2(3,3).real()",
+    "MSD2_MSD2(3,3).real()", "MSL2_MSL2(3,3).real()", "MSE2_MSE2(3,3).real()", "Tu_Tf(3,3).real()",
+    "Td_Tf(3,3).real()", "Te_Tf(3,3).real()"}
+
+generateMSSM[]:= generateModel[name,V,fields,parameters,ewvacuum,
+                               parnameRules->SlhaVarnameRule,
+                               slhalibpars->SLHALibPars]

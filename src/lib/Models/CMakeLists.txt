@@ -1,2 +1,5 @@
 file(GLOB SOURCE_FILES "*.cpp")
 add_library(EVADEModels ${SOURCE_FILES})
+if(SLHALib_FOUND)
+  target_include_directories(EVADEModels PRIVATE ${SLHALib_INCLUDE_DIR})
+endif(SLHALib_FOUND)

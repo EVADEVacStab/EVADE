@@ -42,6 +42,7 @@ find_package(HOM4PS2 REQUIRED)
 find_package(Config++ REQUIRED)
 find_package(Doxygen)
 find_package(Bertini)
+find_package(SLHALib)
 
 
 configure_file(config.h.in include/EVADE/config.h)

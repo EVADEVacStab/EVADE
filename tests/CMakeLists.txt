@@ -16,7 +16,11 @@ add_executable(tests ${SOURCE_FILES}
   ${CMAKE_SOURCE_DIR}/src/bin/StabilityOutput.cpp
 )
 target_include_directories(tests PRIVATE ${CMAKE_SOURCE_DIR}/src/bin/)
-target_link_libraries(tests Catch ${PROJECT_NAME} EVADEModels)
+if(SLHALib_FOUND)
+  target_link_libraries(tests Catch ${PROJECT_NAME} EVADEModels SLHALib gfortran)
+else()
+  target_link_libraries(tests Catch ${PROJECT_NAME} EVADEModels)
+endif()
 set_target_properties(tests PROPERTIES RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_BINARY_DIR}")
 include(ParseAndAddCatchTests)
 ParseAndAddCatchTests(tests)
