@@ -1,6 +1,8 @@
 ## EVADE
 
-A c++-11 library to efficiently obtain constraints from vacuum stability in BSM models with many scalar fields. The documentation for the library is available at [jonaswittbrodt.gitlab.io/EVADE][doc].
+A c++-11 library to efficiently obtain constraints from vacuum stability in BSM
+models with many scalar fields. The documentation for the library is available
+at [jonaswittbrodt.gitlab.io/EVADE][doc].
 
 ### Usage
 
@@ -34,7 +36,12 @@ through the package manager on most linux distributions.
 
 To generate documentation EVADE uses Doxygen. If this _optional_ dependency is
 available you can use the `make doc` target to generate html documentation in
-the `doc` folder.
+the `doc` folder. This is the same as the documentation available [online][doc].
+
+Some models (currently only the MSSM) support getting their model parameters
+from a [SLHALib] data array. To use this _optional_ interface the SLHALib header
+`SLHADefs.h` needs to be available during compilation of EVADE. See e.g.
+EVADE::Models::MSSM::ParametersFromSLHA.
 
 #### Testing
 
@@ -52,7 +59,6 @@ from tabular files. As an example
 Runs EVADE in the MSSM using default settings and a set of example parameter
 points.
 
-
 #### Linking
 
 To link external code to the library you need to link the `lib/libEVADE` and
@@ -60,11 +66,10 @@ To link external code to the library you need to link the `lib/libEVADE` and
 place to start is the `EVADE/EVADE.hpp` header file which includes the
 recommended set of headers and provides convenience functions.
 
-
 ### Adding Models
 
-The code for the models is generated using Mathematica and the corresponding scripts in the
-`tools/Mathematica` directory, e.g. for the MSSM:
+The code for the models is generated using Mathematica and the corresponding
+scripts in the `tools/Mathematica` directory, e.g. for the MSSM:
 
 ```Mathematica
 << GenerateModel.m
@@ -72,13 +77,16 @@ The code for the models is generated using Mathematica and the corresponding scr
 generateMSSM[]
 ```
 
-The content of the `Model.m` file defines all necessary input to generate a new model. Only the scalar potential, the electroweak vacuum as well as variable and field names are required.
-
+The content of the `Model.m` file defines all necessary input to generate a new
+model. Only the scalar potential, the electroweak vacuum as well as variable and
+field names are required.
 
 <!-- Links -->
 
 [hom4ps2]: http://www.math.nsysu.edu.tw/~leetsung/works/HOM4PS_soft_files/HOM4PS_Linux.htm
 
 [bertini]: https://bertini.nd.edu/
+
+[slhalib]: http://www.feynarts.de/slha/
 
 [doc]: https://jonaswittbrodt.gitlab.io/EVADE
