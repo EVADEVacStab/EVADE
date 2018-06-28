@@ -54,7 +54,7 @@ private:
 
   std::vector<std::vector<double>>
   ReadResult(const std::vector<std::string> &varnames,
-             OnBlowup inBlowup = OnBlowup::throwEx);
+             OnBlowup onBlowup = OnBlowup::throwEx);
 
   Utilities::TempDir folder_;
   const std::string command_;

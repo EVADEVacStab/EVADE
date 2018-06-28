@@ -30,12 +30,11 @@ std::vector<std::vector<double>> EVADE::Solver::Hom4ps2::Call(
   WriteInput(equations, varnames);
   Run();
   try {
-    auto result = ReadResult(varnames);
+    return ReadResult(varnames);
   } catch (Hom4ps2Blowup &) {
     Run();
-    auto result = ReadResult(varnames, OnBlowup::ignore);
+    return ReadResult(varnames, OnBlowup::ignore);
   }
-  return ReadResult(varnames);
 }
 
 void EVADE::Solver::Hom4ps2::WriteInput(
