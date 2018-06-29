@@ -53,7 +53,7 @@ namespace EVADE {
  */
 template <class Model>
 std::vector<FieldspacePoint>
-SolveForFieldSets(EVADE::StationarityConditions<Model> &statConds,
+SolveForFieldSets(StationarityConditions<Model> &statConds,
                   const std::vector<double> &parameters,
                   const std::vector<std::vector<std::string>> &fieldSets) {
   std::vector<FieldspacePoint> result;
@@ -75,7 +75,7 @@ SolveForFieldSets(EVADE::StationarityConditions<Model> &statConds,
  * @param parameters        model parameters
  */
 template <class Model>
-void CalculateTunneling(std::vector<EVADE::FieldspacePoint> &stationaryPoints,
+void CalculateTunneling(std::vector<FieldspacePoint> &stationaryPoints,
                         const std::vector<double> &parameters) {
   TunnelingCalculator<Model> tunnel{parameters};
   for (auto &x : stationaryPoints) {
@@ -97,14 +97,16 @@ enum class StabilityConstraint {
 };
 
 /**
- * Check the stability of tunneling to the given point in fieldspace.
+ * Check the stability of tunneling to the given point in fieldspace. Treats all
+ * BounceCode values as stable.
  * @param targetPoint the point in fieldspace to tunnel to
- * @param constraint  the bound to use tu judge the stability
+ * @param constraint  the bound to use to judge the stability
  */
-inline bool CheckStability(const EVADE::FieldspacePoint & targetPoint,
-  StabilityConstraint constraint = StabilityConstraint::generous) {
-  return targetPoint.GetBounce() > 0 &&
-         targetPoint.GetBounce() < static_cast<int>(constraint);
+inline bool
+CheckStability(const FieldspacePoint &targetPoint,
+               StabilityConstraint constraint = StabilityConstraint::generous) {
+  return targetPoint.GetBounce() < 0 ||
+         targetPoint.GetBounce() > static_cast<double>(constraint);
 }
 
 } // namespace EVADE
