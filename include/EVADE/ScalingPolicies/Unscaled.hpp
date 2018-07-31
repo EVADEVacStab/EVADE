@@ -2,9 +2,12 @@
 /** @file */
 #include <vector>
 
-#include "EVADE/Utilities/Polynomial.hpp"
-
 namespace EVADE {
+
+namespace Utilities {
+class Polynomial;
+}
+
 namespace Scaling {
 /**
  * ScalingPolicy to turn off all scaling.

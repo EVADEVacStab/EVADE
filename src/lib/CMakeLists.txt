@@ -1,5 +1,6 @@
-add_subdirectory(Models)
 add_subdirectory(BouncePolicies)
+add_subdirectory(Models)
+add_subdirectory(OptimizationPolicies)
 add_subdirectory(ScalingPolicies)
 add_subdirectory(SolverPolicies)
 add_subdirectory(Utilities)
@@ -12,3 +13,11 @@ add_library(${PROJECT_NAME}
   $<TARGET_OBJECTS:Utilities>
 )
 target_link_libraries(${PROJECT_NAME})
+
+if(CMAKE_BUILD_TYPE STREQUAL "DEBUG")
+  add_library(DummyCPPs OBJECT
+    OptimizationPolicies/Unoptimized.cpp
+    ScalingPolicies/Unscaled.cpp
+    EVADE.cpp
+  )
+endif(CMAKE_BUILD_TYPE STREQUAL "DEBUG")
