@@ -39,6 +39,20 @@ def plotStability(ax, df, x, y, plotsettings):
         ax.scatter(df[error][x], df[error][y], c="C6",
                    label="ERROR", **plotsettings)
 
+def plotStabilityVevacious(ax, df, x, y, plotsettings):
+    long_lived = df.VEVRES_0_0 == 0
+    short_lived = df.VEVRES_0_0 == -1
+    stable = df.VEVRES_0_0 == 1
+    if np.any(short_lived):
+        ax.scatter(df[short_lived][x], df[short_lived][y],
+                   c="C3", label=r"short-lived", **plotsettings)
+    if np.any(stable):
+        ax.scatter(df[stable][x], df[stable][y], c="C2",
+                   label="stable", **plotsettings)
+    if np.any(long_lived):
+        ax.scatter(df[long_lived][x], df[long_lived][y],
+                   c="C0", label=r"long-lived", **plotsettings)
+
 
 def plotMinimum(ax, df, x, y, categorize, kind, plotsettings):
     for key, options in categorize(df, kind):
