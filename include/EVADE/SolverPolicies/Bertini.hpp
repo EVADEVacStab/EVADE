@@ -1,12 +1,17 @@
 #pragma once
 /** @file */
 
-#include "EVADE/Utilities/Polynomial.hpp"
 #include "EVADE/Utilities/TempDir.hpp"
 
+#include <string>
 #include <vector>
 
 namespace EVADE {
+
+namespace Utilities {
+class Polynomial;
+}
+
 namespace Solver {
 
 /**

@@ -1,11 +1,14 @@
 #pragma once
+/** @file */
 
-#include "EVADE/FieldspacePoint.hpp"
-
+#include <cstddef>
 #include <fstream>
 #include <string>
 #include <vector>
-/** @file */
+
+namespace EVADE {
+class FieldspacePoint;
+}
 
 /**
  * Specifies the type of output.

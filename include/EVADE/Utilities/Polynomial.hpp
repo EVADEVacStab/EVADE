@@ -1,7 +1,9 @@
 #pragma once
 /** @file */
+#include <cstddef>
 #include <iosfwd>
 #include <map>
+#include <string>
 #include <vector>
 
 namespace EVADE {

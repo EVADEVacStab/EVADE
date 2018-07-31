@@ -1,8 +1,10 @@
 #include "ConfigReader.hpp"
+
 #include "StabilityOutput.hpp"
 
 #include <algorithm>
 #include <iostream>
+#include <stdexcept>
 
 ConfigReader::ConfigReader(const std::string &file) {
   try {

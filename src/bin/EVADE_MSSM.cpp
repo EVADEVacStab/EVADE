@@ -5,8 +5,11 @@
 #include "ProgressBar.hpp"
 #include "StabilityOutput.hpp"
 
-#include <algorithm>
+#include <exception>
 #include <iostream>
+#include <stdlib.h>
+#include <string>
+#include <vector>
 
 using namespace EVADE;
 

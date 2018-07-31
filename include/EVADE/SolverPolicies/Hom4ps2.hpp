@@ -1,12 +1,18 @@
 #pragma once
 /** @file */
-#include "EVADE/Utilities/Polynomial.hpp"
 #include "EVADE/Utilities/TempDir.hpp"
 
-#include <exception>
+#include <cstddef>
+#include <stdexcept>
+#include <string>
 #include <vector>
 
 namespace EVADE {
+
+namespace Utilities {
+class Polynomial;
+}
+
 namespace Solver {
 /**
  * SolverPolicy interfacing with the HOM4PS2 homotopy solver. The interface has

@@ -2,6 +2,8 @@
 /** @file */
 #include <complex>
 #include <vector>
+#include <cstddef>
+#include <string>
 
 namespace EVADE {
 namespace Utilities {

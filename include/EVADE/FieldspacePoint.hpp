@@ -2,6 +2,7 @@
 
 /** @file */
 
+#include <cstddef>
 #include <iosfwd>
 #include <string>
 #include <vector>

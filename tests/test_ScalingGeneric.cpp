@@ -1,5 +1,10 @@
 #include "EVADE/ScalingPolicies/Generic.hpp"
+#include "EVADE/Utilities/Polynomial.hpp"
+
 #include "catch.hpp"
+
+#include <stdexcept>
+#include <vector>
 
 TEST_CASE("Generic Scaling works", "[unit][gscaling]") {
   using EVADE::Scaling::Generic;

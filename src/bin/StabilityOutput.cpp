@@ -1,7 +1,9 @@
 #include "StabilityOutput.hpp"
 
+#include "EVADE/FieldspacePoint.hpp"
+
 #include <algorithm>
-#include <exception>
+#include <stdexcept>
 
 StabilityOutput::StabilityOutput(const std::string &filepath, OutputType type,
                                  const std::vector<std::string> &fieldnames)

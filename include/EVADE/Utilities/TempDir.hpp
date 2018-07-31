@@ -1,6 +1,7 @@
 #pragma once
 /** @file */
 #include <atomic>
+#include <cstddef>
 #include <string>
 #include <vector>
 

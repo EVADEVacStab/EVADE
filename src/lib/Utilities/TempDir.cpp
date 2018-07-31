@@ -1,5 +1,6 @@
-#include "EVADE/Utilities/SolverUtils.hpp"
 #include "EVADE/Utilities/TempDir.hpp"
+
+#include "EVADE/Utilities/SolverUtils.hpp"
 
 #include <algorithm>
 #include <cstdio>

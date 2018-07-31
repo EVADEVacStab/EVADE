@@ -1,5 +1,6 @@
 #pragma once
 /** @file */
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -14,6 +15,7 @@ class Generic;
 namespace Solver {
 class Hom4ps2;
 }
+
 namespace Detail {
 /**
  * Looks for the target strings in the source vector and returns a list of

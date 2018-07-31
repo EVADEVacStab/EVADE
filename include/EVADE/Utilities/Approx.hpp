@@ -2,8 +2,6 @@
 
 /** @file */
 
-#include <type_traits>
-
 namespace EVADE {
 namespace Utilities {
 

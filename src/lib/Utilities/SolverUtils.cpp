@@ -1,15 +1,17 @@
-#include "EVADE/Utilities/Approx.hpp"
 #include "EVADE/Utilities/SolverUtils.hpp"
+
+#include "EVADE/Utilities/Approx.hpp"
 
 #include <algorithm>
 #include <cassert>
+#include <cmath>
 #include <numeric>
-#include <string>
 
 bool EVADE::Utilities::IsReal(const std::complex<double> &x) {
   constexpr double absTol = 1e-6;
   return (Approx(x.imag()).Abs(absTol) == 0) ||
-         (Approx(x.real()) != 0 && Approx(x.imag() / x.real()).Abs(absTol) == 0);
+         (Approx(x.real()) != 0 &&
+          Approx(x.imag() / x.real()).Abs(absTol) == 0);
 }
 
 bool EVADE::Utilities::IsRealVector(

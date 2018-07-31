@@ -1,10 +1,14 @@
 #pragma once
 
 /** @file */
-#include "EVADE/Utilities/Polynomial.hpp"
 #include <vector>
 
 namespace EVADE {
+
+namespace Utilities {
+class Polynomial;
+}
+
 namespace Scaling {
 /**
  * A ScalingPolicy to perform a generically useful variability

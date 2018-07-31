@@ -1,9 +1,10 @@
 #include "EVADE/FieldspacePoint.hpp"
+
 #include "EVADE/Utilities/Approx.hpp"
 
-#include <exception>
-#include <iomanip>
-#include <numeric>
+#include <algorithm>
+#include <utility>
+#include <stdexcept>
 #include <ostream>
 #include <sstream>
 

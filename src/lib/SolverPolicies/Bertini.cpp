@@ -1,5 +1,7 @@
 #include "EVADE/SolverPolicies/Bertini.hpp"
 
+#include "EVADE/Utilities/Polynomial.hpp"
+
 #include <algorithm>
 #include <complex>
 #include <fstream>

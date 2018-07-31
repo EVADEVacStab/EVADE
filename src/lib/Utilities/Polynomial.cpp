@@ -1,11 +1,13 @@
-#include "EVADE/Utilities/Approx.hpp"
 #include "EVADE/Utilities/Polynomial.hpp"
 
-#include <exception>
-#include <functional>
+#include "EVADE/Utilities/Approx.hpp"
+
 #include <iostream>
+#include <memory>
 #include <numeric>
 #include <sstream>
+#include <stdexcept>
+#include <utility>
 
 void EVADE::Utilities::Polynomial::SetOtherVariablesToZero(
     const std::vector<size_t> &nonZeroVariables) {

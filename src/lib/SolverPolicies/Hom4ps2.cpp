@@ -1,9 +1,11 @@
 #include "EVADE/SolverPolicies/Hom4ps2.hpp"
+
+#include "EVADE/Utilities/Polynomial.hpp"
 #include "EVADE/Utilities/SolverUtils.hpp"
 #include "EVADE/config.h"
 
-#include <algorithm>
 #include <complex>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <limits>

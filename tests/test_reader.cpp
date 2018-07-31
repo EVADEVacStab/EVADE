@@ -1,5 +1,6 @@
-#include "EVADE/config.h"
 #include "ParameterReader.hpp"
+
+#include "EVADE/config.h"
 #include "catch.hpp"
 
 TEST_CASE("Reading test file", "[unit][reader]") {

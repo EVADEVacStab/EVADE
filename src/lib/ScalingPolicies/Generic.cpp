@@ -1,10 +1,16 @@
 #include "EVADE/ScalingPolicies/Generic.hpp"
 
+#include "EVADE/Utilities/Polynomial.hpp"
+
 #include <algorithm>
+#include <cassert>
 #include <cmath>
+#include <cstddef>
 #include <eigen3/Eigen/Core>
-#include <eigen3/Eigen/Dense>
-#include <exception>
+#include <eigen3/Eigen/QR>
+#include <stdexcept>
+#include <string>
+#include <utility>
 
 void EVADE::Scaling::Generic::ScaleSystem(
     std::vector<Utilities::Polynomial> &equations) {
