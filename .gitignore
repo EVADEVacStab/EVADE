@@ -44,6 +44,9 @@ doc/html
 # Mathematica
 *.nb
 
+# VScode
+.vscode
+
 # HOM4PS2
 tools/HOM4PS2
 
