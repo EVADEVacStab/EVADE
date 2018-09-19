@@ -32,7 +32,7 @@ def createpoint(tbeta,
                 At=None,
                 Ab=None,
                 Al=None,
-                msusy=1000,
+                msusy=None,
                 M1=None,
                 M2=None,
                 M3=None,
@@ -41,6 +41,9 @@ def createpoint(tbeta,
                 msd2=None,
                 msu2=None,
                 mse2=None):
+    import math as m
+    if msusy == None:
+        msusy = (msq2[2] * msu2[2])**(1 / 4.)
     if M1 == None:
         M1 = msusy
     if M2 == None:
@@ -68,24 +71,33 @@ def createpoint(tbeta,
 
     beta = np.arctan(tbeta)
     v_ew = 246.21845810181634
+    Mt = 173.1
+    mbmb = 4.18
+    Mtau = 1.776
+    Mz = 91.1876
+    asMz = 0.119
     g1 = 3.61519199E-01
     g2 = 6.36751450E-01
-    m_top = 144.5
-    m_bot = 2.70
-    m_tau = 0.804
+    g3 = m.sqrt(high_scale_aS(msusy, asmZ=asMz, mZ=Mz, mt=Mt) * 4 * m.pi)
+    mtmsusy = high_scale_mT(msusy, mtOS=Mt)
+    mbmsusy = high_scale_mB(msusy, mbmb=mbmb, mt=Mt, asmZ=asMz, mZ=Mz)
+
+    Yt = mtmsusy / v_ew * np.sqrt(2) / np.sin(beta)
+    Yb = mbmsusy / v_ew * np.sqrt(2) / np.cos(beta)
+    Ytau = Mtau / v_ew * np.sqrt(2) / np.cos(beta)
 
     if Tu3 == None:
-        Tu3 = At * m_top / v_ew * np.sqrt(2) / np.sin(beta)
+        Tu3 = At * Yt
     if At == None:
-        At = Tu3 / (m_top / v_ew * np.sqrt(2) / np.sin(beta))
+        At = Tu3 / Yt
     if Td3 == None:
-        Td3 = Ab * m_bot / v_ew * np.sqrt(2) / np.cos(beta)
+        Td3 = Ab * Yb
     if Ab == None:
-        Ab = Td3 / (m_bot / v_ew * np.sqrt(2) / np.cos(beta))
+        Ab = Td3 / Yb
     if Te3 == None:
-        Te3 = Al * m_tau / v_ew * np.sqrt(2) / np.cos(beta)
+        Te3 = Al * Ytau
     if Al == None:
-        Al = Te3 / (m_tau / v_ew * np.sqrt(2) / np.cos(beta))
+        Al = Te3 / Ytau
     if mAsq == None:
         mAsq = mHcsq - 80.385**2
 
@@ -95,16 +107,16 @@ def createpoint(tbeta,
         # SMINPUTS
         1.27931489E+02,  # alpha_em^-1(MZ)^MSbar
         1.16639000E-05,  # G_mu [GeV^-2]
-        1.19000000E-01,  # alpha_s(MZ)^MSbar
-        9.11876000E+01,  # m_Z(pole)
-        4.18000000E+00,  # m_b(m_b), MSbar
-        1.73100000E+02,  # m_t(pole)
-        1.77700000E+00,  # m_tau(pole)
+        asMz,  # alpha_s(MZ)^MSbar
+        Mz,  # m_Z(pole)
+        mbmb,  # m_b(m_b), MSbar
+        Mt,  # m_t(pole)
+        Mtau,  # m_tau(pole)
         # GAUGE
         msusy,
         g1,  # g1
         g2,  # g2
-        1.04060771E+00,  # g3
+        g3,  # g3
         # HMIX
         msusy,
         mu,
@@ -135,7 +147,7 @@ def createpoint(tbeta,
         0.,
         0.,
         0.,
-        m_top / v_ew * np.sqrt(2) / np.sin(beta),
+        Yt,
         # YD
         msusy,
         0.,
@@ -146,7 +158,7 @@ def createpoint(tbeta,
         0.,
         0.,
         0.,
-        m_bot / v_ew * np.sqrt(2) / np.cos(beta),
+        Yb,
         # YE
         msusy,
         0.,
@@ -157,7 +169,7 @@ def createpoint(tbeta,
         0.,
         0.,
         0.,
-        m_tau / v_ew * np.sqrt(2) / np.cos(beta),
+        Ytau,
         # TU
         msusy,
         0.,
@@ -282,103 +294,179 @@ def createpoint(tbeta,
     ])
 
 
+#%%
+def high_scale_mB(scale, mbmb=4.18, mt=173.1, asmZ=0.119, mZ=91.1876):
+    import rundec
+    crd = rundec.CRunDec()
+    dec = crd.nfMmu
+    dec.nf = 6
+    dec.Mth = mt
+    dec.muth = mt
+    return crd.mL2mH(mbmb, crd.AlphasExact(asmZ, mZ, mbmb, 5, 4), mbmb, dec,
+                     scale, 4)
+
+
+def high_scale_mT(scale, mtOS=173.1,asmZ=0.1181, mZ=91.1876):
+    import rundec
+    crd = rundec.CRunDec()
+    as6Mt = high_scale_aS(mtOS, mt=mtOS,asmZ =asmZ, mZ=mZ)
+    mtMt = crd.mOS2mMS(mtOS, crd.mq, as6Mt, mtOS, 3)
+    return crd.mMS2mMS(mtMt, as6Mt, high_scale_aS(scale, mt=mtOS), 6, 4)
+
+
+def high_scale_aS(scale, asmZ=0.1181, mZ=91.1876, mt=173.1):
+    import rundec
+    crd = rundec.CRunDec()
+    dec = crd.nfMmu
+    dec.nf = 6
+    dec.Mth = mt
+    dec.muth = mt
+    return crd.AlL2AlH(asmZ, mZ, dec, scale, 4)
+
+#%%
 def tree_masssq(s):
     """
     Calculates the masses squared at the ew minimum. These are not normalized correctly! Only use to check for positivity.
     """
     import scipy.sparse
     import scipy.sparse.linalg
-    import numpy as np
-    massM = scipy.sparse.coo_matrix(((
-        s['HMIX_1']**2 + (
-            (s['GAUGE_1']**2 + s['GAUGE_2']**2) * s['HMIX_3']**2) / 8. -
-        (np.cos(2 * s['HMIX_10']) *
-         (s['GAUGE_1']**2 + s['GAUGE_2']**2) * s['HMIX_3']**2) / 4. +
-        s['MSOFT_22'], -(np.sin(2 * s['HMIX_10']) * (
-            (s['GAUGE_1']**2 + s['GAUGE_2']**2) * s['HMIX_3']**2 +
-            4 * s['HMIX_4'])) / 8.,
-        -(np.sin(2 * s['HMIX_10']) * (
-            (s['GAUGE_1']**2 + s['GAUGE_2']**2) * s['HMIX_3']**2 +
-            4 * s['HMIX_4'])) / 8., s['HMIX_1']**2 + (
-                (s['GAUGE_1']**2 + s['GAUGE_2']**2) * s['HMIX_3']**2) / 8. +
-        (np.cos(2 * s['HMIX_10']) *
-         (s['GAUGE_1']**2 + s['GAUGE_2']**2) * s['HMIX_3']**2) / 4. +
-        s['MSOFT_21'], s['HMIX_1']**2 +
-        (np.cos(2 * s['HMIX_10']) *
-         (s['GAUGE_1']**2 + s['GAUGE_2']**2) * s['HMIX_3']**2) / 8. +
-        s['MSOFT_21'],
-        np.cos(s['HMIX_10']) * np.sin(s['HMIX_10']) * s['HMIX_4'],
-        s['HMIX_1']**2 +
-        (np.cos(2 * s['HMIX_10']) * s['GAUGE_1']**2 * s['HMIX_3']**2) / 8. +
-        (s['GAUGE_2']**2 * s['HMIX_3']**2) / 8. + s['MSOFT_21'],
-        (np.sin(2 * s['HMIX_10']) *
-         (s['GAUGE_2']**2 * s['HMIX_3']**2 + 4 * s['HMIX_4'])) / 8.,
-        (-(np.cos(2 * s['HMIX_10']) * s['HMIX_3']**2 *
-           (s['GAUGE_1']**2 - 3 * s['GAUGE_2']**2 + 6 * s['YU_3_3']**2)) + 6 *
-         (4 * s['MSQ2_3_3'] + s['HMIX_3']**2 * s['YU_3_3']**2)) / 24.,
-        (s['HMIX_3'] * (np.sin(s['HMIX_10']) * s['TU_3_3'] + np.cos(
-            s['HMIX_10']) * s['HMIX_1'] * s['YU_3_3'])) / np.sqrt(2),
-        (-(np.cos(2 * s['HMIX_10']) * s['HMIX_3']**2 *
-           (s['GAUGE_1']**2 + 3 * s['GAUGE_2']**2 - 6 * s['YD_3_3']**2)) + 6 *
-         (4 * s['MSQ2_3_3'] + s['HMIX_3']**2 * s['YD_3_3']**2)) / 24.,
-        (s['HMIX_3'] * (np.cos(s['HMIX_10']) * s['TD_3_3'] + np.sin(
-            s['HMIX_10']) * s['HMIX_1'] * s['YD_3_3'])) / np.sqrt(2),
-        (s['HMIX_3'] * (np.sin(s['HMIX_10']) * s['TU_3_3'] + np.cos(
-            s['HMIX_10']) * s['HMIX_1'] * s['YU_3_3'])) / np.sqrt(2),
-        s['MSU2_3_3'] + (s['HMIX_3']**2 * s['YU_3_3']**2) / 4. +
-        (np.cos(2 * s['HMIX_10']) * s['HMIX_3']**2 *
-         (2 * s['GAUGE_1']**2 - 3 * s['YU_3_3']**2)) / 12.,
-        (s['HMIX_3'] * (np.cos(s['HMIX_10']) * s['TD_3_3'] + np.sin(
-            s['HMIX_10']) * s['HMIX_1'] * s['YD_3_3'])) / np.sqrt(2),
-        s['MSD2_3_3'] + (s['HMIX_3']**2 * s['YD_3_3']**2) / 4. -
-        (np.cos(2 * s['HMIX_10']) * s['HMIX_3']**2 *
-         (s['GAUGE_1']**2 - 3 * s['YD_3_3']**2)) / 12.,
-        (np.sin(2 * s['HMIX_10']) *
-         (s['GAUGE_2']**2 * s['HMIX_3']**2 + 4 * s['HMIX_4'])) / 8.,
-        s['HMIX_1']**2 -
-        (np.cos(2 * s['HMIX_10']) * s['GAUGE_1']**2 * s['HMIX_3']**2) / 8. +
-        (s['GAUGE_2']**2 * s['HMIX_3']**2) / 8. + s['MSOFT_22'], s['HMIX_1']**2
-        - (np.cos(2 * s['HMIX_10']) * s['GAUGE_1']**2 * s['HMIX_3']**2) / 8. +
-        (s['GAUGE_2']**2 * s['HMIX_3']**2) / 8. + s['MSOFT_22'],
-        -(np.sin(2 * s['HMIX_10']) *
-          (s['GAUGE_2']**2 * s['HMIX_3']**2 + 4 * s['HMIX_4'])) / 8.,
-        -(np.sin(2 * s['HMIX_10']) *
-          (s['GAUGE_2']**2 * s['HMIX_3']**2 + 4 * s['HMIX_4'])) / 8.,
-        s['HMIX_1']**2 +
-        (np.cos(2 * s['HMIX_10']) * s['GAUGE_1']**2 * s['HMIX_3']**2) / 8. +
-        (s['GAUGE_2']**2 * s['HMIX_3']**2) / 8. + s['MSOFT_21'],
-        np.cos(s['HMIX_10']) * np.sin(s['HMIX_10']) * s['HMIX_4'], s['HMIX_1']
-        **2 - (np.cos(2 * s['HMIX_10']) *
-               (s['GAUGE_1']**2 + s['GAUGE_2']**2) * s['HMIX_3']**2) / 8. +
-        s['MSOFT_22'],
-        (-(np.cos(2 * s['HMIX_10']) * s['HMIX_3']**2 *
-           (s['GAUGE_1']**2 - 3 * s['GAUGE_2']**2 + 6 * s['YU_3_3']**2)) + 6 *
-         (4 * s['MSQ2_3_3'] + s['HMIX_3']**2 * s['YU_3_3']**2)) / 24.,
-        (s['HMIX_3'] * (np.sin(s['HMIX_10']) * s['TU_3_3'] + np.cos(
-            s['HMIX_10']) * s['HMIX_1'] * s['YU_3_3'])) / np.sqrt(2),
-        (s['HMIX_3'] * (np.sin(s['HMIX_10']) * s['TU_3_3'] + np.cos(
-            s['HMIX_10']) * s['HMIX_1'] * s['YU_3_3'])) / np.sqrt(2),
-        s['MSU2_3_3'] + (s['HMIX_3']**2 * s['YU_3_3']**2) / 4. +
-        (np.cos(2 * s['HMIX_10']) * s['HMIX_3']**2 *
-         (2 * s['GAUGE_1']**2 - 3 * s['YU_3_3']**2)) / 12.,
-        (-(np.cos(2 * s['HMIX_10']) * s['HMIX_3']**2 *
-           (s['GAUGE_1']**2 + 3 * s['GAUGE_2']**2 - 6 * s['YD_3_3']**2)) + 6 *
-         (4 * s['MSQ2_3_3'] + s['HMIX_3']**2 * s['YD_3_3']**2)) / 24.,
-        (s['HMIX_3'] * (np.cos(s['HMIX_10']) * s['TD_3_3'] + np.sin(
-            s['HMIX_10']) * s['HMIX_1'] * s['YD_3_3'])) / np.sqrt(2),
-        (s['HMIX_3'] * (np.cos(s['HMIX_10']) * s['TD_3_3'] + np.sin(
-            s['HMIX_10']) * s['HMIX_1'] * s['YD_3_3'])) / np.sqrt(2),
-        s['MSD2_3_3'] + (s['HMIX_3']**2 * s['YD_3_3']**2) / 4. -
-        (np.cos(2 * s['HMIX_10']) * s['HMIX_3']**2 *
-         (s['GAUGE_1']**2 - 3 * s['YD_3_3']**2)) / 12.),
-                                     ((1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7,
-                                       7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12,
-                                       13, 13, 14, 14, 15, 15, 16, 16),
-                                      (1, 2, 1, 2, 3, 12, 4, 9, 5, 7, 6, 8, 5,
-                                       7, 6, 8, 4, 9, 10, 11, 10, 11, 3, 12,
-                                       13, 14, 13, 14, 15, 16, 15,
-                                       16)))).tocsr()
-    eigvals = scipy.sparse.linalg.eigsh(massM, k=16, return_eigenvectors=False)
+    import math as m
+    massM = scipy.sparse.coo_matrix(
+        ((s['HMIX_1']**2 - (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+          (3 * s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+          (3 * s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSOFT_22'],
+          -(s['GAUGE_1']**2 * s['HMIX_102'] * s['HMIX_103']) / 4. -
+          (s['GAUGE_2']**2 * s['HMIX_102'] * s['HMIX_103']) / 4. -
+          (s['HMIX_4'] * s['HMIX_102'] * s['HMIX_103']) / s['HMIX_3']**2,
+          s['HMIX_1']**2 - (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSOFT_22'],
+          (s['HMIX_4'] * s['HMIX_102'] * s['HMIX_103']) / s['HMIX_3']**2,
+          -(s['GAUGE_1']**2 * s['HMIX_102'] * s['HMIX_103']) / 4. -
+          (s['GAUGE_2']**2 * s['HMIX_102'] * s['HMIX_103']) / 4. -
+          (s['HMIX_4'] * s['HMIX_102'] * s['HMIX_103']) / s['HMIX_3']**2,
+          s['HMIX_1']**2 + (3 * s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. +
+          (3 * s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. -
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSOFT_21'],
+          (s['HMIX_4'] * s['HMIX_102'] * s['HMIX_103']) / s['HMIX_3']**2,
+          s['HMIX_1']**2 + (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. -
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSOFT_21'],
+          s['HMIX_1']**2 - (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSOFT_22'],
+          (s['GAUGE_2']**2 * s['HMIX_102'] * s['HMIX_103']) / 4. +
+          (s['HMIX_4'] * s['HMIX_102'] * s['HMIX_103']) / s['HMIX_3']**2,
+          s['HMIX_1']**2 - (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSOFT_22'],
+          -(s['GAUGE_2']**2 * s['HMIX_102'] * s['HMIX_103']) / 4. -
+          (s['HMIX_4'] * s['HMIX_102'] * s['HMIX_103']) / s['HMIX_3']**2,
+          (s['GAUGE_2']**2 * s['HMIX_102'] * s['HMIX_103']) / 4. +
+          (s['HMIX_4'] * s['HMIX_102'] * s['HMIX_103']) / s['HMIX_3']**2,
+          s['HMIX_1']**2 + (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSOFT_21'],
+          -(s['GAUGE_2']**2 * s['HMIX_102'] * s['HMIX_103']) / 4. -
+          (s['HMIX_4'] * s['HMIX_102'] * s['HMIX_103']) / s['HMIX_3']**2,
+          s['HMIX_1']**2 + (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSOFT_21'],
+          -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 24. +
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 24. -
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSQ2_3_3'] +
+          (s['HMIX_103']**2 * s['YU_3_3']**2) / 2.,
+          (s['HMIX_103'] * s['TU_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_102'] * s['YU_3_3']) / m.sqrt(2),
+          -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 24. +
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 24. -
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSQ2_3_3'] +
+          (s['HMIX_103']**2 * s['YU_3_3']**2) / 2.,
+          (s['HMIX_103'] * s['TU_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_102'] * s['YU_3_3']) / m.sqrt(2),
+          (s['HMIX_103'] * s['TU_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_102'] * s['YU_3_3']) / m.sqrt(2),
+          (s['GAUGE_1']**2 * s['HMIX_102']**2) / 6. -
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 6. + s['MSU2_3_3'] +
+          (s['HMIX_103']**2 * s['YU_3_3']**2) / 2.,
+          (s['HMIX_103'] * s['TU_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_102'] * s['YU_3_3']) / m.sqrt(2),
+          (s['GAUGE_1']**2 * s['HMIX_102']**2) / 6. -
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 6. + s['MSU2_3_3'] +
+          (s['HMIX_103']**2 * s['YU_3_3']**2) / 2.,
+          -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 24. -
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 24. +
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSQ2_3_3'] +
+          (s['HMIX_102']**2 * s['YD_3_3']**2) / 2.,
+          (s['HMIX_102'] * s['TD_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_103'] * s['YD_3_3']) / m.sqrt(2),
+          -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 24. -
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 24. +
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSQ2_3_3'] +
+          (s['HMIX_102']**2 * s['YD_3_3']**2) / 2.,
+          (s['HMIX_102'] * s['TD_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_103'] * s['YD_3_3']) / m.sqrt(2),
+          (s['HMIX_102'] * s['TD_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_103'] * s['YD_3_3']) / m.sqrt(2),
+          -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 12. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 12. + s['MSD2_3_3'] +
+          (s['HMIX_102']**2 * s['YD_3_3']**2) / 2.,
+          (s['HMIX_102'] * s['TD_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_103'] * s['YD_3_3']) / m.sqrt(2),
+          -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 12. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 12. + s['MSD2_3_3'] +
+          (s['HMIX_102']**2 * s['YD_3_3']**2) / 2.,
+          (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSL2_3_3'] +
+          (s['HMIX_102']**2 * s['YE_3_3']**2) / 2.,
+          (s['HMIX_102'] * s['TE_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']) / m.sqrt(2),
+          (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. -
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSL2_3_3'] +
+          (s['HMIX_102']**2 * s['YE_3_3']**2) / 2.,
+          (s['HMIX_102'] * s['TE_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']) / m.sqrt(2),
+          (s['HMIX_102'] * s['TE_3_3']) / m.sqrt(2) -
+          (s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']) / m.sqrt(2),
+          -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 4. +
+          (s['GAUGE_1']**2 * s['HMIX_103']**2) / 4. + s['MSE2_3_3'] + (
+              s['HMIX_102']**2 * s['YE_3_3']**2) / 2.,
+          (s['HMIX_102'] * s['TE_3_3']) / m.sqrt(2) - (
+              s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']) / m.sqrt(2),
+          -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 4. + (
+              s['GAUGE_1']**2 * s['HMIX_103']**2) / 4. + s['MSE2_3_3'] + (
+                  s['HMIX_102']**2 * s['YE_3_3']**2) / 2.,
+          (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. + (
+              s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. - (
+                  s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. - (
+                      s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSL2_3_3'],
+          (s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. +
+          (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. - (
+              s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. - (
+                  s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSL2_3_3']),
+         ((1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11,
+           11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 19,
+           20, 20, 21, 22),
+          (1, 3, 2, 4, 1, 3, 2, 4, 5, 7, 6, 8, 5, 7, 6, 8, 9, 11, 10, 12, 9,
+           11, 10, 12, 13, 15, 14, 16, 13, 15, 14, 16, 17, 19, 18, 20, 17, 19,
+           18, 20, 21, 22)))).tocsr()
+    eigvals = scipy.sparse.linalg.eigsh(massM, k=22, return_eigenvectors=False)
     return eigvals
 
 
@@ -392,37 +480,56 @@ def check_tree_masssq(s):
 
 def stop_masssq(s):
     from numpy.linalg import eigvalsh
+    import math as m
     return eigvalsh([[
-        s['MSQ2_3_3'] + s['HMIX_103']**2 * s['YU_3_3']**2,
-        s['HMIX_103'] * s['TU_3_3'] - s['HMIX_1'] * s['HMIX_102'] * s['YU_3_3']
-    ], [
-        s['HMIX_103'] * s['TU_3_3'] -
-        s['HMIX_1'] * s['HMIX_102'] * s['YU_3_3'],
-        s['MSU2_3_3'] + s['HMIX_103']**2 * s['YU_3_3']**2
-    ]])
+        -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 24. +
+        (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+        (s['GAUGE_1']**2 * s['HMIX_103']**2) / 24. -
+        (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSQ2_3_3'] +
+        (s['HMIX_103']**2 * s['YU_3_3']**2) / 2.,
+        (s['HMIX_103'] * s['TU_3_3']) / m.sqrt(2) -
+        (s['HMIX_1'] * s['HMIX_102'] * s['YU_3_3']) / m.sqrt(2)
+    ], [(s['HMIX_103'] * s['TU_3_3']) / m.sqrt(2) -
+        (s['HMIX_1'] * s['HMIX_102'] * s['YU_3_3']) / m.sqrt(2),
+        (s['GAUGE_1']**2 * s['HMIX_102']**2) / 6. -
+        (s['GAUGE_1']**2 * s['HMIX_103']**2) / 6. + s['MSU2_3_3'] +
+        (s['HMIX_103']**2 * s['YU_3_3']**2) / 2.]])
 
 
 def sbot_masssq(s):
     from numpy.linalg import eigvalsh
+    import math as m
     return eigvalsh([[
-        s['MSQ2_3_3'] + s['HMIX_102']**2 * s['YD_3_3']**2,
-        s['HMIX_102'] * s['TD_3_3'] - s['HMIX_1'] * s['HMIX_103'] * s['YD_3_3']
-    ], [
-        s['HMIX_102'] * s['TD_3_3'] -
-        s['HMIX_1'] * s['HMIX_103'] * s['YD_3_3'],
-        s['MSD2_3_3'] + s['HMIX_102']**2 * s['YD_3_3']**2,
-    ]])
+        -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 24. -
+        (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. +
+        (s['GAUGE_1']**2 * s['HMIX_103']**2) / 24. +
+        (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSQ2_3_3'] +
+        (s['HMIX_102']**2 * s['YD_3_3']**2) / 2.,
+        (s['HMIX_102'] * s['TD_3_3']) / m.sqrt(2) -
+        (s['HMIX_1'] * s['HMIX_103'] * s['YD_3_3']) / m.sqrt(2)
+    ], [(s['HMIX_102'] * s['TD_3_3']) / m.sqrt(2) -
+        (s['HMIX_1'] * s['HMIX_103'] * s['YD_3_3']) / m.sqrt(2),
+        -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 12. +
+        (s['GAUGE_1']**2 * s['HMIX_103']**2) / 12. + s['MSD2_3_3'] +
+        (s['HMIX_102']**2 * s['YD_3_3']**2) / 2.]])
+
 
 def stau_masssq(s):
     from numpy.linalg import eigvalsh
-    return eigvalsh([[
-        s['MSL2_3_3'] + s['HMIX_102']**2 * s['YE_3_3']**2,
-        s['HMIX_102'] * s['TE_3_3'] - s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']
-    ], [
-        s['HMIX_102'] * s['TE_3_3'] -
-        s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3'],
-        s['MSE2_3_3'] + s['HMIX_102']**2 * s['YE_3_3']**2,
-    ]])
+    import math as m
+    return eigvalsh([[(s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. -
+                      (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. -
+                      (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+                      (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSL2_3_3']
+                      + (s['HMIX_102']**2 * s['YE_3_3']**2) / 2.,
+                      (s['HMIX_102'] * s['TE_3_3']) / m.sqrt(2) -
+                      (s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']) / m.sqrt(2)],
+                     [(s['HMIX_102'] * s['TE_3_3']) / m.sqrt(2) -
+                      (s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']) / m.sqrt(2),
+                      -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 4. +
+                      (s['GAUGE_1']**2 * s['HMIX_103']**2) / 4. + s['MSE2_3_3']
+                      + (s['HMIX_102']**2 * s['YE_3_3']**2) / 2.]])
+
 
 def resum_delta_b(s):
     """
@@ -465,11 +572,9 @@ def resum_delta_b(s):
                 mst[0], mst[1], s['HMIX_1'])
     return s['YD_3_3'] / corrfac
 
-#%%
-from math import pi
-3.61519199E-01**2/4./pi
 
 #%%
+
 
 def resum_delta_tau(s):
     """
@@ -501,6 +606,7 @@ def resum_delta_tau(s):
             4 * pi)**2 * s['MSOFT_1'] * s['HMIX_1'] * s['MINPAR_3'] * Ii(
                 mst[0], mst[1], s['MSOFT_1'])
     return s['YE_3_3'] / corrfac
+
 
 def process_df(df, delta_b=True, delta_tau=True, check_masses=True):
     df['stable'] = True
@@ -536,6 +642,11 @@ def categorize(df, kind, tol=1e-3):
     l = (vev('velr3')) & (vev('verr3'))
     v = (vev('vvlr3'))
     return [[
+        h & np.invert(t | b | l | v | stable), {
+            'label': r"$H$ vevs",
+            'c': 'C6'
+        }
+    ],[
         h & t & np.invert(b | l | v | stable), {
             "label": r"$H,\tilde{t}$ vevs",
             'c': 'C1'
@@ -546,23 +657,28 @@ def categorize(df, kind, tol=1e-3):
             'c': 'C0'
         }
     ], [
-        h & b & t & np.invert(l | v | stable), {
-            'label': r"$H,\tilde{t},\tilde{b}$ vevs",
-            'c': 'C3'
-        }
-    ], [
         h & l & np.invert(t | b | v | stable), {
             'label': r"$H,\tilde{\tau}$ vevs",
             'c': 'C2'
         }
     ], [
-        h & l & v & np.invert(t | b | stable), {
-            'label': r"$H,\tilde{\tau},\tilde{\nu}$ vevs",
+        h & b & t & np.invert(l | v | stable), {
+            'label': r"$H,\tilde{t},\tilde{b}$ vevs",
+            'c': 'C3'
+        }
+    ], [
+        h & b & l & np.invert(l | v | stable), {
+            'label': r"$H,\tilde{b},\tilde{\tau}$ vevs",
             'c': 'C4'
         }
     ], [
-        h & np.invert(t | b | l | v | stable), {
-            'label': r"$H$ vevs",
+        h & l & t & np.invert(l | v | stable), {
+            'label': r"$H,\tilde{t},\tilde{\tau}$ vevs",
             'c': 'C5'
+        }
+    ], [
+        v & np.invert(stable), {
+            'label': r"$unexpected \tilde{\nu}$ vevs",
+            'c': 'r'
         }
     ]]
