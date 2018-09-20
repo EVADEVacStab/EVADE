@@ -8,7 +8,7 @@
 #include <numeric>
 
 bool EVADE::Utilities::IsReal(const std::complex<double> &x) {
-  constexpr double absTol = 1e-6;
+  constexpr double absTol = 1e-7; // adjusted to what HOM4PS2 considers real
   return (Approx(x.imag()).Abs(absTol) == 0) ||
          (Approx(x.real()) != 0 &&
           Approx(x.imag() / x.real()).Abs(absTol) == 0);

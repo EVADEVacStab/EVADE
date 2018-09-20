@@ -73,4 +73,14 @@ TEST_CASE("HOM4PS2", "[unit][hom4ps2]") {
     REQUIRE_THROWS_AS(hom4ps2.Call({eq1}, varnames), Solver::Hom4ps2RunError);
   }
 }
+
+// TEST_CASE("HOM4PS2 failed read", "[hom4ps2][debug]") {
+//   Solver::Hom4ps2 hom4ps2(".");
+//   std::string cmd = "cp " TESTDIR "/data.roots " +
+//        hom4ps2.folder_.Path();
+//   std::system(cmd.c_str());
+//   hom4ps2.ReadResult({"vhdr0", "vhur0", "vulr3", "vurr3", "velr3", "verr3"},
+//                      Solver::Hom4ps2::OnBlowup::throwEx);
+// }
+
 #endif

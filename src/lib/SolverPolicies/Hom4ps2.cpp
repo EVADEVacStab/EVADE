@@ -129,7 +129,7 @@ EVADE::Solver::Hom4ps2::ReadResult(const std::vector<std::string> &varnames,
     }
     ifile.close();
     if (n_read != n_roots || result.size() != n_r_roots) {
-      throw(Hom4ps2ReadError(folder_, n_read, n_r_roots));
+      throw(Hom4ps2ReadError(folder_, n_read, result.size()));
     }
   } else {
     std::cerr << "HOM4PS2 result file could not be opened!" << std::endl;
