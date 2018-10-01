@@ -667,12 +667,12 @@ def categorize(df, kind, tol=1e-3):
             'c': 'C3'
         }
     ], [
-        h & b & l & np.invert(l | v | stable), {
+        h & b & l & np.invert(t | v | stable), {
             'label': r"$H,\tilde{b},\tilde{\tau}$ vevs",
             'c': 'C4'
         }
     ], [
-        h & l & t & np.invert(l | v | stable), {
+        h & l & t & np.invert(b | v | stable), {
             'label': r"$H,\tilde{t},\tilde{\tau}$ vevs",
             'c': 'C5'
         }
