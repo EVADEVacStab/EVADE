@@ -644,41 +644,41 @@ def categorize(df, kind, tol=1e-3):
     return [[
         h & np.invert(t | b | l | v | stable), {
             'label': r"$H$ vevs",
-            'c': 'C6'
+            'c': '#9e9e9e'
         }
     ],[
         h & t & np.invert(b | l | v | stable), {
             "label": r"$H,\tilde{t}$ vevs",
-            'c': 'C1'
+            'c': '#fdd835'
         }
     ], [
         h & b & np.invert(t | l | v | stable), {
             'label': r"$H,\tilde{b}$ vevs",
-            'c': 'C0'
+            'c': '#2196f3'
         }
     ], [
         h & l & np.invert(t | b | v | stable), {
             'label': r"$H,\tilde{\tau}$ vevs",
-            'c': 'C2'
+            'c': '#ef5350'
         }
     ], [
         h & b & t & np.invert(l | v | stable), {
             'label': r"$H,\tilde{t},\tilde{b}$ vevs",
-            'c': 'C3'
+            'c': '#00c853'
         }
     ], [
         h & b & l & np.invert(t | v | stable), {
             'label': r"$H,\tilde{b},\tilde{\tau}$ vevs",
-            'c': 'C4'
+            'c': '#aa00ff'
         }
     ], [
         h & l & t & np.invert(b | v | stable), {
             'label': r"$H,\tilde{t},\tilde{\tau}$ vevs",
-            'c': 'C5'
+            'c': '#ff9100'
         }
     ], [
         v & np.invert(stable), {
             'label': r"$unexpected \tilde{\nu}$ vevs",
-            'c': 'r'
+            'c': '#455a64'
         }
     ]]
