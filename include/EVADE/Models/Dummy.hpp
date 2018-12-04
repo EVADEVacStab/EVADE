@@ -35,6 +35,13 @@ public:
   static Utilities::Polynomial VPoly(const std::vector<double> &parameters);
 
   /**
+   * Get the quartic part of the potential for given parameters.
+   * @param  parameters the model parameters
+   * @return            the potential as a polynomial
+   */
+  static Utilities::Polynomial VPoly4(const std::vector<double> &parameters);
+
+  /**
    * Get the value of the potential at a fieldspace point.
    * @param  parameters the model parameters
    * @param  fields     the field values
@@ -55,7 +62,7 @@ public:
 private:
   std::vector<double> p_;
 
-protected:
+public:
   /**
    * Construct a model with the given parameters.
    * @param parameters the model parameters
@@ -86,5 +93,5 @@ protected:
    */
   double Lam(const std::vector<double> &direction) const;
 };
-} // namespace Model
+} // namespace Models
 } // namespace EVADE

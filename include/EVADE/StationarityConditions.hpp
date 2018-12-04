@@ -1,11 +1,12 @@
 #pragma once
 /** @file */
+#include "EVADE/FieldspacePoint.hpp"
+#include "EVADE/Utilities/Polynomial.hpp"
+#include "EVADE/Utilities/Utilities.hpp"
+#include <algorithm>
 #include <cstddef>
 #include <string>
 #include <vector>
-
-#include "EVADE/FieldspacePoint.hpp"
-#include "EVADE/Utilities/Polynomial.hpp"
 
 namespace EVADE {
 
@@ -15,19 +16,6 @@ class Generic;
 namespace Solver {
 class Hom4ps2;
 }
-
-namespace Detail {
-/**
- * Looks for the target strings in the source vector and returns a list of
- * indices they can be found at.
- * @param  targets the target strings to look for
- * @param  source  the vector of strings the returned indices refer to
- * @return         the indices i such that source[i] is in target
- */
-std::vector<size_t>
-PositionsOfElementsIn(const std::vector<std::string> &targets,
-                      const std::vector<std::string> &source);
-} // namespace Detail
 
 /**
  * Template class to solve the stationarity conditions of a model.
@@ -85,13 +73,14 @@ public:
   std::vector<FieldspacePoint>
   SolveForFields(const std::vector<double> &parameters,
                  const std::vector<std::string> &nonZeroFields) {
-    auto statConds = Utilities::DivergenceForNonZero(
-        Model::VPoly(parameters),
-        Detail::PositionsOfElementsIn(nonZeroFields, Model::FieldNames()));
+    const auto positions =
+        Utilities::PositionsOfElementsIn(nonZeroFields, Model::FieldNames());
+
+    auto statConds =
+        Utilities::DivergenceForNonZero(Model::VPoly(parameters), positions);
 
     std::vector<std::string> reducedFieldNames;
-    for (size_t i :
-         Detail::PositionsOfElementsIn(nonZeroFields, Model::FieldNames())) {
+    for (size_t i : positions) {
       reducedFieldNames.emplace_back(Model::FieldNames()[i]);
     }
 
@@ -99,14 +88,47 @@ public:
     auto solutions = SolverPolicy::Call(statConds, reducedFieldNames);
     ScalingPolicy::UnscaleSolutions(solutions);
     for (auto &x : solutions) {
-      ReinsertZeroFields(
-          x, Detail::PositionsOfElementsIn(nonZeroFields, Model::FieldNames()),
-          Model::FieldNames().size());
+      ReinsertZeroFields(x, positions, Model::FieldNames().size());
     }
 
     std::vector<FieldspacePoint> result;
     for (const auto &x : solutions) {
       result.emplace_back(x, Model::V(parameters, x));
+    }
+    return result;
+  }
+
+  std::vector<FieldspacePoint>
+  BfBForFields(const std::vector<double> &parameters,
+               const std::vector<std::string> &nonZeroFields) {
+    const auto positions =
+        Utilities::PositionsOfElementsIn(nonZeroFields, Model::FieldNames());
+    auto statConds =
+        Utilities::DivergenceForNonZero(Model::VPoly4(parameters), positions);
+
+    auto sizeSort = [](const Utilities::Polynomial &a,
+                       const Utilities::Polynomial &b) -> bool {
+      return a.size() < b.size();
+    };
+    *std::max_element(statConds.begin(), statConds.end(), sizeSort) =
+        Utilities::UnitSphere(statConds[0].VarCount());
+
+    std::vector<std::string> reducedFieldNames;
+    for (size_t i : positions) {
+      reducedFieldNames.emplace_back(Model::FieldNames()[i]);
+    }
+
+    ScalingPolicy::ScaleSystem(statConds);
+    auto solutions = SolverPolicy::Call(statConds, reducedFieldNames);
+    ScalingPolicy::UnscaleSolutions(solutions);
+    for (auto &x : solutions) {
+      ReinsertZeroFields(x, positions, Model::FieldNames().size());
+    }
+
+    Model mod(parameters);
+    std::vector<FieldspacePoint> result;
+    for (const auto &x : solutions) {
+      result.emplace_back(x, mod.Lam(x));
     }
     return result;
   }

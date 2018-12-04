@@ -3,4 +3,5 @@ add_library(Utilities OBJECT
   Polynomial.cpp
   SolverUtils.cpp
   TempDir.cpp
+  Utilities.cpp
 )

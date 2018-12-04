@@ -89,6 +89,16 @@ std::vector<Polynomial>
 DivergenceForNonZero(const Polynomial &poly,
                      const std::vector<size_t> &nonZeroVariables);
 
+/** @relates Polynomial
+ * Create a Polynomial describing a unit sphere in d dimensions.
+ * 
+ * $\sum_{i}^{d} x_i^2 - 1$
+ * 
+ * @param d dimensionality
+ * @return Polynomial unit sphere polynomial
+ */
+Polynomial UnitSphere(size_t d);
+
 namespace Detail {
 /** @relates EVADE::Utilities::Polynomial
  * Checks whether the given term of a Polynomial is zero provided a list of

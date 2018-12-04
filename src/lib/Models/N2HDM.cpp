@@ -6,6 +6,7 @@
 #include <cmath>
 
 using std::pow;
+
 const std::vector<std::string> &EVADE::Models::N2HDM::FieldNames() {
   static const std::vector<std::string> fieldNames{"vh1r0", "vh1i0", "vh2r0",
                                                    "vh2i0", "vhsr0", "vh1rp",
@@ -19,6 +20,7 @@ const std::vector<std::string> &EVADE::Models::N2HDM::ParameterNames() {
       "L6",   "L7",  "L8", "m12sq", "m11sq", "m22sq", "mssq"};
   return parNames;
 }
+
 EVADE::Utilities::Polynomial
 EVADE::Models::N2HDM::VPoly(const std::vector<double> &p) {
   assert(p.size() == ParameterNames().size());
@@ -95,6 +97,71 @@ EVADE::Models::N2HDM::VPoly(const std::vector<double> &p) {
 
   return pot;
 }
+
+EVADE::Utilities::Polynomial
+EVADE::Models::N2HDM::VPoly4(const std::vector<double> &p) {
+  assert(p.size() == ParameterNames().size());
+  Utilities::Polynomial pot;
+
+  pot[{4, 0, 0, 0, 0, 0, 0, 0, 0}] = p[3] / 8.;
+  pot[{2, 2, 0, 0, 0, 0, 0, 0, 0}] = p[3] / 4.;
+  pot[{2, 0, 2, 0, 0, 0, 0, 0, 0}] = (p[5] + p[6] + p[7]) / 4.;
+  pot[{2, 0, 0, 2, 0, 0, 0, 0, 0}] = (p[5] + p[6] - p[7]) / 4.;
+  pot[{2, 0, 0, 0, 2, 0, 0, 0, 0}] = p[9] / 4.;
+  pot[{2, 0, 0, 0, 0, 2, 0, 0, 0}] = p[3] / 4.;
+  pot[{2, 0, 0, 0, 0, 0, 2, 0, 0}] = p[3] / 4.;
+  pot[{2, 0, 0, 0, 0, 0, 0, 2, 0}] = p[5] / 4.;
+  pot[{2, 0, 0, 0, 0, 0, 0, 0, 2}] = p[5] / 4.;
+  pot[{1, 1, 1, 1, 0, 0, 0, 0, 0}] = p[7];
+  pot[{1, 0, 1, 0, 0, 1, 0, 1, 0}] = (p[6] + p[7]) / 2.;
+  pot[{1, 0, 1, 0, 0, 0, 1, 0, 1}] = (p[6] + p[7]) / 2.;
+  pot[{1, 0, 0, 1, 0, 1, 0, 0, 1}] = (p[6] - p[7]) / 2.;
+  pot[{1, 0, 0, 1, 0, 0, 1, 1, 0}] = (-p[6] + p[7]) / 2.;
+  pot[{0, 4, 0, 0, 0, 0, 0, 0, 0}] = p[3] / 8.;
+  pot[{0, 2, 2, 0, 0, 0, 0, 0, 0}] = (p[5] + p[6] - p[7]) / 4.;
+  pot[{0, 2, 0, 2, 0, 0, 0, 0, 0}] = (p[5] + p[6] + p[7]) / 4.;
+  pot[{0, 2, 0, 0, 2, 0, 0, 0, 0}] = p[9] / 4.;
+  pot[{0, 2, 0, 0, 0, 2, 0, 0, 0}] = p[3] / 4.;
+  pot[{0, 2, 0, 0, 0, 0, 2, 0, 0}] = p[3] / 4.;
+  pot[{0, 2, 0, 0, 0, 0, 0, 2, 0}] = p[5] / 4.;
+  pot[{0, 2, 0, 0, 0, 0, 0, 0, 2}] = p[5] / 4.;
+  pot[{0, 1, 1, 0, 0, 1, 0, 0, 1}] = (-p[6] + p[7]) / 2.;
+  pot[{0, 1, 1, 0, 0, 0, 1, 1, 0}] = (p[6] - p[7]) / 2.;
+  pot[{0, 1, 0, 1, 0, 1, 0, 1, 0}] = (p[6] + p[7]) / 2.;
+  pot[{0, 1, 0, 1, 0, 0, 1, 0, 1}] = (p[6] + p[7]) / 2.;
+  pot[{0, 0, 4, 0, 0, 0, 0, 0, 0}] = p[4] / 8.;
+  pot[{0, 0, 2, 2, 0, 0, 0, 0, 0}] = p[4] / 4.;
+  pot[{0, 0, 2, 0, 2, 0, 0, 0, 0}] = p[10] / 4.;
+  pot[{0, 0, 2, 0, 0, 2, 0, 0, 0}] = p[5] / 4.;
+  pot[{0, 0, 2, 0, 0, 0, 2, 0, 0}] = p[5] / 4.;
+  pot[{0, 0, 2, 0, 0, 0, 0, 2, 0}] = p[4] / 4.;
+  pot[{0, 0, 2, 0, 0, 0, 0, 0, 2}] = p[4] / 4.;
+  pot[{0, 0, 0, 4, 0, 0, 0, 0, 0}] = p[4] / 8.;
+  pot[{0, 0, 0, 2, 2, 0, 0, 0, 0}] = p[10] / 4.;
+  pot[{0, 0, 0, 2, 0, 2, 0, 0, 0}] = p[5] / 4.;
+  pot[{0, 0, 0, 2, 0, 0, 2, 0, 0}] = p[5] / 4.;
+  pot[{0, 0, 0, 2, 0, 0, 0, 2, 0}] = p[4] / 4.;
+  pot[{0, 0, 0, 2, 0, 0, 0, 0, 2}] = p[4] / 4.;
+  pot[{0, 0, 0, 0, 4, 0, 0, 0, 0}] = p[8] / 8.;
+  pot[{0, 0, 0, 0, 2, 2, 0, 0, 0}] = p[9] / 4.;
+  pot[{0, 0, 0, 0, 2, 0, 2, 0, 0}] = p[9] / 4.;
+  pot[{0, 0, 0, 0, 2, 0, 0, 2, 0}] = p[10] / 4.;
+  pot[{0, 0, 0, 0, 2, 0, 0, 0, 2}] = p[10] / 4.;
+  pot[{0, 0, 0, 0, 0, 4, 0, 0, 0}] = p[3] / 8.;
+  pot[{0, 0, 0, 0, 0, 2, 2, 0, 0}] = p[3] / 4.;
+  pot[{0, 0, 0, 0, 0, 2, 0, 2, 0}] = (p[5] + p[6] + p[7]) / 4.;
+  pot[{0, 0, 0, 0, 0, 2, 0, 0, 2}] = (p[5] + p[6] - p[7]) / 4.;
+  pot[{0, 0, 0, 0, 0, 1, 1, 1, 1}] = p[7];
+  pot[{0, 0, 0, 0, 0, 0, 4, 0, 0}] = p[3] / 8.;
+  pot[{0, 0, 0, 0, 0, 0, 2, 2, 0}] = (p[5] + p[6] - p[7]) / 4.;
+  pot[{0, 0, 0, 0, 0, 0, 2, 0, 2}] = (p[5] + p[6] + p[7]) / 4.;
+  pot[{0, 0, 0, 0, 0, 0, 0, 4, 0}] = p[4] / 8.;
+  pot[{0, 0, 0, 0, 0, 0, 0, 2, 2}] = p[4] / 4.;
+  pot[{0, 0, 0, 0, 0, 0, 0, 0, 4}] = p[4] / 8.;
+
+  return pot;
+}
+
 double EVADE::Models::N2HDM::V(const std::vector<double> &p,
                                const std::vector<double> &v) {
   assert(p.size() == ParameterNames().size());
@@ -169,11 +236,13 @@ double EVADE::Models::N2HDM::V(const std::vector<double> &p,
           2 * p[4] * pow(v[7], 2) * pow(v[8], 2) + p[4] * pow(v[8], 4)) /
          8.;
 }
+
 std::vector<double>
 EVADE::Models::N2HDM::InitialVacuum(const std::vector<double> &p) {
   assert(p.size() == ParameterNames().size());
   return {cos(p[0]) * p[1], 0, p[1] * sin(p[0]), 0, p[2], 0, 0, 0, 0};
 }
+
 EVADE::Models::N2HDM::N2HDM(const std::vector<double> &parameters)
     : p_{parameters} {
   assert(p_.size() == ParameterNames().size());
@@ -182,6 +251,7 @@ EVADE::Models::N2HDM::N2HDM(std::vector<double> &&parameters)
     : p_{std::move(parameters)} {
   assert(p_.size() == ParameterNames().size());
 }
+
 double EVADE::Models::N2HDM::Msq(const std::vector<double> &d) const {
   return (3 * pow(d[4], 2) * pow(p_[2], 2) * p_[8] +
           4 * cos(p_[0]) * d[0] * d[4] * p_[1] * p_[2] * p_[9] +
@@ -227,6 +297,7 @@ double EVADE::Models::N2HDM::Msq(const std::vector<double> &d) const {
           d[6] * d[8] * pow(p_[1], 2) * p_[7] * sin(2 * p_[0])) /
          4.;
 }
+
 double EVADE::Models::N2HDM::A(const std::vector<double> &d) const {
   return (cos(p_[0]) * p_[1] *
               (pow(d[0], 3) * p_[3] -
@@ -259,6 +330,7 @@ double EVADE::Models::N2HDM::A(const std::vector<double> &d) const {
               sin(p_[0])) /
          2.;
 }
+
 double EVADE::Models::N2HDM::Lam(const std::vector<double> &d) const {
   return (pow(d[0], 4) * p_[3] + pow(d[1], 4) * p_[3] + pow(d[5], 4) * p_[3] +
           2 * pow(d[5], 2) * pow(d[6], 2) * p_[3] + pow(d[6], 4) * p_[3] +
