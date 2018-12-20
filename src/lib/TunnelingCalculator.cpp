@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <vector>
 
-#include "EVADE/Utilities/SolverUtils.hpp"
+#include "EVADE/Utilities/Utilities.hpp"
 
 std::vector<double> EVADE::Detail::ToDirection(const FieldspacePoint &from,
                                                const FieldspacePoint &to) {
