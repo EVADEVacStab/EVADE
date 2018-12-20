@@ -2,7 +2,9 @@
 /** @file */
 #include <vector>
 
-#include "EVADE/FieldspacePoint.hpp"
+#include "EVADE/Fieldspace/Direction.hpp"
+#include "EVADE/Fieldspace/Point.hpp"
+#include "EVADE/Fieldspace/TunnellingDir.hpp"
 
 namespace EVADE {
 
@@ -13,16 +15,6 @@ namespace Bounce {
 template <class> class Quartic;
 }
 
-namespace Detail {
-/**
- * Gets the normalized direction pointing from one FieldspacePoint to another.
- * @param  from source point
- * @param  to   target point
- * @return      the direction to the target from the source
- */
-std::vector<double> ToDirection(const FieldspacePoint &from,
-                                const FieldspacePoint &to);
-} // namespace Detail
 
 /**
  * Template class to evaluate the stability of a model parameter point by
@@ -33,9 +25,9 @@ std::vector<double> ToDirection(const FieldspacePoint &from,
  */
 template <class Model, class OptimizationPolicy = Optimization::Unoptimized,
           template <class> class BouncePolicy = Bounce::Quartic>
-class TunnelingCalculator : public OptimizationPolicy {
+class TunnellingCalculator : public OptimizationPolicy {
   BouncePolicy<Model> bounce_;
-  FieldspacePoint initialVac_;
+  Fieldspace::Point initialVac_;
 
 public:
   /**
@@ -43,7 +35,7 @@ public:
    * FieldspacePoint describing the initial vacuum from the model.
    * @param modelParams the model parameters
    */
-  TunnelingCalculator(const std::vector<double> modelParams)
+  TunnellingCalculator(const std::vector<double> modelParams)
       : OptimizationPolicy{}, bounce_{modelParams},
         initialVac_{Model::InitialVacuum(modelParams),
                     Model::V(modelParams, Model::InitialVacuum(modelParams))} {}
@@ -59,17 +51,20 @@ public:
    * @param  toPoint the target point
    * @return         the optimized bounce action
    */
-  void CalculateBounce(FieldspacePoint &toPoint) {
-    if (toPoint == initialVac_) {
-      toPoint.SetBounce(BounceCode::initial);
-    } else if (toPoint.PotentialDegenerate(initialVac_)) {
-      toPoint.SetBounce(BounceCode::initDegenerate);
-    } else if (toPoint.GetPot() < initialVac_.GetPot()) {
-      std::vector<double> direction = Detail::ToDirection(initialVac_, toPoint);
-      toPoint.SetBounce(OptimizationPolicy::Run(direction, bounce_));
-    } else {
-      toPoint.SetBounce(BounceCode::notDeeper);
+  Fieldspace::TunnellingDir CalculateBounce(Fieldspace::Point toPoint) {
+    using Fieldspace::TunnellingDir;
+
+    Fieldspace::Direction dir{initialVac_, std::move(toPoint)};
+    if (toPoint == initialVac_)
+      return TunnellingDir{BounceCode::initial, std::move(dir)};
+    if (toPoint.Degenerate(initialVac_))
+      return TunnellingDir{BounceCode::initDegenerate, std::move(dir)};
+    if (toPoint.V() < initialVac_.V()) {
+      double B = OptimizationPolicy::Run(dir.Dir(), bounce_);
+      return TunnellingDir{B, std::move(dir)};
     }
+    // if(toPoint.V() > initialVac_.V())
+    return TunnellingDir{BounceCode::notDeeper, std::move(dir)};
   }
 };
 

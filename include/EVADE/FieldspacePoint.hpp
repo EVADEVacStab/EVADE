@@ -165,12 +165,12 @@ public:
    * @param  showInvalidBounces Include the value of the bounce even if it is
    * negative. Negative values are reserved for status information.
    * @param  precision          The floating point precision to use.
-   * @param  seperator          The seperator betweent the individual values.
+   * @param  separator          The separator betweent the individual values.
    * @return                    A string representation of the FieldspacePoint.
    */
   std::string ToString(bool printLabels = true, bool showInvalidBounces = true,
                        int precision = 6,
-                       const std::string &seperator = ", ") const;
+                       const std::string &separator = ", ") const;
 };
 
 /** @relates FieldspacePoint

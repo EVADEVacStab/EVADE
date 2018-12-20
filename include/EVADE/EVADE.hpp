@@ -35,7 +35,7 @@
 #include "EVADE/ScalingPolicies/Generic.hpp"
 #include "EVADE/SolverPolicies/Hom4ps2.hpp"
 #include "EVADE/StationarityConditions.hpp"
-#include "EVADE/TunnelingCalculator.hpp"
+#include "EVADE/TunnellingCalculator.hpp"
 
 #include <algorithm>
 
@@ -77,7 +77,7 @@ SolveForFieldSets(StationarityConditions<Model> &statConds,
 template <class Model>
 void CalculateTunneling(std::vector<FieldspacePoint> &stationaryPoints,
                         const std::vector<double> &parameters) {
-  TunnelingCalculator<Model> tunnel{parameters};
+  TunnellingCalculator<Model> tunnel{parameters};
   for (auto &x : stationaryPoints) {
     tunnel.CalculateBounce(x);
   }

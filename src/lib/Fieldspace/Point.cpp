@@ -2,6 +2,7 @@
 
 #include "EVADE/Utilities/Approx.hpp"
 #include "EVADE/Utilities/Utilities.hpp"
+#include <iostream>
 
 namespace EVADE {
 
@@ -51,6 +52,35 @@ bool operator<(const Point &a, const Point &b) {
   return std::lexicographical_compare(a.fields_.begin(), a.fields_.end(),
                                       b.fields_.begin(), b.fields_.end(),
                                       fieldComp);
+}
+
+std::string Fieldspace::Point::ToString(bool printLabels, int precision,
+                                        const std::string &separator) const {
+  std::stringstream ss;
+
+  ss.precision(precision);
+  if (printLabels) {
+    ss << "V: ";
+  }
+  ss << V_ << separator;
+  if (printLabels) {
+    ss << std::endl << "fields: {";
+  }
+  for (size_t i = 0; i != fields_.size(); ++i) {
+    if (i != 0) {
+      ss << separator;
+    }
+    ss << fields_[i];
+  }
+  if (printLabels) {
+    ss << "}";
+  }
+  return ss.str();
+}
+
+std::ostream &operator<<(std::ostream &os, const Fieldspace::Point &obj) {
+  os << obj.ToString();
+  return os;
 }
 
 } // namespace Fieldspace

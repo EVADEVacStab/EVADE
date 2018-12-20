@@ -27,10 +27,10 @@ TEST_CASE("Dummy no scaling", "[unit][statconds][hom4ps2]") {
     INFO(result[0]);
     INFO(result[1]);
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({-2. / 3., -2. / 3.}, -1000.)) !=
+                      Fieldspace::Point({-2. / 3., -2. / 3.}, -1000.)) !=
             result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({0., 0.}, -1000.)) != result.end());
+                      Fieldspace::Point({0., 0.}, -1000.)) != result.end());
   }
 }
 #endif
@@ -48,10 +48,10 @@ TEST_CASE("Dummy generic scaling", "[unit][statconds][hom4ps2][gscaling]") {
     INFO(result[0]);
     INFO(result[1]);
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({-2. / 3., -2. / 3.}, -1000.)) !=
+                      Fieldspace::Point({-2. / 3., -2. / 3.}, -1000.)) !=
             result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({0., 0.}, -1000.)) != result.end());
+                      Fieldspace::Point({0., 0.}, -1000.)) != result.end());
   }
 }
 #endif
@@ -90,16 +90,16 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][hom4ps2][mssm]") {
     REQUIRE(nsol == 3);
     REQUIRE(
         std::find(result.begin(), result.end(),
-                  FieldspacePoint({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                    0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
                                   -6.10209e7)) != result.end());
     REQUIRE(std::find(
                 result.begin(), result.end(),
-                FieldspacePoint({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                  0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
                                 -6.10209e7)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                       0)) != result.end());
   }
@@ -114,16 +114,16 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][hom4ps2][mssm]") {
     REQUIRE(nsol >= 11);
     REQUIRE(
         std::find(result.begin(), result.end(),
-                  FieldspacePoint({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                    0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
                                   -6.10209e7)) != result.end());
     REQUIRE(std::find(
                 result.begin(), result.end(),
-                FieldspacePoint({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                  0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
                                 -6.10209e7)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                       0)) != result.end());
   }
@@ -165,16 +165,16 @@ TEST_CASE("MSSM statconds generic scaling",
     REQUIRE(nsol == 3);
     REQUIRE(
         std::find(result.begin(), result.end(),
-                  FieldspacePoint({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                    0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
                                   -6.10209e7)) != result.end());
     REQUIRE(std::find(
                 result.begin(), result.end(),
-                FieldspacePoint({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                  0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
                                 -6.10209e7)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                       0)) != result.end());
   }
@@ -187,25 +187,25 @@ TEST_CASE("MSSM statconds generic scaling",
     REQUIRE(nsol == 27);
     REQUIRE(
         std::find(result.begin(), result.end(),
-                  FieldspacePoint({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                    0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
                                   -6.10209e7)) != result.end());
     REQUIRE(std::find(
                 result.begin(), result.end(),
-                FieldspacePoint({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                  0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
                                 -6.10209e7)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                       0)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint(
+                      Fieldspace::Point(
                           {36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
                            25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
                           -1.03793e+16)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint(
+                      Fieldspace::Point(
                           {36873.5,  0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                            -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
                           -1.03793e+16)) != result.end());
@@ -292,16 +292,16 @@ TEST_CASE("MSSM statconds scaling bertini",
     REQUIRE(nsol == 3);
     REQUIRE(
         std::find(result.begin(), result.end(),
-                  FieldspacePoint({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                    0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
                                   -6.10209e7)) != result.end());
     REQUIRE(std::find(
                 result.begin(), result.end(),
-                FieldspacePoint({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                  0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
                                 -6.10209e7)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                       0)) != result.end());
   }
@@ -314,25 +314,25 @@ TEST_CASE("MSSM statconds scaling bertini",
     REQUIRE(nsol == 27);
     REQUIRE(
         std::find(result.begin(), result.end(),
-                  FieldspacePoint({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                    0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
                                   -6.10209e7)) != result.end());
     REQUIRE(std::find(
                 result.begin(), result.end(),
-                FieldspacePoint({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
                                  0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
                                 -6.10209e7)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                       0)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint(
+                      Fieldspace::Point(
                           {36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
                            25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
                           -1.03793e+16)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
-                      FieldspacePoint(
+                      Fieldspace::Point(
                           {36873.5,  0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                            -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
                           -1.03793e+16)) != result.end());

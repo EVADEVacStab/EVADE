@@ -5,7 +5,7 @@
 #include "EVADE/ScalingPolicies/Generic.hpp"
 #include "EVADE/SolverPolicies/Hom4ps2.hpp"
 #include "EVADE/StationarityConditions.hpp"
-#include "EVADE/TunnelingCalculator.hpp"
+#include "EVADE/TunnellingCalculator.hpp"
 #include "ParameterReader.hpp"
 #include "ProgressBar.hpp"
 #include "StabilityOutput.hpp"
@@ -20,7 +20,7 @@ int main(int argc, char *argv[]) try {
   using StatConds =
       StationarityConditions<Model, Scaling::Generic, Solver::Hom4ps2>;
   using TunnelCalc =
-      TunnelingCalculator<Model, Optimization::Unoptimized, Bounce::Quartic>;
+      TunnellingCalculator<Model, Optimization::Unoptimized, Bounce::Quartic>;
 
   if ((argc != 2) || (static_cast<std::string>("-h").compare(argv[1]) == 0) ||
       (static_cast<std::string>("--help").compare(argv[1]) == 0)) {

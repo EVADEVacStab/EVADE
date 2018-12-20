@@ -4,7 +4,7 @@
 #include "EVADE/ScalingPolicies/Generic.hpp"
 #include "EVADE/SolverPolicies/Hom4ps2.hpp"
 #include "EVADE/StationarityConditions.hpp"
-#include "EVADE/TunnelingCalculator.hpp"
+#include "EVADE/TunnellingCalculator.hpp"
 #include "EVADE/config.h"
 #include "ParameterReader.hpp"
 #include "StabilityOutput.hpp"
@@ -42,32 +42,35 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
       0.,                  // TE_3_3
   };
 
-  auto result = statconds.SolveForFields(
+  auto statpoints = statconds.SolveForFields(
       testpars, {"vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3"});
-  size_t nsol = result.size();
+  size_t nsol = statpoints.size();
 
-  TunnelingCalculator<Models::MSSM, Optimization::Unoptimized, Bounce::Quartic>
+  TunnellingCalculator<Models::MSSM, Optimization::Unoptimized, Bounce::Quartic>
       test(testpars);
 
-  for (auto &x : result) {
-    REQUIRE_NOTHROW(test.CalculateBounce(x));
+  std::vector<Fieldspace::TunnellingDir> result;
+  for (auto &x : statpoints) {
+    REQUIRE_NOTHROW(result.emplace_back(test.CalculateBounce(x)));
   }
   result.erase(std::remove_if(result.begin(), result.end(),
-                              [](const FieldspacePoint &x) -> bool {
-                                return x.GetBounce() < 0;
+                              [](const Fieldspace::TunnellingDir &x) -> bool {
+                                return x.B() < 0;
                               }),
                result.end());
   std::sort(result.begin(), result.end());
   REQUIRE(result.size() == 16);
-  REQUIRE(result[0] == FieldspacePoint({5028.61, 0, 19818.1,  0, 0, 0, 0, 0,
-                                        12806.8, 0, -13592.6, 0, 0, 0, 0, 0,
-                                        0,       0, 0,        0, 0, 0},
-                                       -3.31247e+15, 249.155));
-  REQUIRE(std::find(
-              result.begin(), result.end(),
-              FieldspacePoint({36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
-                               25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
-                              -1.03793e+16, 3291.94)) != result.end());
+  REQUIRE(false);
+  // REQUIRE(result[0] == FieldspacePoint({5028.61, 0, 19818.1,  0, 0, 0, 0, 0,
+  //                                       12806.8, 0, -13592.6, 0, 0, 0, 0, 0,
+  //                                       0,       0, 0,        0, 0, 0},
+  //                                      -3.31247e+15, 249.155));
+  // REQUIRE(std::find(
+  //             result.begin(), result.end(),
+  //             FieldspacePoint({36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0,
+  //             0,
+  //                              25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
+  //                             -1.03793e+16, 3291.94)) != result.end());
 }
 #endif
 
@@ -87,27 +90,30 @@ TEST_CASE("MSSM full testpoints",
   std::string pointID;
 
   while (reader.GetPoint(pointID, testpars)) {
-    auto result = statconds.SolveForFields(
+    auto statpoints = statconds.SolveForFields(
         testpars, {"vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3"});
-    size_t nsol = result.size();
+    size_t nsol = statpoints.size();
     {
       INFO("EW vacuum + trivial vacuum have to exist");
-      REQUIRE(result.size() >= 2);
+      REQUIRE(statpoints.size() >= 2);
     }
-    TunnelingCalculator<Models::MSSM, Optimization::Unoptimized,
-                        Bounce::Quartic>
+    TunnellingCalculator<Models::MSSM, Optimization::Unoptimized,
+                         Bounce::Quartic>
         test(testpars);
+    std::vector<Fieldspace::TunnellingDir> result;
+
     {
       INFO("calculating bounce and writing result");
-      for (auto &x : result) {
-        REQUIRE_NOTHROW(test.CalculateBounce(x));
+      for (auto &x : statpoints) {
+        REQUIRE_NOTHROW(result.emplace_back(test.CalculateBounce(x)));
       }
-      REQUIRE_NOTHROW(writer.Write(pointID, result));
+      REQUIRE(false);
+      // REQUIRE_NOTHROW(writer.Write(pointID, result));
     }
     WARN(pointID);
     result.erase(std::remove_if(result.begin(), result.end(),
-                                [](const FieldspacePoint &x) -> bool {
-                                  return x.GetBounce() < 0;
+                                [](const Fieldspace::TunnellingDir &x) -> bool {
+                                  return x.B() < 0;
                                 }),
                  result.end());
     std::sort(result.begin(), result.end());

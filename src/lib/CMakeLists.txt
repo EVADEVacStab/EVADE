@@ -7,7 +7,7 @@ add_subdirectory(Utilities)
 add_subdirectory(Fieldspace)
 
 add_library(${PROJECT_NAME}
-  FieldspacePoint.cpp TunnelingCalculator.cpp
+  FieldspacePoint.cpp 
   $<TARGET_OBJECTS:Fieldspace>
   $<TARGET_OBJECTS:BouncePolicies>
   $<TARGET_OBJECTS:ScalingPolicies>
@@ -18,6 +18,7 @@ target_link_libraries(${PROJECT_NAME})
 
 if(CMAKE_BUILD_TYPE STREQUAL "DEBUG")
   add_library(DummyCPPs OBJECT
+    TunnellingCalculator.cpp
     OptimizationPolicies/Unoptimized.cpp
     ScalingPolicies/Unscaled.cpp
     EVADE.cpp

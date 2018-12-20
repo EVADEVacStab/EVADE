@@ -136,7 +136,7 @@ bool EVADE::FieldspacePoint::PotentialDegenerate(const FieldspacePoint &comp) {
 std::string
 EVADE::FieldspacePoint::ToString(bool printLabels, bool showInvalidBounces,
                                  int precision,
-                                 const std::string &seperator) const {
+                                 const std::string &separator) const {
   std::stringstream ss;
 
   ss.precision(precision);
@@ -144,18 +144,18 @@ EVADE::FieldspacePoint::ToString(bool printLabels, bool showInvalidBounces,
     if (printLabels) {
       ss << "B: ";
     }
-    ss << bounce_ << seperator;
+    ss << bounce_ << separator;
   }
   if (printLabels) {
     ss << "V: ";
   }
-  ss << pot_ << seperator;
+  ss << pot_ << separator;
   if (printLabels) {
     ss << std::endl << "fields: {";
   }
   for (size_t i = 0; i != fields_.size(); ++i) {
     if (i != 0) {
-      ss << seperator;
+      ss << separator;
     }
     ss << fields_[i];
   }

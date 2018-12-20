@@ -1,6 +1,6 @@
 #pragma once
 /** @file */
-#include "EVADE/FieldspacePoint.hpp"
+#include "EVADE/Fieldspace/Point.hpp"
 #include "EVADE/Utilities/Polynomial.hpp"
 #include "EVADE/Utilities/Utilities.hpp"
 #include <algorithm>
@@ -36,30 +36,29 @@ public:
   /**
    * Constructor from manually created scaler.
    * Requires ScalingPolicy to be copy-constructible and SolverPolicy to be
-   * default-constructible.
+   * move-constructible.
    * @param  scaler customized ScalingPolicy object
    */
-  explicit StationarityConditions(ScalingPolicy &&scaler)
+  explicit StationarityConditions(ScalingPolicy scaler)
       : ScalingPolicy{std::move(scaler)}, SolverPolicy{} {}
 
   /**
    * Constructor from manually created solver.
    * Requires ScalingPolicy to be default-constructible and SolverPolicy to be
-   * copy-constructible.
+   * move-constructible.
    * @param  solver customized ScalingPolicy object
    */
-  explicit StationarityConditions(SolverPolicy &&solver)
+  explicit StationarityConditions(SolverPolicy solver)
       : ScalingPolicy{}, SolverPolicy{std::move(solver)} {}
 
   /**
    * Constructor from manually created scaler and solver.
-   * Requires ScalingPolicy and SolverPolicy to be copy-constructible.
+   * Requires ScalingPolicy and SolverPolicy to be move-constructible.
    * @param  scaler customized ScalingPolicy object
    * @param  solver customized ScalingPolicy object
    */
-  explicit StationarityConditions(const ScalingPolicy &scaler,
-                                  const SolverPolicy &solver)
-      : ScalingPolicy{scaler}, SolverPolicy{solver} {}
+  explicit StationarityConditions(ScalingPolicy scaler, SolverPolicy solver)
+      : ScalingPolicy{std::move(scaler)}, SolverPolicy{std::move(solver)} {}
 
   /**
    * Solve the stationarity conditions for given parameters and a set of fields
@@ -70,7 +69,7 @@ public:
    * @return               a vector of FieldspacePoint instances containing the
    * real solutions of the stationarity conditions
    */
-  std::vector<FieldspacePoint>
+  std::vector<Fieldspace::Point>
   SolveForFields(const std::vector<double> &parameters,
                  const std::vector<std::string> &nonZeroFields) {
     const auto positions =
@@ -88,49 +87,49 @@ public:
     auto solutions = SolverPolicy::Call(statConds, reducedFieldNames);
     ScalingPolicy::UnscaleSolutions(solutions);
     for (auto &x : solutions) {
-      ReinsertZeroFields(x, positions, Model::FieldNames().size());
+      Utilities::ReinsertZeroFields(x, positions, Model::FieldNames().size());
     }
-
-    std::vector<FieldspacePoint> result;
-    for (const auto &x : solutions) {
-      result.emplace_back(x, Model::V(parameters, x));
-    }
-    return result;
-  }
-
-  std::vector<FieldspacePoint>
-  BfBForFields(const std::vector<double> &parameters,
-               const std::vector<std::string> &nonZeroFields) {
-    const auto positions =
-        Utilities::PositionsOfElementsIn(nonZeroFields, Model::FieldNames());
-    auto statConds =
-        Utilities::DivergenceForNonZero(Model::VPoly4(parameters), positions);
-
-    auto sizeSort = [](const Utilities::Polynomial &a,
-                       const Utilities::Polynomial &b) -> bool {
-      return a.size() < b.size();
-    };
-    *std::max_element(statConds.begin(), statConds.end(), sizeSort) =
-        Utilities::UnitSphere(statConds[0].VarCount());
-
-    std::vector<std::string> reducedFieldNames;
-    for (size_t i : positions) {
-      reducedFieldNames.emplace_back(Model::FieldNames()[i]);
-    }
-
-    ScalingPolicy::ScaleSystem(statConds);
-    auto solutions = SolverPolicy::Call(statConds, reducedFieldNames);
-    ScalingPolicy::UnscaleSolutions(solutions);
+    std::vector<Fieldspace::Point> result;
     for (auto &x : solutions) {
-      ReinsertZeroFields(x, positions, Model::FieldNames().size());
-    }
-
-    Model mod(parameters);
-    std::vector<FieldspacePoint> result;
-    for (const auto &x : solutions) {
-      result.emplace_back(x, mod.Lam(x));
+      double pot = Model::V(parameters,x);
+      result.emplace_back(std::move(x), pot);
     }
     return result;
   }
+
+  // std::vector<FieldspacePoint>
+  // BfBForFields(const std::vector<double> &parameters,
+  //              const std::vector<std::string> &nonZeroFields) {
+  //   const auto positions =
+  //       Utilities::PositionsOfElementsIn(nonZeroFields, Model::FieldNames());
+  //   auto statConds =
+  //       Utilities::DivergenceForNonZero(Model::VPoly4(parameters), positions);
+
+  //   auto sizeSort = [](const Utilities::Polynomial &a,
+  //                      const Utilities::Polynomial &b) -> bool {
+  //     return a.size() < b.size();
+  //   };
+  //   *std::max_element(statConds.begin(), statConds.end(), sizeSort) =
+  //       Utilities::UnitSphere(statConds[0].VarCount());
+
+  //   std::vector<std::string> reducedFieldNames;
+  //   for (size_t i : positions) {
+  //     reducedFieldNames.emplace_back(Model::FieldNames()[i]);
+  //   }
+
+  //   ScalingPolicy::ScaleSystem(statConds);
+  //   auto solutions = SolverPolicy::Call(statConds, reducedFieldNames);
+  //   ScalingPolicy::UnscaleSolutions(solutions);
+  //   for (auto &x : solutions) {
+  //     ReinsertZeroFields(x, positions, Model::FieldNames().size());
+  //   }
+
+  //   Model mod(parameters);
+  //   std::vector<FieldspacePoint> result;
+  //   for (const auto &x : solutions) {
+  //     result.emplace_back(x, mod.Lam(x));
+  //   }
+  //   return result;
+  // }
 };
 } // namespace EVADE

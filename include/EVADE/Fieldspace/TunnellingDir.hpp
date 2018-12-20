@@ -3,25 +3,38 @@
 #include "EVADE/Fieldspace/Direction.hpp"
 
 namespace EVADE {
+
+/**
+ * Status codes for the bounce. If the bounce has a negative value it will
+ * correspond to one of these status codes.
+ */
+enum class BounceCode {
+  uncalculated = -1, //!< The bounce has not yet been calculated, should never
+                     //! appear in the output.
+  initial = -2, //!< This point is the initial vacuum, no tunneling possible.
+  initDegenerate = -3, //!< This point is degenerate with the initial vacuum, no
+                       //! tunneling possible.
+  notDeeper = -4,      //!< There is no deeper minimum in this direction.
+  unbounded = -5       //!< The potential is unbounded in this direction.
+};
+
 namespace Fieldspace {
 
-struct TunnellingDir : public Direction {
-  const double B;
-
+class TunnellingDir : public Direction {
+public:
   static constexpr double atolB = 0.1;
   static constexpr double rtolB = 1e-3;
 
   TunnellingDir(double B, Direction dir);
-};
+  TunnellingDir(BounceCode B, Direction dir);
 
-/** @relates TunnellingDir
- * @brief Compares TunnellingDirs for approximate equality.
- * Uses EVADE::Utilities::Approx and the appropriate tolerances.
- * @param a first object
- * @param b second object
- */
-bool operator==(const TunnellingDir &a, const TunnellingDir &b);
-bool operator<(const TunnellingDir &a, const TunnellingDir &b);
+  double B() const;
+
+  friend bool operator==(const TunnellingDir &a, const TunnellingDir &b);
+  friend bool operator<(const TunnellingDir &a, const TunnellingDir &b);
+private:
+  double B_;
+};
 
 /** @relates TunnellingDir
  * Canonical implementation in terms of operator==().
