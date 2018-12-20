@@ -38,15 +38,15 @@ TEST_CASE("unit sphere", "[unit][utils]") {
   REQUIRE(statConds[1].size() == 3);
 }
 
-TEST_CASE("BfB", "[unit][dummy][bfb]") {
-  using namespace EVADE;
+// TEST_CASE("BfB", "[unit][dummy][bfb]") {
+//   using namespace EVADE;
 
-  EVADE::StationarityConditions<EVADE::Models::Dummy> stat;
+//   EVADE::StationarityConditions<EVADE::Models::Dummy> stat;
 
-  auto bfb = stat.BfBForFields({}, {"x0", "x1"});
-  std::sort(bfb.begin(), bfb.end());
-  for (const auto &x : bfb) {
-    WARN(x);
-  }
-  REQUIRE(bfb[0].GetPot() == Catch::Detail::Approx(-2.84306));
-}
+//   auto bfb = stat.BfBForFields({}, {"x0", "x1"});
+//   std::sort(bfb.begin(), bfb.end());
+//   for (const auto &x : bfb) {
+//     WARN(x);
+//   }
+//   REQUIRE(bfb[0].GetPot() == Catch::Detail::Approx(-2.84306));
+// }
