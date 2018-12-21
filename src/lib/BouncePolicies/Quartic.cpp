@@ -1,6 +1,6 @@
 #include "EVADE/BouncePolicies/Quartic.hpp"
 
-#include "EVADE/FieldspacePoint.hpp"
+#include "EVADE/Fieldspace/TunnellingDir.hpp"
 
 static constexpr double pi = 3.141592653589793238462643383279502884197169399375;
 

@@ -64,14 +64,14 @@ TEST_CASE("Calculate tunneling MSSM", "[unit][tunneling][MSSM]") {
   TunnellingCalculator<Models::MSSM, Optimization::Unoptimized, Bounce::Quartic>
       test(testpars);
   Fieldspace::Point testpoint1({36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
-                              25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
-                             -1.03793e+16);
+                                25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
+                               -1.03793e+16);
   Fieldspace::Point testpoint2({36873.5,  0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                              -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
-                             -1.03793e+16);
+                                -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
+                               -1.03793e+16);
 
   auto res1 = test.CalculateBounce(testpoint1);
-  auto res2 =test.CalculateBounce(testpoint2);
+  auto res2 = test.CalculateBounce(testpoint2);
 
   REQUIRE(res1.B() == CatchApprox(3291.9397));
   REQUIRE(res2.B() == CatchApprox(3291.9397));

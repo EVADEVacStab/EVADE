@@ -29,11 +29,27 @@ bool operator<(const Direction &a, const Direction &b) {
     return false;
   if (a.origin_ != b.origin_)
     return a.origin_ < b.origin_;
-  if (a.distance_ !=
-      Utilities::Approx(b.distance_).Rel(a.rtolDist).Abs(a.atolDist))
+  if (a.target_.Degenerate(b.target_) &&
+      a.distance_ !=
+          Utilities::Approx(b.distance_).Rel(a.rtolDist).Abs(a.atolDist))
     return a.distance_ < b.distance_;
   return a.target_ < b.target_;
 }
 
+std::string Direction::ToString(IO::PrintOrigin origin, IO::PrintLabels labels,
+                                int precision,
+                                const std::string &separator) const {
+  std::stringstream ss;
+
+  if (origin == IO::PrintOrigin::yes) {
+    if (labels == IO::PrintLabels::yes)
+      ss << "origin: ";
+    ss << origin_.ToString(labels, precision, separator) << separator;
+  }
+  if (labels == IO::PrintLabels::yes)
+    ss << "target: ";
+  ss << target_.ToString(labels, precision, separator);
+  return ss.str();
+}
 } // namespace Fieldspace
 } // namespace EVADE

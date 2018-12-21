@@ -54,17 +54,18 @@ bool operator<(const Point &a, const Point &b) {
                                       fieldComp);
 }
 
-std::string Fieldspace::Point::ToString(bool printLabels, int precision,
+std::string Fieldspace::Point::ToString(IO::PrintLabels printLabels,
+                                        int precision,
                                         const std::string &separator) const {
   std::stringstream ss;
 
   ss.precision(precision);
-  if (printLabels) {
+  if (printLabels == IO::PrintLabels::yes) {
     ss << "V: ";
   }
   ss << V_ << separator;
-  if (printLabels) {
-    ss << std::endl << "fields: {";
+  if (printLabels == IO::PrintLabels::yes) {
+    ss << "fields: {";
   }
   for (size_t i = 0; i != fields_.size(); ++i) {
     if (i != 0) {
@@ -72,7 +73,7 @@ std::string Fieldspace::Point::ToString(bool printLabels, int precision,
     }
     ss << fields_[i];
   }
-  if (printLabels) {
+  if (printLabels == IO::PrintLabels::yes) {
     ss << "}";
   }
   return ss.str();

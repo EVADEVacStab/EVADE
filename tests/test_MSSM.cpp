@@ -60,17 +60,24 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
                result.end());
   std::sort(result.begin(), result.end());
   REQUIRE(result.size() == 16);
-  REQUIRE(false);
-  // REQUIRE(result[0] == FieldspacePoint({5028.61, 0, 19818.1,  0, 0, 0, 0, 0,
-  //                                       12806.8, 0, -13592.6, 0, 0, 0, 0, 0,
-  //                                       0,       0, 0,        0, 0, 0},
-  //                                      -3.31247e+15, 249.155));
-  // REQUIRE(std::find(
-  //             result.begin(), result.end(),
-  //             FieldspacePoint({36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0,
-  //             0,
-  //                              25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
-  //                             -1.03793e+16, 3291.94)) != result.end());
+
+  auto initfields = Models::MSSM::InitialVacuum(testpars);
+  Fieldspace::Point init{initfields, Models::MSSM::V(testpars, initfields)};
+  Fieldspace::Point target1{{5028.61, 0, 19818.1,  0, 0, 0, 0, 0,
+                             12806.8, 0, -13592.6, 0, 0, 0, 0, 0,
+                             0,       0, 0,        0, 0, 0},
+                            -3.31247e+15};
+  Fieldspace::Point target2{{36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
+                             25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
+                            -1.037934e+16};
+  for (const auto &x : result) {
+    WARN(x.Target());
+  }
+
+  Fieldspace::Direction d1(init, std::move(target1));
+  Fieldspace::Direction d2(init, std::move(target2));
+  REQUIRE(result[0] == Fieldspace::TunnellingDir(249.155, d1));
+  REQUIRE(result[12] == Fieldspace::TunnellingDir(3291.94, d2));
 }
 #endif
 
@@ -83,7 +90,7 @@ TEST_CASE("MSSM full testpoints",
   StationarityConditions<Models::MSSM, Scaling::Generic, Solver::Hom4ps2>
       statconds;
 
-  StabilityOutput writer("test.out", OutputType::stability,
+  StabilityOutput writer("test.tsv", OutputType::stability,
                          Models::MSSM::FieldNames());
 
   std::vector<double> testpars;
@@ -107,8 +114,7 @@ TEST_CASE("MSSM full testpoints",
       for (auto &x : statpoints) {
         REQUIRE_NOTHROW(result.emplace_back(test.CalculateBounce(x)));
       }
-      REQUIRE(false);
-      // REQUIRE_NOTHROW(writer.Write(pointID, result));
+      REQUIRE_NOTHROW(writer.Write(pointID, result));
     }
     WARN(pointID);
     result.erase(std::remove_if(result.begin(), result.end(),

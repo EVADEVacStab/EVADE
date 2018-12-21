@@ -1,12 +1,16 @@
 #pragma once
 
 #include <iosfwd>
-#include <vector>
 #include <string>
+#include <vector>
 
 namespace EVADE {
 
 namespace Fieldspace {
+
+namespace IO {
+enum class PrintLabels { yes, no };
+}
 
 class Point {
 public:
@@ -26,15 +30,17 @@ public:
   friend bool operator<(const Point &a, const Point &b);
 
   /**
-   * Converts a FieldspacePoint into a string.
-   * Includes the bounce (if present), potential value and field vector.
+   * Converts a Point into a string.
+   * Includes the potential value and field vector.
    * @param  printLabels        If true, formats the output with labels and
    * braces around the field vector, else, simply outputs the values.
-   * @param  precision          The floating point precision to use.
+   * @param  precision          The floating point precision to use (matches
+   * Point::rTolV).
    * @param  separator          The separator betweent the individual values.
    * @return                    A string representation of the FieldspacePoint.
    */
-  std::string ToString(bool printLabels = true, int precision = 6,
+  std::string ToString(IO::PrintLabels printLabels = IO::PrintLabels::yes,
+                       int precision = 7,
                        const std::string &separator = ", ") const;
 
 private:
@@ -42,14 +48,14 @@ private:
   double V_;
 };
 
-/** @relates FieldspacePoint
- * Stream operator to print a FieldspacePoint.
- * Uses the default formatted FieldspacePoint::ToString().
+/** @relates Point
+ * Stream operator to print a Point.
+ * Uses the default formatted Point::ToString().
  * @param os  the output stream
- * @param obj the FieldspacePoint to print
+ * @param obj the Point to print
  * @return    the output stream
  */
-std::ostream &operator<<(std::ostream &os, const Fieldspace::Point &obj);
+std::ostream &operator<<(std::ostream &os, const Point &obj);
 
 /** @relates Point
  * Canonical implementation in terms of operator==().

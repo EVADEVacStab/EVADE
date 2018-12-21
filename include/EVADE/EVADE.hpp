@@ -30,7 +30,8 @@
  */
 
 #include "EVADE/BouncePolicies/Quartic.hpp"
-#include "EVADE/FieldspacePoint.hpp"
+#include "EVADE/Fieldspace/Point.hpp"
+#include "EVADE/Fieldspace/TunnellingDir.hpp"
 #include "EVADE/OptimizationPolicices/Unoptimized.hpp"
 #include "EVADE/ScalingPolicies/Generic.hpp"
 #include "EVADE/SolverPolicies/Hom4ps2.hpp"
@@ -51,19 +52,20 @@ namespace EVADE {
  * @param fieldSets  the field sets as lists of the Model's field names
  * @returns          a sorted vector of unique stationary points
  */
-template <class Model>
-std::vector<FieldspacePoint>
-SolveForFieldSets(StationarityConditions<Model> &statConds,
+template <class S>
+std::vector<Fieldspace::Point>
+SolveForFieldSets(S &statConds,
                   const std::vector<double> &parameters,
                   const std::vector<std::vector<std::string>> &fieldSets) {
-  std::vector<FieldspacePoint> result;
+  std::vector<Fieldspace::Point> statpoints;
   for (const auto &fieldSet : fieldSets) {
     auto tempRes = statConds.SolveForFields(parameters, fieldSet);
-    result.insert(result.end(), tempRes.begin(), tempRes.end());
+    statpoints.insert(statpoints.end(), tempRes.begin(), tempRes.end());
   }
-  std::sort(result.begin(), result.end());
-  result.erase(std::unique(result.begin(), result.end()), result.end());
-  return result;
+  std::sort(statpoints.begin(), statpoints.end());
+  statpoints.erase(std::unique(statpoints.begin(), statpoints.end()),
+                   statpoints.end());
+  return statpoints;
 }
 
 /**
@@ -75,13 +77,16 @@ SolveForFieldSets(StationarityConditions<Model> &statConds,
  * @param parameters        model parameters
  */
 template <class Model>
-void CalculateTunneling(std::vector<FieldspacePoint> &stationaryPoints,
-                        const std::vector<double> &parameters) {
+std::vector<Fieldspace::TunnellingDir>
+CalculateTunneling(std::vector<Fieldspace::Point> stationaryPoints,
+                   const std::vector<double> &parameters) {
   TunnellingCalculator<Model> tunnel{parameters};
+  std::vector<Fieldspace::TunnellingDir> result;
   for (auto &x : stationaryPoints) {
-    tunnel.CalculateBounce(x);
+    result.emplace_back(tunnel.CalculateBounce(std::move(x)));
   }
   std::sort(stationaryPoints.begin(), stationaryPoints.end());
+  return result;
 }
 
 /**
@@ -92,8 +97,8 @@ void CalculateTunneling(std::vector<FieldspacePoint> &stationaryPoints,
  * approximations int he boucne calculation.
  */
 enum class StabilityConstraint {
-  strict = 430,  //!< Unstable if B < 430, conservative constraint
-  generous = 380 //!< Unstable if B < 380, only exclude if certainly unstable
+  strict = 440,  //!< Unstable if B < 430, conservative constraint
+  generous = 390 //!< Unstable if B < 380, only exclude if certainly unstable
 };
 
 /**
@@ -103,10 +108,10 @@ enum class StabilityConstraint {
  * @param constraint  the bound to use to judge the stability
  */
 inline bool
-CheckStability(const FieldspacePoint &targetPoint,
+CheckStability(const Fieldspace::TunnellingDir &target,
                StabilityConstraint constraint = StabilityConstraint::generous) {
-  return targetPoint.GetBounce() < 0 ||
-         targetPoint.GetBounce() > static_cast<double>(constraint);
+  return target.B() < 0 ||
+         target.B() > static_cast<double>(constraint);
 }
 
 } // namespace EVADE

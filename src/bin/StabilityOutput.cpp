@@ -1,6 +1,6 @@
 #include "StabilityOutput.hpp"
 
-#include "EVADE/FieldspacePoint.hpp"
+#include "EVADE/Fieldspace/TunnellingDir.hpp"
 
 #include <algorithm>
 #include <stdexcept>
@@ -26,7 +26,7 @@ StabilityOutput::StabilityOutput(const std::string &filepath, OutputType type,
 
 void StabilityOutput::Write(
     const std::string &pointID,
-    const std::vector<EVADE::FieldspacePoint> &results) {
+    const std::vector<EVADE::Fieldspace::TunnellingDir> &results) {
   switch (type_) {
   case OutputType::stability:
     WriteStability(pointID, results);
@@ -42,12 +42,13 @@ void StabilityOutput::Write(
 void StabilityOutput::HeaderStability(
     const std::vector<std::string> &fieldnames) {
   file_ << "index\tstat_nTot\tstat_nDeep\tstat_nDeg\tstat_nUnbounded";
+  file_ << "\tfast_B";
   file_ << "\tinit_V";
   for (const auto &x : fieldnames) {
     file_ << "\tinit_" << x;
   }
 
-  file_ << "\tfast_B\tfast_V";
+  file_ << "\tfast_V";
   for (const auto &x : fieldnames) {
     file_ << "\tfast_" << x;
   }
@@ -59,17 +60,26 @@ void StabilityOutput::HeaderStability(
   file_ << std::endl;
 }
 
+#include <iostream>
 void StabilityOutput::WriteStability(
     const std::string &pointID,
-    const std::vector<EVADE::FieldspacePoint> &results) {
+    const std::vector<EVADE::Fieldspace::TunnellingDir> &results) {
+  using EVADE::Fieldspace::IO::PrintInvalidBounces;
+  using EVADE::Fieldspace::IO::PrintLabels;
+  using EVADE::Fieldspace::IO::PrintOrigin;
+
   file_ << pointID << "\t";
   for (size_t x : CountStatistics(results)) {
     file_ << x << "\t";
   }
 
-  file_ << GetInitial(results).ToString(false, false, 6, "\t") << "\t"
-        << GetFastest(results).ToString(false, true, 6, "\t") << "\t"
-        << GetDeepest(results).ToString(false, true, 6, "\t") << "\n";
+  file_ << GetFastest(results).ToString(
+      PrintInvalidBounces::yes, PrintOrigin::yes, PrintLabels::no, 7, "\t")
+        << "\t"
+        << GetDeepest(results).ToString(PrintInvalidBounces::yes,
+                                        PrintOrigin::no, PrintLabels::no, 7,
+                                        "\t")
+        << std::endl;
 }
 
 void StabilityOutput::HeaderVevs(const std::vector<std::string> &fieldnames) {
@@ -82,59 +92,43 @@ void StabilityOutput::HeaderVevs(const std::vector<std::string> &fieldnames) {
 
 void StabilityOutput::WriteVevs(
     const std::string &pointID,
-    const std::vector<EVADE::FieldspacePoint> &results) {
+    const std::vector<EVADE::Fieldspace::TunnellingDir> &results) {
+  using EVADE::Fieldspace::IO::PrintInvalidBounces;
+  using EVADE::Fieldspace::IO::PrintLabels;
+  using EVADE::Fieldspace::IO::PrintOrigin;
   for (const auto &v : results) {
-    file_ << pointID << "\t" << v.ToString(false, true, 6, "\t") << "\n";
+    file_ << pointID << "\t"
+          << v.ToString(PrintInvalidBounces::yes, PrintOrigin::no,
+                        PrintLabels::no, 7, "\t")
+          << "\n";
   }
   std::flush(file_);
 }
 
-const EVADE::FieldspacePoint &
-GetFastest(const std::vector<EVADE::FieldspacePoint> &points) {
+const EVADE::Fieldspace::TunnellingDir &
+GetFastest(const std::vector<EVADE::Fieldspace::TunnellingDir> &points) {
   return *std::min_element(points.begin(), points.end());
 }
 
-const EVADE::FieldspacePoint &
-GetDeepest(const std::vector<EVADE::FieldspacePoint> &points) {
-  using EVADE::BounceCode;
-  using EVADE::FieldspacePoint;
+const EVADE::Fieldspace::TunnellingDir &
+GetDeepest(const std::vector<EVADE::Fieldspace::TunnellingDir> &points) {
+  using EVADE::Fieldspace::Direction;
+  using EVADE::Fieldspace::TunnellingDir;
 
-  auto lessNoBounce = [](FieldspacePoint a, FieldspacePoint b) {
-    a.SetBounce(BounceCode::uncalculated);
-    b.SetBounce(BounceCode::uncalculated);
-    return a < b;
+  auto lessNoBounce = [](const TunnellingDir &a, const TunnellingDir &b) {
+    return static_cast<Direction>(a) < static_cast<Direction>(b);
   };
 
   return *std::min_element(points.begin(), points.end(), lessNoBounce);
 }
 
-const EVADE::FieldspacePoint &
-GetInitial(const std::vector<EVADE::FieldspacePoint> &points) {
-  using EVADE::BounceCode;
-  using EVADE::FieldspacePoint;
-
-  auto isInitial = [](const FieldspacePoint &x) {
-    return static_cast<BounceCode>(x.GetBounce()) == BounceCode::initial;
-  };
-
-  auto it = std::find_if(points.begin(), points.end(), isInitial);
-
-  if (it == points.end()) {
-    static FieldspacePoint dummy_(std::vector<double>(points[0].size(), 0.), 0.,
-                                  -1.);
-    return dummy_;
-  } else {
-    return *it;
-  }
-}
-
 std::vector<size_t>
-CountStatistics(const std::vector<EVADE::FieldspacePoint> &points) {
+CountStatistics(const std::vector<EVADE::Fieldspace::TunnellingDir> &points) {
   using EVADE::BounceCode;
-  using EVADE::FieldspacePoint;
+  using EVADE::Fieldspace::TunnellingDir;
 
-  auto isInitialOrDegenerate = [](const FieldspacePoint &x) {
-    double b = x.GetBounce();
+  auto isInitialOrDegenerate = [](const TunnellingDir &x) {
+    double b = x.B();
     if (b > 0)
       return false;
     return (static_cast<BounceCode>(b) == BounceCode::initial) ||
@@ -143,15 +137,13 @@ CountStatistics(const std::vector<EVADE::FieldspacePoint> &points) {
   size_t nDegenerate =
       std::count_if(points.begin(), points.end(), isInitialOrDegenerate);
 
-  auto isTunnelTarget = [](const FieldspacePoint &x) {
-    return x.GetBounce() >= 0.;
-  };
-  size_t nDeep = std::count_if(points.begin(), points.end(), isTunnelTarget);
+  auto tunnellingPossible = [](const TunnellingDir &x) { return x.B() >= 0.; };
+  size_t nDeep =
+      std::count_if(points.begin(), points.end(), tunnellingPossible);
 
   size_t nTot = points.size();
-
-  auto isUnbounded = [](const FieldspacePoint &x) {
-    return static_cast<BounceCode>(x.GetBounce()) == BounceCode::unbounded;
+  auto isUnbounded = [](const TunnellingDir &x) {
+    return static_cast<BounceCode>(x.B()) == BounceCode::unbounded;
   };
 
   size_t nUnbounded = std::count_if(points.begin(), points.end(), isUnbounded);

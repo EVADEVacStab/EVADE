@@ -88,20 +88,20 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][hom4ps2][mssm]") {
     size_t nsol = result.size();
 
     REQUIRE(nsol == 3);
-    REQUIRE(
-        std::find(result.begin(), result.end(),
-                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                   0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
-                                  -6.10209e7)) != result.end());
     REQUIRE(std::find(
                 result.begin(), result.end(),
-                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                 0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
-                                -6.10209e7)) != result.end());
+                Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
+                                  -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(), result.end(),
+                      Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0,
+                                         0,       0, 0,        0, 0, 0, 0, 0,
+                                         0,       0, 0,        0, 0, 0},
+                                        -6.10209e7)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
                       Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                                      0)) != result.end());
+                                         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                                        0)) != result.end());
   }
 
   SECTION("With squark vevs") {
@@ -112,20 +112,20 @@ TEST_CASE("MSSM statconds no scaling", "[unit][statconds][hom4ps2][mssm]") {
     INFO("This test is numerically unreliable, but I have never seen it find "
          "fewer than 11 solutions or miss the ew-like ones.")
     REQUIRE(nsol >= 11);
-    REQUIRE(
-        std::find(result.begin(), result.end(),
-                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                   0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
-                                  -6.10209e7)) != result.end());
     REQUIRE(std::find(
                 result.begin(), result.end(),
-                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                 0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
-                                -6.10209e7)) != result.end());
+                Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
+                                  -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(), result.end(),
+                      Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0,
+                                         0,       0, 0,        0, 0, 0, 0, 0,
+                                         0,       0, 0,        0, 0, 0},
+                                        -6.10209e7)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
                       Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                                      0)) != result.end());
+                                         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                                        0)) != result.end());
   }
 }
 #endif
@@ -160,55 +160,45 @@ TEST_CASE("MSSM statconds generic scaling",
 
   SECTION("Minimal field content") {
     auto result = statconds.SolveForFields(testpars, {"vhur0", "vhdr0"});
-    size_t nsol = result.size();
-
-    REQUIRE(nsol == 3);
-    REQUIRE(
-        std::find(result.begin(), result.end(),
-                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                   0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
-                                  -6.10209e7)) != result.end());
-    REQUIRE(std::find(
-                result.begin(), result.end(),
-                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                 0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
-                                -6.10209e7)) != result.end());
-    REQUIRE(std::find(result.begin(), result.end(),
-                      Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                                      0)) != result.end());
+    std::sort(result.begin(), result.end());
+    REQUIRE(3 == result.size());
+    REQUIRE(result[0] ==
+            Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                               0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
+                              -6.10209e7));
+    REQUIRE(result[1] ==
+            Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                               0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
+                              -6.10209e7));
+    REQUIRE(result[2] == Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                                           0));
   }
 
   SECTION("With squark vevs") {
     auto result = statconds.SolveForFields(
         testpars, {"vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3"});
-    size_t nsol = result.size();
-
-    REQUIRE(nsol == 27);
-    REQUIRE(
-        std::find(result.begin(), result.end(),
-                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                   0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
-                                  -6.10209e7)) != result.end());
-    REQUIRE(std::find(
-                result.begin(), result.end(),
-                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                 0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
-                                -6.10209e7)) != result.end());
-    REQUIRE(std::find(result.begin(), result.end(),
-                      Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                                      0)) != result.end());
-    REQUIRE(std::find(result.begin(), result.end(),
-                      Fieldspace::Point(
-                          {36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
-                           25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
-                          -1.03793e+16)) != result.end());
-    REQUIRE(std::find(result.begin(), result.end(),
-                      Fieldspace::Point(
-                          {36873.5,  0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                           -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
-                          -1.03793e+16)) != result.end());
+    std::sort(result.begin(), result.end());
+    REQUIRE(result.size() == 27);
+    REQUIRE(result[16] ==
+            Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                               0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
+                              -6.10209e7));
+    REQUIRE(result[17] ==
+            Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                               0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
+                              -6.10209e7));
+    REQUIRE(result[18] == Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                                            0));
+    REQUIRE(result[0] ==
+            Fieldspace::Point({36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
+                               25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
+                              -1.037934e+16));
+    REQUIRE(result[1] ==
+            Fieldspace::Point({36873.5,  0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                               -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
+                              -1.037934e+16));
   }
 }
 #endif
@@ -290,52 +280,46 @@ TEST_CASE("MSSM statconds scaling bertini",
     size_t nsol = result.size();
 
     REQUIRE(nsol == 3);
-    REQUIRE(
-        std::find(result.begin(), result.end(),
-                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                   0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
-                                  -6.10209e7)) != result.end());
     REQUIRE(std::find(
                 result.begin(), result.end(),
-                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                 0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
-                                -6.10209e7)) != result.end());
+                Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                                   0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
+                                  -6.10209e7)) != result.end());
+    REQUIRE(std::find(result.begin(), result.end(),
+                      Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0,
+                                         0,       0, 0,        0, 0, 0, 0, 0,
+                                         0,       0, 0,        0, 0, 0},
+                                        -6.10209e7)) != result.end());
     REQUIRE(std::find(result.begin(), result.end(),
                       Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                                      0)) != result.end());
+                                         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                                        0)) != result.end());
   }
 
   SECTION("With squark vevs") {
     auto result = statconds.SolveForFields(
         testpars, {"vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3"});
-    size_t nsol = result.size();
-
-    REQUIRE(nsol == 27);
-    REQUIRE(
-        std::find(result.begin(), result.end(),
-                  Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                   0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
-                                  -6.10209e7)) != result.end());
-    REQUIRE(std::find(
-                result.begin(), result.end(),
-                Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
-                                 0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
-                                -6.10209e7)) != result.end());
-    REQUIRE(std::find(result.begin(), result.end(),
-                      Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                                       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-                                      0)) != result.end());
-    REQUIRE(std::find(result.begin(), result.end(),
-                      Fieldspace::Point(
-                          {36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
-                           25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
-                          -1.03793e+16)) != result.end());
-    REQUIRE(std::find(result.begin(), result.end(),
-                      Fieldspace::Point(
-                          {36873.5,  0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                           -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
-                          -1.03793e+16)) != result.end());
+    std::sort(result.begin(), result.end());
+    REQUIRE(result.size() == 27);
+    REQUIRE(result[16] ==
+            Fieldspace::Point({245.94, 0, 11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                               0,      0, 0,       0, 0, 0, 0, 0, 0, 0, 0},
+                              -6.10209e7));
+    REQUIRE(result[17] ==
+            Fieldspace::Point({-245.94, 0, -11.7114, 0, 0, 0, 0, 0, 0, 0, 0,
+                               0,       0, 0,        0, 0, 0, 0, 0, 0, 0, 0},
+                              -6.10209e7));
+    REQUIRE(result[18] == Fieldspace::Point({0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                                            0));
+    REQUIRE(result[0] ==
+            Fieldspace::Point({36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
+                               25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
+                              -1.037934e+16));
+    REQUIRE(result[1] ==
+            Fieldspace::Point({36873.5,  0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                               -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
+                              -1.037934e+16));
   }
 }
 #endif

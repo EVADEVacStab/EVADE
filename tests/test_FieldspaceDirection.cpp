@@ -3,6 +3,7 @@
 #include "EVADE/Fieldspace/TunnellingDir.hpp"
 #include "EVADE/Utilities/Utilities.hpp"
 #include "catch.hpp"
+#include <algorithm>
 
 TEST_CASE("Direction constructor", "[unit][fieldspace][direction]") {
   using Catch::Detail::Approx;
@@ -24,6 +25,8 @@ TEST_CASE("Direction constructor", "[unit][fieldspace][direction]") {
   for (size_t i = 0; i != o.Fields().size(); ++i) {
     REQUIRE(d.Dir()[i] == Approx(normd[i]));
   }
+
+  REQUIRE_NOTHROW(d.ToString());
 }
 
 TEST_CASE("Direction comparison", "[unit][fieldspace][direction]") {
@@ -75,13 +78,18 @@ TEST_CASE("Tunnelling Direction", "[unit][fieldspace][direction]") {
   TunnellingDir td2(1, d01);
   TunnellingDir td3(1, d02);
   TunnellingDir td4(1.00000001, d02);
+  TunnellingDir tdi1(-1, d01);
+  TunnellingDir tdi2(-2, d01);
+  TunnellingDir tdi3(-2, d02);
 
   SECTION("Equal") {
     REQUIRE(td1 == td1);
     REQUIRE(td2 == td2);
     REQUIRE(td3 == td3);
     REQUIRE(td3 == td4);
+    REQUIRE(tdi1 == tdi1);
     REQUIRE_FALSE(td1 == td2);
+    REQUIRE(tdi1 == tdi2);
   }
 
   SECTION("Not Equal") {
@@ -89,6 +97,8 @@ TEST_CASE("Tunnelling Direction", "[unit][fieldspace][direction]") {
     REQUIRE(td1 != td3);
     REQUIRE(td3 != td2);
     REQUIRE_FALSE(td1 != td1);
+    REQUIRE(tdi1 != tdi3);
+    REQUIRE(tdi2 != tdi3);
   }
 
   SECTION("Comparison") {
@@ -98,6 +108,16 @@ TEST_CASE("Tunnelling Direction", "[unit][fieldspace][direction]") {
 
     REQUIRE(d01 > d02);
     REQUIRE(td2 > td3);
+    REQUIRE(tdi1 > tdi3);
+    REQUIRE(tdi2 > tdi3);
+    REQUIRE(td1 < tdi1);
+    REQUIRE(td1 < tdi2);
+    REQUIRE(td1 < tdi3);
+  }
+
+  SECTION("Algorithms") {
+    std::vector<TunnellingDir> test{td1, td2, td3, td4, tdi1, tdi2, tdi3};
+    REQUIRE(*std::min_element(test.begin(), test.end()) == td3);
   }
 }
 

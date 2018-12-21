@@ -7,7 +7,6 @@ add_subdirectory(Utilities)
 add_subdirectory(Fieldspace)
 
 add_library(${PROJECT_NAME}
-  FieldspacePoint.cpp 
   $<TARGET_OBJECTS:Fieldspace>
   $<TARGET_OBJECTS:BouncePolicies>
   $<TARGET_OBJECTS:ScalingPolicies>

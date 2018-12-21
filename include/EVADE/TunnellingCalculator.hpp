@@ -15,7 +15,6 @@ namespace Bounce {
 template <class> class Quartic;
 }
 
-
 /**
  * Template class to evaluate the stability of a model parameter point by
  * calculating the tunneling rates.
@@ -53,17 +52,16 @@ public:
    */
   Fieldspace::TunnellingDir CalculateBounce(Fieldspace::Point toPoint) {
     using Fieldspace::TunnellingDir;
-
     Fieldspace::Direction dir{initialVac_, std::move(toPoint)};
-    if (toPoint == initialVac_)
+    if (dir.Target() == dir.Origin())
       return TunnellingDir{BounceCode::initial, std::move(dir)};
-    if (toPoint.Degenerate(initialVac_))
+    if (dir.Target().Degenerate(dir.Origin()))
       return TunnellingDir{BounceCode::initDegenerate, std::move(dir)};
-    if (toPoint.V() < initialVac_.V()) {
+    if (dir.Target().V() < dir.Origin().V()) {
       double B = OptimizationPolicy::Run(dir.Dir(), bounce_);
       return TunnellingDir{B, std::move(dir)};
     }
-    // if(toPoint.V() > initialVac_.V())
+    // if(dir.Target().V() > dir.Origin().V())
     return TunnellingDir{BounceCode::notDeeper, std::move(dir)};
   }
 };
