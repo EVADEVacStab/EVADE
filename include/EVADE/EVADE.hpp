@@ -85,7 +85,7 @@ CalculateTunneling(std::vector<Fieldspace::Point> stationaryPoints,
   for (auto &x : stationaryPoints) {
     result.emplace_back(tunnel.CalculateBounce(std::move(x)));
   }
-  std::sort(stationaryPoints.begin(), stationaryPoints.end());
+  std::sort(result.begin(), result.end());
   return result;
 }
 
