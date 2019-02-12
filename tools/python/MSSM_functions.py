@@ -306,10 +306,10 @@ def high_scale_mB(scale, mbmb=4.18, mt=173.1, asmZ=0.119, mZ=91.1876):
                      scale, 4)
 
 
-def high_scale_mT(scale, mtOS=173.1,asmZ=0.1181, mZ=91.1876):
+def high_scale_mT(scale, mtOS=173.1, asmZ=0.1181, mZ=91.1876):
     import rundec
     crd = rundec.CRunDec()
-    as6Mt = high_scale_aS(mtOS, mt=mtOS,asmZ =asmZ, mZ=mZ)
+    as6Mt = high_scale_aS(mtOS, mt=mtOS, asmZ=asmZ, mZ=mZ)
     mtMt = crd.mOS2mMS(mtOS, crd.mq, as6Mt, mtOS, 3)
     return crd.mMS2mMS(mtMt, as6Mt, high_scale_aS(scale, mt=mtOS), 6, 4)
 
@@ -322,6 +322,7 @@ def high_scale_aS(scale, asmZ=0.1181, mZ=91.1876, mt=173.1):
     dec.Mth = mt
     dec.muth = mt
     return crd.AlL2AlH(asmZ, mZ, dec, scale, 4)
+
 
 #%%
 def tree_masssq(s):
@@ -514,21 +515,22 @@ def sbot_masssq(s):
         (s['HMIX_102']**2 * s['YD_3_3']**2) / 2.]])
 
 
-def stau_masssq(s):
-    from numpy.linalg import eigvalsh
-    import math as m
-    return eigvalsh([[(s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. -
-                      (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. -
-                      (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
-                      (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSL2_3_3']
-                      + (s['HMIX_102']**2 * s['YE_3_3']**2) / 2.,
-                      (s['HMIX_102'] * s['TE_3_3']) / m.sqrt(2) -
-                      (s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']) / m.sqrt(2)],
-                     [(s['HMIX_102'] * s['TE_3_3']) / m.sqrt(2) -
-                      (s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']) / m.sqrt(2),
-                      -(s['GAUGE_1']**2 * s['HMIX_102']**2) / 4. +
-                      (s['GAUGE_1']**2 * s['HMIX_103']**2) / 4. + s['MSE2_3_3']
-                      + (s['HMIX_102']**2 * s['YE_3_3']**2) / 2.]])
+def stau_masssq_and_mixing(s):
+    from math import sqrt, atan
+    L = ((s['GAUGE_1']**2 * s['HMIX_102']**2) / 8. -
+         (s['GAUGE_2']**2 * s['HMIX_102']**2) / 8. -
+         (s['GAUGE_1']**2 * s['HMIX_103']**2) / 8. +
+         (s['GAUGE_2']**2 * s['HMIX_103']**2) / 8. + s['MSL2_3_3'] +
+         (s['HMIX_102']**2 * s['YE_3_3']**2) / 2.)
+    R = (-(s['GAUGE_1']**2 * s['HMIX_102']**2) / 4. +
+         (s['GAUGE_1']**2 * s['HMIX_103']**2) / 4. + s['MSE2_3_3'] +
+         (s['HMIX_102']**2 * s['YE_3_3']**2) / 2.)
+    eps = ((s['HMIX_102'] * s['TE_3_3']) / sqrt(2) -
+           (s['HMIX_1'] * s['HMIX_103'] * s['YE_3_3']) / sqrt(2))
+    m1sq = 1 / 2. * (L + R) + 1 / 2. * sqrt((L - R)**2 + 4 * eps**2)
+    m2sq = 1 / 2. * (L + R) - 1 / 2. * sqrt((L - R)**2 + 4 * eps**2)
+    phi = atan(2 * eps / (L - R)) / 2
+    return (m1sq, m2sq), phi
 
 
 def resum_delta_b(s):
@@ -580,31 +582,42 @@ def resum_delta_tau(s):
     """
     Performs a resummation of the tau Yukawa coupling. 
     Returns false if the required stau masses are negative.
-    Formula from hep-ph/9402253.
+    Formula from hep-ph/0106027.
     """
-    from math import log, pi
+    from math import log, pi, sin, cos
     import numpy as np
 
     def Ii(a, b, c):
         if abs(c) < 1e-10:
             return log(a**2 / b**2) / (a**2 - b**2)
+        if abs(b) < 1e-10:
+            return -(log(c**2 / a**2) / (a**2 - c**2))
+        if abs(a) < 1e-10:
+            return log(b**2 / c**2) / (b**2 - c**2)
+        if abs(b - c) < 1e-10:
+            return (-a**2 + c**2 + a**2 * log(a**2 / c**2)) / (a**2 - c**2)**2
         else:
             return (a**2 * b**2 * log(a**2 / b**2) + b**2 * c**2 * log(
                 b**2 / c**2) + c**2 * a**2 * log(c**2 / a**2)) / (
                     (a**2 - b**2) * (b**2 - c**2) * (a**2 - c**2))
 
-    mst2 = stau_masssq(s)
+    mst2, mix = stau_masssq_and_mixing(s)
     if np.min(mst2) < 0:
         return False
     mst = np.sqrt(mst2)
-
-    corrfac = 1
-    # take care of limits where the staus are degenerate
-    if abs(s['HMIX_1']) > 1e-3 or abs(s['TE_3_3']) > 1e-3:
-        # alpha_1 = g_1^2/4pi
-        corrfac += s['GAUGE_1']**2 / (
-            4 * pi)**2 * s['MSOFT_1'] * s['HMIX_1'] * s['MINPAR_3'] * Ii(
-                mst[0], mst[1], s['MSOFT_1'])
+    ctau = cos(mix)
+    stau = sin(mix)
+    msnutau = (cos(2 * s['HMIX_10']) * (s['GAUGE_1']**2 + s['GAUGE_2']**2) *
+               s['HMIX_3']**2) / 8. + s['MSL2_3_3']
+    corrfac = 1 + s['HMIX_1'] * s['MINPAR_3'] / (4 * pi)**2 * (
+        -s['GAUGE_2']**2 * s['MSOFT_2'] *
+        (Ii(msnutau, s['MSOFT_2'], s['HMIX_1']) + 1 / 2. *
+         (ctau**2 * Ii(mst[0], s['MSOFT_2'], s['HMIX_1']) +
+          stau**2 * Ii(mst[1], s['MSOFT_2'], s['HMIX_1']))) +
+        s['GAUGE_1']**2 * s['MSOFT_1'] *
+        (Ii(mst[0], mst[1], s['MSOFT_1']) +
+         (ctau**2 / 2 - stau**2) * Ii(mst[0], s['MSOFT_1'], s['HMIX_1']) +
+         (ctau**2 / 2 - stau**2) * Ii(mst[1], s['MSOFT_1'], s['HMIX_1'])))
     return s['YE_3_3'] / corrfac
 
 
@@ -646,7 +659,7 @@ def categorize(df, kind, tol=1e-3):
             'label': r"$H$ vevs",
             'c': '#9e9e9e'
         }
-    ],[
+    ], [
         h & t & np.invert(b | l | v | stable), {
             "label": r"$H,\tilde{t}$ vevs",
             'c': '#fdd835'
