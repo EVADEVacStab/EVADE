@@ -1,11 +1,6 @@
 #include "ConfigReader.hpp"
-#include "EVADE/BouncePolicies/Quartic.hpp"
+#include "EVADE/EVADE.hpp"
 #include "EVADE/Models/NMSSM.hpp"
-#include "EVADE/OptimizationPolicices/Unoptimized.hpp"
-#include "EVADE/ScalingPolicies/Generic.hpp"
-#include "EVADE/SolverPolicies/Hom4ps2.hpp"
-#include "EVADE/StationarityConditions.hpp"
-#include "EVADE/TunnelingCalculator.hpp"
 #include "ParameterReader.hpp"
 #include "ProgressBar.hpp"
 #include "StabilityOutput.hpp"
@@ -19,8 +14,6 @@ int main(int argc, char *argv[]) try {
   using Model = Models::NMSSM;
   using StatConds =
       StationarityConditions<Model, Scaling::Generic, Solver::Hom4ps2>;
-  using TunnelCalc =
-      TunnelingCalculator<Model, Optimization::Unoptimized, Bounce::Quartic>;
 
   if ((argc != 2) || (static_cast<std::string>("-h").compare(argv[1]) == 0) ||
       (static_cast<std::string>("--help").compare(argv[1]) == 0)) {
@@ -45,7 +38,7 @@ int main(int argc, char *argv[]) try {
 
   auto writer = StabilityOutput(output, outType, Model::FieldNames());
 
-  auto statconds = StatConds(Solver::Hom4ps2(hom4ps2Path));
+  auto statConds = StatConds(Solver::Hom4ps2(hom4ps2Path));
 
   std::vector<double> pars;
   std::string pointID;
@@ -64,17 +57,12 @@ int main(int argc, char *argv[]) try {
   ProgressBar pBar(reader.NPoints());
   while (reader.GetPoint(pointID, pars)) {
     ++pBar;
-    std::vector<FieldspacePoint> result;
-    for (const auto &fieldSet : fieldSets) {
-      auto tempRes = statconds.SolveForFields(pars, fieldSet);
-      result.insert(result.end(), tempRes.begin(), tempRes.end());
-    }
-    std::sort(result.begin(), result.end());
-    result.erase(std::unique(result.begin(), result.end()), result.end());
-    auto tunnel = TunnelCalc(pars);
-    for (auto &x : result) {
-      tunnel.CalculateBounce(x);
-    }
+    // ----------------------------------------------------------------------
+    // these two lines do the actual work, everything else just iterates over
+    // parameter points and handles options
+    auto result = CalculateTunneling<Model>(
+        SolveForFieldSets(statConds, pars, fieldSets), pars);
+    // ----------------------------------------------------------------------
     writer.Write(pointID, result);
   }
 }

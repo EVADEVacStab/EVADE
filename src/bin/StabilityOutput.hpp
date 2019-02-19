@@ -7,8 +7,11 @@
 #include <vector>
 
 namespace EVADE {
-class FieldspacePoint;
-}
+namespace Fieldspace {
+class TunnellingDir;
+class Point;
+} // namespace Fieldspace
+} // namespace EVADE
 
 /**
  * Specifies the type of output.
@@ -45,24 +48,25 @@ public:
                   const std::vector<std::string> &fieldnames);
 
   /**
-   * Writes the interesting FieldspacePoints from the results.
+   * Writes the interesting Tunnelling Directions from the results.
    * @param pointID the ID to relate this output to the input
-   * @param results the vector of FieldspacePoints with calculated bounces
+   * @param results the vector of TunnellingDir with calculated bounces
    */
   void Write(const std::string &pointID,
-             const std::vector<EVADE::FieldspacePoint> &results);
+             const std::vector<EVADE::Fieldspace::TunnellingDir> &results);
 
 private:
   std::ofstream file_;
   OutputType type_;
 
   void HeaderStability(const std::vector<std::string> &fieldnames);
-  void WriteStability(const std::string &pointID,
-                      const std::vector<EVADE::FieldspacePoint> &results);
+  void
+  WriteStability(const std::string &pointID,
+                 const std::vector<EVADE::Fieldspace::TunnellingDir> &results);
 
   void HeaderVevs(const std::vector<std::string> &fieldnames);
   void WriteVevs(const std::string &pointID,
-                 const std::vector<EVADE::FieldspacePoint> &results);
+                 const std::vector<EVADE::Fieldspace::TunnellingDir> &results);
 };
 
 /** @relates StabilityOutput
@@ -71,27 +75,16 @@ private:
  * @param  points the points to look in
  * @return        reference to the deepest among the points
  */
-const EVADE::FieldspacePoint &
-GetDeepest(const std::vector<EVADE::FieldspacePoint> &points);
+const EVADE::Fieldspace::TunnellingDir &
+GetDeepest(const std::vector<EVADE::Fieldspace::TunnellingDir> &points);
 
 /** @relates StabilityOutput
  * Find the FieldspacePoint with the fastest tunneling.
  * @param  points the points to look in
  * @return        reference to the fastest among the points
  */
-const EVADE::FieldspacePoint &
-GetFastest(const std::vector<EVADE::FieldspacePoint> &points);
-
-/** @relates StabilityOutput
- * Find the FieldspacePoint with the deepest potential. The tunneling calculator
- * sets the bounce of the initial vacuum to -2. which is used here. If the
- * initial vacuum is not in the points a static reference to the trivial all
- * zero vacuum is returned.
- * @param  points the points to look in
- * @return        reference to the initial vacuum
- */
-const EVADE::FieldspacePoint &
-GetInitial(const std::vector<EVADE::FieldspacePoint> &points);
+const EVADE::Fieldspace::TunnellingDir &
+GetFastest(const std::vector<EVADE::Fieldspace::TunnellingDir> &points);
 
 /**
  * Counts the number of points, the number of deeper points and the number of
@@ -100,4 +93,4 @@ GetInitial(const std::vector<EVADE::FieldspacePoint> &points);
  * @return        {# of points, # of deeper points, # of degenerate points}
  */
 std::vector<size_t>
-CountStatistics(const std::vector<EVADE::FieldspacePoint> &points);
+CountStatistics(const std::vector<EVADE::Fieldspace::TunnellingDir> &points);

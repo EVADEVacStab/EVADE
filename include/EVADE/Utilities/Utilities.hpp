@@ -1,13 +1,11 @@
 #pragma once
-/** @file */
+
 #include <complex>
-#include <vector>
-#include <cstddef>
 #include <string>
+#include <vector>
 
 namespace EVADE {
 namespace Utilities {
-
 
 /**
  * Checks whether a complex number is real up to numerical uncertainties.
@@ -15,7 +13,7 @@ namespace Utilities {
  * @param  x a complex number
  * @return   whether \f$\Re(x) \gg \Im(x)\f$
  */
-bool IsReal(const std::complex<double> & x);
+bool IsReal(const std::complex<double> &x);
 
 /**
  * Checks if the given vector is real.
@@ -30,6 +28,8 @@ bool IsRealVector(const std::vector<std::complex<double>> &vec);
  * @return     real part vector
  */
 std::vector<double> RealPart(const std::vector<std::complex<double>> &vec);
+
+double Norm(const std::vector<double> &vec);
 
 /**
  * Normalizes a vector to 1.
@@ -53,5 +53,33 @@ size_t FindStringLocationIn(const std::string &target,
  * @param path input path
  */
 std::string RemoveDoubleSlashes(std::string path);
+
+/**
+ * Looks for the target strings in the source vector and returns a list of
+ * indices they can be found at.
+ * @param  targets the target strings to look for
+ * @param  source  the vector of strings the returned indices refer to
+ * @return         the indices i such that source[i] is in target
+ */
+std::vector<size_t>
+PositionsOfElementsIn(const std::vector<std::string> &targets,
+                      const std::vector<std::string> &source);
+
+std::vector<double> NormalizedDirection(const std::vector<double> &from,
+                                        const std::vector<double> &to);
+
+double Distance(const std::vector<double> &from, const std::vector<double> &to);
+
+/**
+ * Reinsert previously dropped fields which are zero.
+ * @param reducedFields the non-zero Fields
+ * @param nonZeroFields the indices of the non-zero fields in the original
+ * fieldspace
+ * @param nFields       the dimensionality of the original fieldspace
+ */
+std::vector<double> &
+ReinsertZeroFields(std::vector<double> &reducedFields,
+                   const std::vector<size_t> &nonZeroFields, size_t nFields);
+
 } // namespace Utilities
 } // namespace EVADE

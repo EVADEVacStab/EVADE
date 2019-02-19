@@ -1,7 +1,7 @@
 #include "EVADE/SolverPolicies/Hom4ps2.hpp"
 
 #include "EVADE/Utilities/Polynomial.hpp"
-#include "EVADE/Utilities/SolverUtils.hpp"
+#include "EVADE/Utilities/Utilities.hpp"
 #include "EVADE/config.h"
 
 #include <complex>

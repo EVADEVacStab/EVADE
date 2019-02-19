@@ -1,37 +1,40 @@
 #include "EVADE/BouncePolicies/Quartic.hpp"
-#include "EVADE/FieldspacePoint.hpp"
+#include "EVADE/Fieldspace/Point.hpp"
+#include "EVADE/Fieldspace/TunnellingDir.hpp"
 #include "EVADE/Models/Dummy.hpp"
 #include "EVADE/Models/MSSM.hpp"
 #include "EVADE/OptimizationPolicices/Unoptimized.hpp"
-#include "EVADE/TunnelingCalculator.hpp"
+#include "EVADE/TunnellingCalculator.hpp"
 #include "catch.hpp"
 
 using namespace EVADE;
 
 TEST_CASE("Calculate tunneling for Dummy", "[unit][tunneling]") {
-  TunnelingCalculator<Models::Dummy, Optimization::Unoptimized, Bounce::Quartic>
+  TunnellingCalculator<Models::Dummy, Optimization::Unoptimized,
+                       Bounce::Quartic>
       test({});
 
-  std::vector<FieldspacePoint> testpoints{
-      FieldspacePoint(
+  std::vector<Fieldspace::Point> testpoints{
+      Fieldspace::Point(
           Models::Dummy::InitialVacuum({}),
           Models::Dummy::V({}, Models::Dummy::InitialVacuum({}))), // initial
-      FieldspacePoint({1., 0.}, -1000),                            // degenerate
-      FieldspacePoint({100., 2.}, -10000), // deeper and valid
-      FieldspacePoint({-100., 2.}, 100)    // not deeper
+      Fieldspace::Point({1., 0.}, -1000),                          // degenerate
+      Fieldspace::Point({100., 2.}, -10000), // deeper and valid
+      Fieldspace::Point({-100., 2.}, 100)    // not deeper
   };
 
+  std::vector<Fieldspace::TunnellingDir> result;
   for (auto &x : testpoints) {
-    test.CalculateBounce(x);
+    result.emplace_back(test.CalculateBounce(x));
   }
   INFO(Models::Dummy::V({}, Models::Dummy::InitialVacuum({})));
 
-  REQUIRE(testpoints[0].GetBounce() ==
+  REQUIRE(result[0].B() ==
           CatchApprox(static_cast<double>(BounceCode::initial)));
-  REQUIRE(testpoints[1].GetBounce() ==
+  REQUIRE(result[1].B() ==
           CatchApprox(static_cast<double>(BounceCode::initDegenerate)));
-  REQUIRE(testpoints[2].GetBounce() == CatchApprox(990.884));
-  REQUIRE(testpoints[3].GetBounce() ==
+  REQUIRE(result[2].B() == CatchApprox(990.884));
+  REQUIRE(result[3].B() ==
           CatchApprox(static_cast<double>(BounceCode::notDeeper)));
 }
 
@@ -58,18 +61,18 @@ TEST_CASE("Calculate tunneling MSSM", "[unit][tunneling][MSSM]") {
       1349.148564788819,   // TD_3_3
       0.,                  // TE_3_3
   };
-  TunnelingCalculator<Models::MSSM, Optimization::Unoptimized, Bounce::Quartic>
+  TunnellingCalculator<Models::MSSM, Optimization::Unoptimized, Bounce::Quartic>
       test(testpars);
-  FieldspacePoint testpoint1({36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
-                              25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
-                             -1.03793e+16);
-  FieldspacePoint testpoint2({36873.5,  0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                              -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
-                             -1.03793e+16);
+  Fieldspace::Point testpoint1({36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
+                               -1.03793e+16);
+  Fieldspace::Point testpoint2({36873.5,  0, 41169.1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                -25374.8, 0, 25962.2, 0, 0, 0, 0, 0, 0, 0},
+                               -1.03793e+16);
 
-  test.CalculateBounce(testpoint1);
-  test.CalculateBounce(testpoint2);
+  auto res1 = test.CalculateBounce(testpoint1);
+  auto res2 = test.CalculateBounce(testpoint2);
 
-  REQUIRE(testpoint1.GetBounce() == CatchApprox(3291.9397));
-  REQUIRE(testpoint2.GetBounce() == CatchApprox(3291.9397));
+  REQUIRE(res1.B() == CatchApprox(3291.9397));
+  REQUIRE(res2.B() == CatchApprox(3291.9397));
 }

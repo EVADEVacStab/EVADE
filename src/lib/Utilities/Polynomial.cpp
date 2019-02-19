@@ -165,3 +165,15 @@ size_t EVADE::Utilities::Polynomial::VarCount() const noexcept {
     return data_.cbegin()->first.size();
   }
 }
+
+EVADE::Utilities::Polynomial EVADE::Utilities::UnitSphere(size_t d) {
+  Polynomial unitSphere;
+
+  for (size_t i = 0; i != d; ++i) {
+    Polynomial::key_type term(d, 0);
+    term[i] = 2;
+    unitSphere[term] = 1;
+  }
+  unitSphere[Utilities::Polynomial::key_type(d, 0)] = -1;
+  return unitSphere;
+}

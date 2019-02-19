@@ -1,5 +1,7 @@
 #include "EVADE/Models/Dummy.hpp"
 
+#include <cmath>
+
 const std::vector<std::string> &EVADE::Models::Dummy::FieldNames() {
   static const std::vector<std::string> fieldNames{"x0", "x1"};
   return fieldNames;
@@ -11,6 +13,16 @@ EVADE::Models::Dummy::VPoly(const std::vector<double> &) {
   pot[{2, 0}] = 2;
   pot[{1, 1}] = -4;
   pot[{0, 3}] = -2;
+  return pot;
+}
+
+EVADE::Utilities::Polynomial
+EVADE::Models::Dummy::VPoly4(const std::vector<double> &) {
+  Utilities::Polynomial pot;
+  pot[{2, 2}] = 2;
+  pot[{1, 3}] = 1;
+  pot[{3, 1}] = -1;
+  pot[{0, 4}] = -3;
   return pot;
 }
 
