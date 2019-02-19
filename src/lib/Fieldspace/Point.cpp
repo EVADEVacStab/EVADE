@@ -9,8 +9,8 @@ namespace EVADE {
 namespace Fieldspace {
 using Utilities::Approx;
 
-Point::Point(const std::vector<double> &fields, double V)
-    : fields_{fields}, V_{V} {}
+Point::Point(std::vector<double> fields, double V)
+    : fields_{std::move(fields)}, V_{V} {}
 
 bool Point::Degenerate(const Point &comp) const {
   return Approx(V_).Rel(rtolV).Abs(atolV) == comp.V_;

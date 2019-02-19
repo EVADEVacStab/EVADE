@@ -19,9 +19,7 @@ std::vector<double> Direction::Dir() const { return dir_; }
 double Direction::Distance() const { return distance_; }
 
 bool operator==(const Direction &a, const Direction &b) {
-  return (a.distance_ ==
-          Utilities::Approx(b.distance_).Rel(a.rtolDist).Abs(a.atolDist)) &&
-         (a.origin_ == b.origin_) && (a.target_ == b.target_);
+  return (a.target_ == b.target_) && (a.origin_ == b.origin_);
 }
 
 bool operator<(const Direction &a, const Direction &b) {

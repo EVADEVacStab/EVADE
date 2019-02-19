@@ -92,7 +92,7 @@ DivergenceForNonZero(const Polynomial &poly,
 /** @relates Polynomial
  * Create a Polynomial describing a unit sphere in d dimensions.
  * 
- * $\sum_{i}^{d} x_i^2 - 1$
+ * \f$\sum_{i}^{d} x_i^2 - 1\f$
  * 
  * @param d dimensionality
  * @return Polynomial unit sphere polynomial

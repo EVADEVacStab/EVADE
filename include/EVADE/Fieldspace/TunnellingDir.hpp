@@ -21,38 +21,74 @@ enum class BounceCode {
 namespace Fieldspace {
 
 namespace IO {
+//! Include the bounce if it is a EVADE::BounceCode
 enum class PrintInvalidBounces { yes, no };
-}
+} // namespace IO
 
+//! A Direction that includes a bounce value.
 class TunnellingDir : public Direction {
 public:
-  static constexpr double atolB = 0.1;
-  static constexpr double rtolB = 1e-3;
-
+  /**
+   * @brief Construct a new Tunnelling Dir object
+   * @param B valid (positive) value for the Bounce
+   * @param dir the direction
+   */
   TunnellingDir(double B, Direction dir);
+
+  /**
+   * @brief Construct a new Tunnelling Dir object
+   * @param B invalid BounceCode
+   * @param dir the direction
+   */
   TunnellingDir(BounceCode B, Direction dir);
 
+  /**
+   * @brief Get the bounce.
+   * @return double
+   */
   double B() const;
 
+  //! Absolute tolerance for bounce comparison.
+  static constexpr double atolB = 0.1;
+  //! Relative tolerance for bounce comparison.
+  static constexpr double rtolB = 1e-3;
+
+  /**
+   * @brief Checks if two TunnellingDir are approximately equal.
+   * Checks that the bounce agrees within TunnellingDir:atolB and
+   * TunnellingDir::rtolB and that the directions are approximately equal.
+   * @param a first TunnellingDir
+   * @param b second TunnellingDir
+   * @return equal?
+   */
   friend bool operator==(const TunnellingDir &a, const TunnellingDir &b);
+
+  /**
+   * @brief  Checks if a is smaller and not approximately equal to b.
+   * Sorts first by bounce and second by the Direction
+   * @param a first TunnellingDir
+   * @param b second TunnellingDir
+   * @return a<b?
+   */
   friend bool operator<(const TunnellingDir &a, const TunnellingDir &b);
 
   /**
    * Converts a TunnellingDir into a string.
    * Includes the origin (optional) and target point.
-   * @param  printOrigin       Include the origin point.
-   * @param  printLabels        If true, formats the output with labels and
+   * @param invalidB       Include the bounce even if it is a EVADE::BounceCode.
+   * @param  origin        Include the origin point.
+   * @param  labels        Formats the output with labels and
    * braces around the field vector, else, simply outputs the values.
    * @param  precision          The floating point precision to use (matches
    * Point::rTolV).
    * @param  separator          The separator betweent the individual values.
    * @return                    A string representation of the FieldspacePoint.
    */
-  std::string ToString(IO::PrintInvalidBounces invalidB = IO::PrintInvalidBounces::yes,
-                       IO::PrintOrigin origin = IO::PrintOrigin::no,
-                       IO::PrintLabels labels = IO::PrintLabels::yes,
-                       int precision = 7,
-                       const std::string &separator = ", ") const;
+  std::string
+  ToString(IO::PrintInvalidBounces invalidB = IO::PrintInvalidBounces::yes,
+           IO::PrintOrigin origin = IO::PrintOrigin::no,
+           IO::PrintLabels labels = IO::PrintLabels::yes, int precision = 7,
+           const std::string &separator = ", ") const;
 
 private:
   double B_;
