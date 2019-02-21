@@ -53,6 +53,9 @@ slhapars = {v0 -> SLHA::HMIX[3], beta -> SLHA::HMIX[10],
    lam -> SLHA::NMSSMRUN[1], kap -> SLHA::NMSSMRUN[2],
    Alam -> SLHA::NMSSMRUN[3], Akap -> SLHA::NMSSMRUN[4],
    mueff -> SLHA::NMSSMRUN[5]};
+ewvacuum = {vhur0 -> Sin[beta]*v0 + vhur0,
+   vhdr0 -> Cos[beta]*v0 + vhdr0, vhsr0 -> norm*mueff/lam + vhsr0} /. slhapars;
+symFixing = {vhui0 -> 0, vhurp -> 0, vhuip -> 0, vhdim -> 0};
 V = ComplexExpand[
    V0 /. slhapars /. {Hup -> hup/norm, Hdm -> hdm/norm,
       Hu0 -> hu0/norm, Hd0 -> hd0/norm, S -> s/norm, bl -> bl/norm,
@@ -63,19 +66,21 @@ V = ComplexExpand[
      tl -> vulr3 + I vuli3, tr -> vurr3 + I vuri3,
      bl -> vdlr3 + I vdli3, br -> vdrr3 + I vdri3,
      ll -> velr3 + I veli3, lr -> verr3 + I veri3,
-     vl -> vvlr3 + I vvli3}];
-
-ewvacuum = {vhur0 -> Sin[beta]*v0 + vhur0,
-   vhdr0 -> Cos[beta]*v0 + vhdr0, vhsr0 -> norm*mueff/lam} /.
-  slhapars;
-fields = {vhur0, vhui0, vhdr0, vhdi0, vhsr0, vhsi0, vhurp, vhuip,
-  vhdrm, vhdim, vulr3, vuli3, vurr3, vuri3, vdlr3, vdli3, vdrr3,
+     vl -> vvlr3 + I vvli3}/.symFixing];
+fields = {vhur0, vhdr0, vhdi0, vhsr0, vhsi0, vhdrm,
+  vulr3, vuli3, vurr3, vuri3, vdlr3, vdli3, vdrr3,
   vdri3, velr3, veli3, verr3, veri3, vvlr3, vvli3};
+ewminconds = 
+ Simplify[Solve[# == 0 & /@ 
+     DeleteCases[
+      Simplify[D[V, {fields, 1}] /. ewvacuum /. (# -> 0 & /@ fields)],
+       0], {SLHA::MSOFT[22], SLHA::MSOFT[21], 
+     SLHA::NMSSMRUN[10]}][[1]]]
+V = Expand[V/.ewminconds]
 parameters = {SLHA::GAUGE[1], SLHA::GAUGE[2], SLHA::GAUGE[3],
   SLHA::NMSSMRUN[1], SLHA::NMSSMRUN[2], SLHA::NMSSMRUN[3],
-  SLHA::NMSSMRUN[4], SLHA::NMSSMRUN[5], SLHA::NMSSMRUN[10], SLHA::HMIX[3],
+  SLHA::NMSSMRUN[4], SLHA::NMSSMRUN[5], SLHA::HMIX[3],
   SLHA::HMIX[10], SLHA::YU[3, 3], SLHA::YD[3, 3], SLHA::YE[3, 3],
-  SLHA::MSOFT[21], SLHA::MSOFT[22],
   SLHA::MSQ2[3, 3], SLHA::MSU2[3, 3], SLHA::MSD2[3, 3],
   SLHA::MSL2[3, 3], SLHA::MSE2[3, 3], SLHA::TU[3, 3], SLHA::TD[3, 3],
    SLHA::TE[3, 3]};
