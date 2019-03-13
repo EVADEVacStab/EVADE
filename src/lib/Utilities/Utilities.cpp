@@ -10,7 +10,7 @@ namespace EVADE {
 namespace Utilities {
 
 bool IsReal(const std::complex<double> &x) {
-  constexpr double absTol = 1e-7; // adjusted to what HOM4PS2 considers real
+  constexpr double absTol = 2e-7; // adjusted to what HOM4PS2 considers real
   return (Approx(x.imag()).Abs(absTol) == 0) ||
          (Approx(x.real()) != 0 &&
           Approx(x.imag() / x.real()).Abs(absTol) == 0);

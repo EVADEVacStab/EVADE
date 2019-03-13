@@ -36,6 +36,9 @@ std::vector<std::vector<double>> EVADE::Solver::Hom4ps2::Call(
   } catch (Hom4ps2Blowup &) {
     Run();
     return ReadResult(varnames, OnBlowup::ignore);
+  } catch (Hom4ps2ReadError &) {
+    Run();
+    return ReadResult(varnames);
   }
 }
 
@@ -128,7 +131,7 @@ EVADE::Solver::Hom4ps2::ReadResult(const std::vector<std::string> &varnames,
       n_read++;
     }
     ifile.close();
-    if (n_read != n_roots || result.size() != n_r_roots) {
+    if (n_read != n_roots || result.size() < n_r_roots) {
       throw(Hom4ps2ReadError(folder_, n_read, result.size()));
     }
   } else {
