@@ -11,16 +11,16 @@
  *
  * void RunEVADE(const std::vector<std::vector<double>> &fieldSets,
  *               const std::vector<std::vector<double>> &parameterPoints) {
- *    using Model = EVADE::Models::YourModel;
- *    StationarityConditions<Model> statConds;
- *    // now loop over the parameter points
- *    for(const auto &parameters : parameterPoints) {
- *      auto result = SolveForFieldSets(statConds, parameters,
- *                                      fieldSets);
- *      CalculateTunneling<Model>(result, parameters);
- *      if( CheckStability(result[0]))
- *        std::cout<<result[0];
- *    }
+ *   using Model = EVADE::Models::YourModel;
+ *   // initialize StationarityConditions object only once as this is slow
+ *   auto statConds = EVADE::StationarityConditions<Model>{};
+ *   // now loop over the parameter points
+ *   for (const auto &parameters : parameterPoints) {
+ *     const auto tunnelDirs = EVADE::CalculateTunnelling<Model>(
+ *         EVADE::SolveForFieldSets(statConds, parameters, fieldSets), parameters);
+ *     if (EVADE::CheckStability(tunnelDirs[0]))
+ *       std::cout << tunnelDirs[0];
+ *   }
  * }
  * ```
  * The user only has to supply the fieldSets and the parameterPoints.
@@ -43,7 +43,7 @@
 namespace EVADE {
 
 /**
- * Function to solve stationarity conditions form multiple field sets.
+ * Function to solve stationarity conditions for multiple field sets.
  * @tparam Model     EVADE model to use. Deduced from the statConds argument.
  * @param statConds  StationarityConditions instance.
  * Default constructed works fine. Note that construction of this is costly and
@@ -54,8 +54,7 @@ namespace EVADE {
  */
 template <class S>
 std::vector<Fieldspace::Point>
-SolveForFieldSets(S &statConds,
-                  const std::vector<double> &parameters,
+SolveForFieldSets(S &statConds, const std::vector<double> &parameters,
                   const std::vector<std::vector<std::string>> &fieldSets) {
   std::vector<Fieldspace::Point> statpoints;
   for (const auto &fieldSet : fieldSets) {
@@ -72,14 +71,14 @@ SolveForFieldSets(S &statConds,
  * Function to calculate the bounce actions for the given stationary points.
  * @tparam Model     EVADE model to use. Has to be specified on call.
  * @param stationaryPoints  FieldspacePoint instances to consider.
- * The calculated bounce action is added and they are sorted from least to most
- * stable.
  * @param parameters        model parameters
+ * @returns                 a sorted vector of the tunnelling directions
+ * connecting the initial vacuum of the model to each of the stationaryPoints
  */
 template <class Model>
 std::vector<Fieldspace::TunnellingDir>
-CalculateTunneling(std::vector<Fieldspace::Point> stationaryPoints,
-                   const std::vector<double> &parameters) {
+CalculateTunnelling(std::vector<Fieldspace::Point> stationaryPoints,
+                    const std::vector<double> &parameters) {
   TunnellingCalculator<Model> tunnel{parameters};
   std::vector<Fieldspace::TunnellingDir> result;
   for (auto &x : stationaryPoints) {
@@ -97,21 +96,20 @@ CalculateTunneling(std::vector<Fieldspace::Point> stationaryPoints,
  * approximations int he boucne calculation.
  */
 enum class StabilityConstraint {
-  strict = 440,  //!< Unstable if B < 430, conservative constraint
-  generous = 390 //!< Unstable if B < 380, only exclude if certainly unstable
+  strict = 440,  //!< conservative constraint
+  generous = 390 //!< only exclude if certainly unstable
 };
 
 /**
  * Check the stability of tunneling to the given point in fieldspace. Treats all
  * BounceCode values as stable.
- * @param targetPoint the point in fieldspace to tunnel to
+ * @param direction   the point in fieldspace to tunnel to
  * @param constraint  the bound to use to judge the stability
  */
 inline bool
-CheckStability(const Fieldspace::TunnellingDir &target,
+CheckStability(const Fieldspace::TunnellingDir &direction,
                StabilityConstraint constraint = StabilityConstraint::generous) {
-  return target.B() < 0 ||
-         target.B() > static_cast<double>(constraint);
+  return direction.B() < 0 || direction.B() > static_cast<double>(constraint);
 }
 
 } // namespace EVADE

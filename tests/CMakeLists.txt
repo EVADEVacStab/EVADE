@@ -24,3 +24,6 @@ endif()
 set_target_properties(tests PROPERTIES RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_BINARY_DIR}")
 include(ParseAndAddCatchTests)
 ParseAndAddCatchTests(tests)
+
+add_executable(CompilationTests CompilationTests.cpp)
+target_link_libraries(CompilationTests EVADE EVADEModels)

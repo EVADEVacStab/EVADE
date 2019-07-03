@@ -61,7 +61,7 @@ int main(int argc, char *argv[]) try {
     // ----------------------------------------------------------------------
     // these two lines do the actual work, everything else just iterates over
     // parameter points and handles options
-    auto result = CalculateTunneling<Model>(
+    auto result = CalculateTunnelling<Model>(
         SolveForFieldSets(statConds, pars, fieldSets), pars);
     // ----------------------------------------------------------------------
     writer.Write(pointID, result);
