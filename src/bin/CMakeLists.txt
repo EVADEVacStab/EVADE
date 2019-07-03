@@ -12,3 +12,6 @@ target_link_libraries(EVADE_MSSM_B ${PROJECT_NAME} EVADEModels ConfigXX)
 
 add_executable(EVADE_NMSSM ParameterReader.cpp StabilityOutput.cpp ConfigReader.cpp EVADE_NMSSM.cpp)
 target_link_libraries(EVADE_NMSSM ${PROJECT_NAME} EVADEModels ConfigXX)
+
+add_executable(EVADE_TRSM ParameterReader.cpp StabilityOutput.cpp ConfigReader.cpp EVADE_TRSM.cpp)
+target_link_libraries(EVADE_TRSM ${PROJECT_NAME} EVADEModels ConfigXX)
