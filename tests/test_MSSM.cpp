@@ -44,7 +44,6 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
 
   auto statpoints = statconds.SolveForFields(
       testpars, {"vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3"});
-  size_t nsol = statpoints.size();
 
   TunnellingCalculator<Models::MSSM, Optimization::Unoptimized, Bounce::Quartic>
       test(testpars);
@@ -99,7 +98,6 @@ TEST_CASE("MSSM full testpoints",
   while (reader.GetPoint(pointID, testpars)) {
     auto statpoints = statconds.SolveForFields(
         testpars, {"vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3"});
-    size_t nsol = statpoints.size();
     {
       INFO("EW vacuum + trivial vacuum have to exist");
       REQUIRE(statpoints.size() >= 2);

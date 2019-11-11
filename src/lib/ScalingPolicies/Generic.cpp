@@ -1,13 +1,12 @@
 #include "EVADE/ScalingPolicies/Generic.hpp"
 
 #include "EVADE/Utilities/Polynomial.hpp"
-
 #include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <cstddef>
-#include <eigen3/Eigen/Core>
-#include <eigen3/Eigen/QR>
+#include <Eigen/Core>
+#include <Eigen/QR>
 #include <stdexcept>
 #include <string>
 #include <utility>

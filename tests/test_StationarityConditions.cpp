@@ -41,7 +41,6 @@ TEST_CASE("Dummy generic scaling", "[unit][statconds][hom4ps2][gscaling]") {
       statconds;
 
   auto result = statconds.SolveForFields({}, {"x0", "x1"});
-  size_t nsol = result.size();
 
   SECTION("checking contained fieldspace points") {
     REQUIRE(result.size() == 2);
