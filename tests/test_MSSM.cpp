@@ -15,7 +15,6 @@
 
 using namespace EVADE;
 
-#ifdef HOM4PS2_EXECUTABLE
 TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
   StationarityConditions<Models::MSSM, Scaling::Generic, Solver::Hom4ps2>
       statconds;
@@ -78,9 +77,7 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
   REQUIRE(result[0] == Fieldspace::TunnellingDir(249.155, d1));
   REQUIRE(result[12] == Fieldspace::TunnellingDir(3291.94, d2));
 }
-#endif
 
-#ifdef HOM4PS2_EXECUTABLE
 TEST_CASE("MSSM full testpoints",
           "[functional][mssm][hom4ps2][gscaling][reader][writer]") {
   ParameterReader reader(TESTDIR + std::string("/testdata_names.in"),
@@ -128,4 +125,3 @@ TEST_CASE("MSSM full testpoints",
     }
   }
 }
-#endif

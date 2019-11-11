@@ -1,9 +1,8 @@
 #include "EVADE/Models/MSSM.hpp"
 #include "EVADE/config.h"
 #include "catch.hpp"
-
-#ifdef SLHALIB_FOUND
 #include "CSLHA.h"
+
 TEST_CASE("read and use test slha", "[unit][slhalib]") {
   std::complex<double> slhadata[nslhadata];
   std::string file(TESTDIR);
@@ -37,4 +36,3 @@ TEST_CASE("read and use test slha", "[unit][slhalib]") {
   REQUIRE(pars[18]==Td_Tf(3,3));
   REQUIRE(pars[19]==Te_Tf(3,3));
 }
-#endif

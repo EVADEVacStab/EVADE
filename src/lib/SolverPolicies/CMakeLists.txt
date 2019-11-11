@@ -1,5 +1,0 @@
-set(Solver_SOURCES "Hom4ps2.cpp")
-if(BERTINI_FOUND)
-	list(APPEND Solver_SOURCES Bertini.cpp)
-endif(BERTINI_FOUND)
-add_library(SolverPolicies OBJECT ${Solver_SOURCES})

@@ -24,7 +24,7 @@ binaries in the `bin` and the libraries in the `lib` subdirectory.
 
 EVADE **requires** the homotopy solver [HOM4PS2]. If it is not already installed
 (and its location specifies by the HOM4PS2_EXECUTABLE cmake variable) it will be
-automatically downloaded to the `tools` folder.
+automatically downloaded.
 
 An _optional_ alternative homotopy solver is [Bertini]. If it is installed the
 executable will be automatically discovered by cmake and the corresponding code
@@ -34,9 +34,8 @@ specify a non-standard location.
 The EVADE binaries **require** the Config++ library. This can be installed
 through the package manager on most linux distributions.
 
-To generate documentation EVADE uses Doxygen. If this _optional_ dependency is
-available you can use the `make doc` target to generate html documentation in
-the `doc` folder. This is the same as the documentation available [online][doc].
+To generate documentation, EVADE uses Doxygen. If this _optional_ dependency is
+available you can use the `make doc` target to generate html documentation. This is the same as the documentation available [online][doc].
 
 Some models (currently only the MSSM) support getting their model parameters
 from a [SLHALib] data array. To use this _optional_ interface the SLHALib header
@@ -53,18 +52,24 @@ The provided executables accept configuration files as input and read parameters
 from tabular files. As an example
 
 ```bash
-/bin/EVADE_MSSM example.cfg
+./EVADE_MSSM example.cfg
 ```
 
 Runs EVADE in the MSSM using default settings and a set of example parameter
-points.
+points and saves the results to `testout.tsv`.
 
 #### Linking
 
-To link external code to the library you need to link the `lib/libEVADE` and
-`lib/libEVADEModels` libraries and include the corresponding headers. A good
-place to start is the `EVADE/EVADE.hpp` header file which includes the
-recommended set of headers and provides convenience functions.
+To link external code to the library you need to link the `lib/libEVADE` library and include the corresponding headers. When using cmake a simple
+```
+find_package(EVADE)
+#...
+target_link_libraries(yourTarget PRIVATE EVADE:EVADE)
+```
+should do the job.
+
+A good place to start using EVADE is the `EVADE/EVADE.hpp` header file which
+includes the recommended set of headers and provides convenience functions.
 
 ### Adding Models
 

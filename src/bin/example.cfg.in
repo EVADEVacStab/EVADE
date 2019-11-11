@@ -1,15 +1,8 @@
 EVADE:
 {
-	input = "../tests/testdata_names.in"
-	output = "test.out"
+	input = "@TESTDIR@/testdata_names.in"
+	output = "testout.tsv"
 	outputType = "stability"
-	SolverPolicies:
-	{
-		Hom4ps2:
-		{
-			path = "../tools/HOM4PS2"
-		}
-	}
 	StationarityConditions:
 	{
 		fieldSets = (
