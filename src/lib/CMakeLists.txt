@@ -11,6 +11,7 @@ add_library(
   Models/N2HDM.cpp
   Models/NMSSM.cpp
   Models/TRSM.cpp
+  Models/MuNuSSM.cpp
   ScalingPolicies/Generic.cpp
   SolverPolicies/Bertini.cpp
   SolverPolicies/Hom4ps2.cpp

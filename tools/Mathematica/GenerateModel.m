@@ -226,5 +226,4 @@ generateModel[name_String, V_, fields_List, parameters_List, ewvacuum_List,Optio
 		stream = OpenWrite[file];
     WriteString[stream, modelHeader[name,slhalib->slhalibHere]];
 		Close[file];
-    SetFileDate[FileNameJoin[{ParentDirectory[ParentDirectory[NotebookDirectory[]]],"src","lib", "Models", "CMakeLists.txt"}]];
 		]
