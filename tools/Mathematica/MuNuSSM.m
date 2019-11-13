@@ -43,12 +43,65 @@ parnamerules = {mLsq[i_,j_] :> ToExpression["mLsq"<>ToString[i]<>ToString[j]],
                 Tv[i_] :> ToExpression["Tv"<>ToString[i]]}
 symFixing = {vhui0 -> 0};
 
-V = ComplexExpand[
+softmassrules = {mHdsq -> ((g1^2*((-1 + tbeta^2)*v0^2 - 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) + 
+    (g2^2*((-1 + tbeta^2)*v0^2 - 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) + 
+    4*((-2*Sqrt[1 + tbeta^2]*(mLHdsq1*vvlr1EW + mLHdsq2*vvlr2EW + mLHdsq3*vvlr3EW))/Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2] + 
+      Sqrt[2]*tbeta*Tlam*vvrr1EW + kap*lam*tbeta*vvrr1EW^2 + lam^2*((tbeta^2*(-v0^2 + vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2))/
+         (1 + tbeta^2) - vvrr1EW^2) + (lam*(vvrr1EW^2 + tbeta^2*(v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2 + vvrr1EW^2))*
+        (vvlr1EW*yv1 + vvlr2EW*yv2 + vvlr3EW*yv3))/(Sqrt[1 + tbeta^2]*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2])))/8, 
+ mHusq -> ((g1^2*(-((-1 + tbeta^2)*v0^2) + 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) + 
+    (g2^2*(-((-1 + tbeta^2)*v0^2) + 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) + (4*kap*lam*vvrr1EW^2)/tbeta + 
+    (4*lam^2*(-v0^2 + vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2 - (1 + tbeta^2)*vvrr1EW^2))/(1 + tbeta^2) + 
+    (8*lam*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*(vvlr1EW*yv1 + vvlr2EW*yv2 + vvlr3EW*yv3))/Sqrt[1 + tbeta^2] - 
+    (4*(-(Sqrt[2]*Tlam*vvrr1EW) + (Sqrt[2]*Sqrt[1 + tbeta^2]*Tv1*vvlr1EW*vvrr1EW)/Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2] + 
+       (Sqrt[2]*Sqrt[1 + tbeta^2]*Tv2*vvlr2EW*vvrr1EW)/Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2] + 
+       (Sqrt[2]*Sqrt[1 + tbeta^2]*Tv3*vvlr3EW*vvrr1EW)/Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2] + 
+       (kap*Sqrt[1 + tbeta^2]*vvlr1EW*vvrr1EW^2*yv1)/Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2] + tbeta*vvlr1EW^2*yv1^2 + 
+       tbeta*vvrr1EW^2*yv1^2 + (kap*Sqrt[1 + tbeta^2]*vvlr2EW*vvrr1EW^2*yv2)/Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2] + 
+       2*tbeta*vvlr1EW*vvlr2EW*yv1*yv2 + tbeta*vvlr2EW^2*yv2^2 + tbeta*vvrr1EW^2*yv2^2 + (kap*Sqrt[1 + tbeta^2]*vvlr3EW*vvrr1EW^2*yv3)/
+        Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2] + 2*tbeta*vvlr1EW*vvlr3EW*yv1*yv3 + 2*tbeta*vvlr2EW*vvlr3EW*yv2*yv3 + 
+       tbeta*vvlr3EW^2*yv3^2 + tbeta*vvrr1EW^2*yv3^2))/tbeta)/8, 
+ mLsq11 -> ((g1^2*((-1 + tbeta^2)*v0^2 - 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) + 
+    (g2^2*((-1 + tbeta^2)*v0^2 - 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) - 
+    (4*kap*tbeta*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*vvrr1EW^2*yv1)/(Sqrt[1 + tbeta^2]*vvlr1EW) - 
+    (4*(2*mLsq12*vvlr2EW + 2*mLsq13*vvlr3EW + (lam*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*
+         (tbeta^2*vvlr3EW^2 - (1 + tbeta^2)*vvrr1EW^2)*yv1)/(1 + tbeta^2)^(3/2) + 
+       (Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*(2*mLHdsq1*(1 + tbeta^2) + tbeta*(Sqrt[2]*(1 + tbeta^2)*Tv1*vvrr1EW + 
+            lam*tbeta*(-v0^2 + vvlr1EW^2 + vvlr2EW^2)*yv1)))/(1 + tbeta^2)^(3/2) + 
+       ((vvrr1EW^2 + tbeta^2*(v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2 + vvrr1EW^2))*yv1*(vvlr1EW*yv1 + vvlr2EW*yv2 + vvlr3EW*yv3))/
+        (1 + tbeta^2)))/vvlr1EW)/8, 
+ mLsq22 -> ((g1^2*((-1 + tbeta^2)*v0^2 - 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) + 
+    (g2^2*((-1 + tbeta^2)*v0^2 - 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) - 
+    (4*kap*tbeta*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*vvrr1EW^2*yv2)/(Sqrt[1 + tbeta^2]*vvlr2EW) - 
+    (4*(2*mLsq12*vvlr1EW + 2*mLsq23*vvlr3EW + (lam*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*
+         (tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2) - (1 + tbeta^2)*vvrr1EW^2)*yv2)/(1 + tbeta^2)^(3/2) + 
+       (Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*(2*mLHdsq2*(1 + tbeta^2) + tbeta*(Sqrt[2]*(1 + tbeta^2)*Tv2*vvrr1EW - 
+            lam*tbeta*v0^2*yv2)))/(1 + tbeta^2)^(3/2) + ((vvrr1EW^2 + tbeta^2*(v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2 + vvrr1EW^2))*
+         yv2*(vvlr1EW*yv1 + vvlr2EW*yv2 + vvlr3EW*yv3))/(1 + tbeta^2)))/vvlr2EW)/8, 
+ mLsq33 -> ((g1^2*((-1 + tbeta^2)*v0^2 - 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) + 
+    (g2^2*((-1 + tbeta^2)*v0^2 - 2*tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2)))/(1 + tbeta^2) - 
+    (4*kap*tbeta*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*vvrr1EW^2*yv3)/(Sqrt[1 + tbeta^2]*vvlr3EW) - 
+    (4*(2*mLsq13*vvlr1EW + 2*mLsq23*vvlr2EW + (lam*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*
+         (tbeta^2*(vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2) - (1 + tbeta^2)*vvrr1EW^2)*yv3)/(1 + tbeta^2)^(3/2) + 
+       ((vvrr1EW^2 + tbeta^2*(v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2 + vvrr1EW^2))*yv3*(vvlr1EW*yv1 + vvlr2EW*yv2 + vvlr3EW*yv3))/
+        (1 + tbeta^2) + (Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*(2*mLHdsq3*(1 + tbeta^2) + 
+          tbeta*(Sqrt[2]*(1 + tbeta^2)*Tv3*vvrr1EW - lam*tbeta*v0^2*yv3)))/(1 + tbeta^2)^(3/2)))/vvlr3EW)/8, 
+ mvsq -> -(Sqrt[2]*tbeta*Sqrt[1 + tbeta^2]*(Tv1*vvlr1EW + Tv2*vvlr2EW + Tv3*vvlr3EW)*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2] + 
+     Sqrt[2]*tbeta*Tlam*(-v0^2 + vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2) + Sqrt[2]*(1 + tbeta^2)*Tkap*vvrr1EW^2 + 
+     2*kap^2*(1 + tbeta^2)*vvrr1EW^3 - 2*kap*tbeta*vvrr1EW*(lam*(v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2) - 
+       Sqrt[1 + tbeta^2]*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*(vvlr1EW*yv1 + vvlr2EW*yv2 + vvlr3EW*yv3)) + 
+     vvrr1EW*(lam^2*(v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2) - 2*lam*Sqrt[1 + tbeta^2]*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2]*
+        (vvlr1EW*yv1 + vvlr2EW*yv2 + vvlr3EW*yv3) + (vvlr1EW*yv1 + vvlr2EW*yv2 + vvlr3EW*yv3)^2) - 
+     tbeta^2*vvrr1EW*(lam^2*(-v0^2 + vvlr1EW^2 + vvlr2EW^2 + vvlr3EW^2) + vvlr2EW^2*yv1^2 + vvlr3EW^2*yv1^2 - 
+       2*vvlr1EW*vvlr2EW*yv1*yv2 + vvlr1EW^2*yv2^2 + vvlr3EW^2*yv2^2 - 2*vvlr3EW*(vvlr1EW*yv1 + vvlr2EW*yv2)*yv3 + 
+       (vvlr1EW^2 + vvlr2EW^2)*yv3^2 - v0^2*(yv1^2 + yv2^2 + yv3^2)))/(2*(1 + tbeta^2)*vvrr1EW)}
+
+V = Expand[ComplexExpand[
    V0 /. {Hu0 -> hu0/norm, Hd0 -> hd0/norm, 
       vl[a_] :> nul[a]/norm, vr -> nur/norm} /. {hu0 -> 
       vhur0 + I vhui0, hd0 -> vhdr0 + I vhdi0, 
       nul[1] -> vvlr1 + I vvli1, nul[2] -> vvlr2 + I vvli2, nul[3] -> vvlr3 + I vvli3, 
-      nur -> vvrr1 + I vvri1} /. parnamerules /. symFixing];
+      nur -> vvrr1 + I vvri1} /. parnamerules /. symFixing]/.softmassrules];
 
 ewvacuum = {
   vhur0 -> Sin[ArcTan[tbeta]]*Sqrt[v0^2 - vvlr1EW^2 - vvlr2EW^2 - vvlr3EW^2] + vhur0, 
@@ -62,9 +115,8 @@ fields = {vhur0, vhdr0, vhdi0,
           vvrr1, vvri1};
 
 parameters = {yv1, yv2, yv3, lam, kap,
-              g1, g2, mHusq, mHdsq, 
-              mLsq11, mLsq12, mLsq13, mLsq22, mLsq23, mLsq33,
-              mvsq, 
+              g1, g2,
+              mLsq12, mLsq13, mLsq23,
               mLHdsq1, mLHdsq2, mLHdsq3,
               Tv1, Tv2, Tv3,
               Tlam, Tkap,
