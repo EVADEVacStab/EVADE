@@ -39,10 +39,33 @@ if(NOT HOM4PS2_EXECUTABLE)
   endif()
 endif()
 
+if(NOT BERTINI_EXECUTABLE)
+  FetchContent_Declare(
+    BERTINI
+    URL https://bertini.nd.edu/BertiniLinux64_v1.6.tar.gz
+    URL_MD5 4f3813e0a89a90b366fa70c799be2542)
+  FetchContent_GetProperties(BERTINI)
+  if(NOT bertini_POPULATED)
+    message(STATUS "Getting Bertini...")
+    FetchContent_Populate(BERTINI)
+    find_program(
+      BERTINI_EXECUTABLE hom4ps2
+      HINTS ${bertini_SOURCE_DIR}
+      DOC "path to hom4ps2")
+    message(STATUS "Testing Bertini...")
+    execute_process(
+      COMMAND ${BERTINI_EXECUTABLE} examples/zero_dim/basic_example/input
+      RESULT_VARIABLE BERTINI_RESULT
+      WORKING_DIRECTORY "${bertini_SOURCE_DIR}")
+    if(NOT HOM4PS2_RESULT EQUAL 0)
+      message(SEND_ERROR "Bertini not working")
+    endif()
+  endif()
+endif()
+
 find_package(Config++ REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(Doxygen)
-find_package(Bertini)
 find_package(SLHALib)
 
 # --------------------------- configuration variables -------------------------
