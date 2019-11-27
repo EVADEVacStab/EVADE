@@ -1,7 +1,7 @@
 #include "EVADE/SolverPolicies/Bertini.hpp"
 
 #include "EVADE/Utilities/Polynomial.hpp"
-
+#include "EVADE/config.h"
 #include <algorithm>
 #include <complex>
 #include <fstream>
@@ -58,10 +58,10 @@ int EVADE::Solver::Bertini::Run() {
   std::string command;
   command += "cd " + folder_.Path() + "; ";
   if (nThreads_ <= 1) {
-    command += "bertini >/dev/null";
+    command += std::string(BERTINI_EXECUTABLE) + " >/dev/null";
   } else {
-    command +=
-        "mpirun -np " + std::to_string(nThreads_) + " bertini >/dev/null";
+    command += "mpirun -np " + std::to_string(nThreads_) + " " +
+               std::string(BERTINI_EXECUTABLE) + " >/dev/null";
   }
   return std::system(command.c_str());
 }

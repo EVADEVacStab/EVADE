@@ -17,10 +17,8 @@ add_executable(
   test_SolverHom4ps2.cpp
   test_StationarityConditions.cpp
   test_TunnelingCalculator.cpp
-  test_Utilities.cpp)
-if(BERTINI_FOUND)
-  target_sources(tests PRIVATE test_SolverBertini.cpp)
-endif(BERTINI_FOUND)
+  test_Utilities.cpp
+  test_SolverBertini.cpp)
 if(SLHALib_FOUND)
   target_sources(tests PRIVATE test_SLHALib.cpp)
 endif(SLHALib_FOUND)
@@ -35,10 +33,6 @@ set(PARSE_CATCH_TESTS_ADD_TO_CONFIGURE_DEPENDS ON)
 set(PARSE_CATCH_TESTS_ADD_TARGET_IN_TEST_NAME OFF)
 include(ParseAndAddCatchTests)
 parseandaddcatchtests(tests)
-
-if(NOT BERTINI_FOUND)
-
-endif(NOT BERTINI_FOUND)
 
 add_executable(CompilationTests CompilationTests.cpp)
 target_link_libraries(CompilationTests EVADE)
