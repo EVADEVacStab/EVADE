@@ -49,15 +49,15 @@ if(NOT BERTINI_EXECUTABLE)
     message(STATUS "Getting Bertini...")
     FetchContent_Populate(BERTINI)
     find_program(
-      BERTINI_EXECUTABLE hom4ps2
+      BERTINI_EXECUTABLE bertini
       HINTS ${bertini_SOURCE_DIR}
-      DOC "path to hom4ps2")
+      DOC "path to bertini")
     message(STATUS "Testing Bertini...")
     execute_process(
       COMMAND ${BERTINI_EXECUTABLE} examples/zero_dim/basic_example/input
       RESULT_VARIABLE BERTINI_RESULT
       WORKING_DIRECTORY "${bertini_SOURCE_DIR}")
-    if(NOT HOM4PS2_RESULT EQUAL 0)
+    if(NOT BERTINI_RESULT EQUAL 0)
       message(SEND_ERROR "Bertini not working")
     endif()
   endif()
