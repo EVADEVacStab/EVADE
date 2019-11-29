@@ -73,7 +73,6 @@ void EVADE::Solver::Bertini::WriteInput(
   ofile.open(folder_.Path() + std::string("input"));
   ofile << "CONFIG" << std::endl;
   ofile << "MPTYPE: 0;" << std::endl;
-  ofile << "FINALTOL: 1e-5" << std::endl;
   ofile << "END;" << std::endl;
   ofile << "INPUT" << std::endl;
   // write variables
