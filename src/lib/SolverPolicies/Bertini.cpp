@@ -22,10 +22,11 @@ std::vector<std::vector<double>> EVADE::Solver::Bertini::Call(
     const std::vector<std::string> &varnames) {
   WriteInput(equations, varnames);
   int status = Run();
-  if (status != 0) {
+  if (status != 0)
+    status = Run(); // retry once
+  if (status != 0)
     throw(std::runtime_error("Bertini returned non-zero exit status: " +
                              std::to_string(status)));
-  }
   return ReadResult(varnames);
 }
 

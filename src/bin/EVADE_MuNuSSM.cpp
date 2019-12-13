@@ -58,13 +58,18 @@ int main(int argc, char *argv[]) try {
   ProgressBar pBar(reader.NPoints());
   while (reader.GetPoint(pointID, pars)) {
     ++pBar;
-    // ----------------------------------------------------------------------
-    // these two lines do the actual work, everything else just iterates over
-    // parameter points and handles options
-    auto result = CalculateTunnelling<Model>(
-        SolveForFieldSets(statConds, pars, fieldSets), pars);
-    // ----------------------------------------------------------------------
-    writer.Write(pointID, result);
+    try {
+      // ----------------------------------------------------------------------
+      // these two lines do the actual work, everything else just iterates over
+      // parameter points and handles options
+      auto result = CalculateTunnelling<Model>(
+          SolveForFieldSets(statConds, pars, fieldSets), pars);
+      // ----------------------------------------------------------------------
+      writer.Write(pointID, result);
+    } catch (std::exception &ex) {
+      std::cout << "Exception for point " << pointID
+                << ", skipping: " << ex.what() << std::endl;
+    }
   }
 }
 
