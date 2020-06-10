@@ -1,15 +1,33 @@
-image: registry.gitlab.com/jonaswittbrodt/evade
+image: gcc:10
+before_script:
+  - apt-get update && apt-get install -y cmake doxygen graphviz libeigen3-dev libconfig++-dev
+
+build:
+  stage: build
+  script:
+    - mkdir build && cd build
+    - cmake ..
+    - make
+  artifacts:
+    paths:
+      - build
+
+test:
+  stage: test
+  script:
+    - cd build
+    - ctest --output-on-failure
 
 pages:
   stage: deploy
   script:
-  - mkdir build && cd build
-  - cmake -DCMAKE_BUILD_TYPE=RELEASE ..
-  - make doc
-  - cd .. && mv doc/html/ public/
-  - cp -r /usr/share/javascript/mathjax/ public/
+    - apt-get install -y libjs-mathjax
+    - cd build
+    - make doc
+    - mv html/ ../public/
+    - cp -r /usr/share/javascript/mathjax/ ../public/
   artifacts:
     paths:
-    - public
+      - public
   only:
-  - web
+    - master
