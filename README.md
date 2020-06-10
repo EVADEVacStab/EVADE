@@ -4,6 +4,14 @@ A c++-11 library to efficiently obtain constraints from vacuum stability in BSM
 models with many scalar fields. The documentation for the library is available
 at [jonaswittbrodt.gitlab.io/EVADE][doc].
 
+### References
+
+EVADE was developed by Jonas Wittbrodt in collaboration with Georg Weiglein and
+Wolfgang G. Hollik. If you use EVADE for a publication please always cite
+[1812.04644] and [1908.08554] and give reference to this website. [1812.04644]
+contains a detailed explanation of the method used by EVADE to judge the
+stability of the EW vacuum. 
+
 ### Usage
 
 #### Compilation
@@ -13,34 +21,30 @@ straight to using the code simply run
 
 ```bash
 mkdir build && cd build
-cmake -DCMAKE_BUILD_TYPE=RELEASE ..
+cmake ..
 make -j
 ```
 
-Setting the build type to `RELEASE` will turn on optimization and output the
-binaries in the `bin` and the libraries in the `lib` subdirectory.
+The example binaries are output to the `bin` and the libraries to the `lib`
+subdirectory.
 
 #### Dependencies
 
-EVADE **requires** the homotopy solver [HOM4PS2]. If it is not already installed
-(and its location specifies by the HOM4PS2_EXECUTABLE cmake variable) it will be
-automatically downloaded.
+EVADE can use two different homptopy solvers: [HOM4PS2] and [Bertini]. Both of
+these are downloaded and tested automatically by cmake. Since neither one
+currently works reliably on Mac, EVADE can only be used on Linux.
 
-An _optional_ alternative homotopy solver is [Bertini]. If it is installed the
-executable will be automatically discovered by cmake and the corresponding code
-will be compiled. The BERTINI_EXECUTABLE cmake variable can be used to manually
-specify a non-standard location.
-
-The EVADE binaries **require** the Config++ library. This can be installed
-through the package manager on most linux distributions.
+The EVADE example binaries **require** the Config++ library. This can be
+installed through the package manager on most linux distributions.
 
 To generate documentation, EVADE uses Doxygen. If this _optional_ dependency is
-available you can use the `make doc` target to generate html documentation. This is the same as the documentation available [online][doc].
+available you can use the `make doc` target to generate html documentation. This
+is the same as the documentation available [online][doc].
 
 Some models (currently only the MSSM) support getting their model parameters
-from a [SLHALib] data array. To use this _optional_ interface the SLHALib header
-`SLHADefs.h` needs to be available during compilation of EVADE. See e.g.
-EVADE::Models::MSSM::ParametersFromSLHA.
+from an [SLHALib] data array. To use this _optional_ interface the SLHALib
+header `SLHADefs.h` needs to be in your include path during compilation of EVADE
+(and you of course have to link SLHAlib in your program).
 
 #### Testing
 
@@ -60,7 +64,8 @@ points and saves the results to `testout.tsv`.
 
 #### Linking
 
-To link external code to the library you need to link the `lib/libEVADE` library and include the corresponding headers. When using cmake a simple
+To link an external code to the library you need to link the `lib/libEVADE`
+library and include the corresponding headers. When using cmake a simple
 ```
 find_package(EVADE)
 #...
@@ -88,10 +93,9 @@ field names are required.
 
 <!-- Links -->
 
+[1812.04644]: https://arxiv.org/abs/1812.04644
+[1908.08554]: https://arxiv.org/abs/1908.08554
 [hom4ps2]: http://www.math.nsysu.edu.tw/~leetsung/works/HOM4PS_soft_files/HOM4PS_Linux.htm
-
 [bertini]: https://bertini.nd.edu/
-
 [slhalib]: http://www.feynarts.de/slha/
-
 [doc]: https://jonaswittbrodt.gitlab.io/EVADE
