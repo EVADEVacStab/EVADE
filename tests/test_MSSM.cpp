@@ -1,6 +1,5 @@
 #include "EVADE/BouncePolicies/Quartic.hpp"
 #include "EVADE/Models/MSSM.hpp"
-#include "EVADE/OptimizationPolicices/Unoptimized.hpp"
 #include "EVADE/ScalingPolicies/Generic.hpp"
 #include "EVADE/SolverPolicies/Hom4ps2.hpp"
 #include "EVADE/StationarityConditions.hpp"
@@ -44,8 +43,7 @@ TEST_CASE("MSSM full calculation", "[functional][mssm][hom4ps2][gscaling]") {
   auto statpoints = statconds.SolveForFields(
       testpars, {"vhur0", "vhdr0", "vulr3", "vurr3", "vdlr3", "vdrr3"});
 
-  TunnellingCalculator<Models::MSSM, Optimization::Unoptimized, Bounce::Quartic>
-      test(testpars);
+  TunnellingCalculator<Models::MSSM, Bounce::Quartic> test(testpars);
 
   std::vector<Fieldspace::TunnellingDir> result;
   for (auto &x : statpoints) {
@@ -99,9 +97,7 @@ TEST_CASE("MSSM full testpoints",
       INFO("EW vacuum + trivial vacuum have to exist");
       REQUIRE(statpoints.size() >= 2);
     }
-    TunnellingCalculator<Models::MSSM, Optimization::Unoptimized,
-                         Bounce::Quartic>
-        test(testpars);
+    TunnellingCalculator<Models::MSSM, Bounce::Quartic> test(testpars);
     std::vector<Fieldspace::TunnellingDir> result;
 
     {

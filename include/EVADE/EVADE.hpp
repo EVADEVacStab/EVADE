@@ -17,9 +17,9 @@
  *   // now loop over the parameter points
  *   for (const auto &parameters : parameterPoints) {
  *     const auto tunnelDirs = EVADE::CalculateTunnelling<Model>(
- *         EVADE::SolveForFieldSets(statConds, parameters, fieldSets), parameters);
- *     if (EVADE::CheckStability(tunnelDirs[0]))
- *       std::cout << tunnelDirs[0];
+ *         EVADE::SolveForFieldSets(statConds, parameters, fieldSets),
+ * parameters); if (EVADE::CheckStability(tunnelDirs[0])) std::cout <<
+ * tunnelDirs[0];
  *   }
  * }
  * ```
@@ -32,7 +32,6 @@
 #include "EVADE/BouncePolicies/Quartic.hpp"
 #include "EVADE/Fieldspace/Point.hpp"
 #include "EVADE/Fieldspace/TunnellingDir.hpp"
-#include "EVADE/OptimizationPolicices/Unoptimized.hpp"
 #include "EVADE/ScalingPolicies/Generic.hpp"
 #include "EVADE/SolverPolicies/Hom4ps2.hpp"
 #include "EVADE/StationarityConditions.hpp"

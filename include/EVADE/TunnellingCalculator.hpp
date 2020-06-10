@@ -8,9 +8,6 @@
 
 namespace EVADE {
 
-namespace Optimization {
-class Unoptimized;
-}
 namespace Bounce {
 template <class> class Quartic;
 }
@@ -22,9 +19,8 @@ template <class> class Quartic;
  * @tparam OptimizationPolicy The optimizations to perform on the direction of
  * the bounce.
  */
-template <class Model, class OptimizationPolicy = Optimization::Unoptimized,
-          template <class> class BouncePolicy = Bounce::Quartic>
-class TunnellingCalculator : public OptimizationPolicy {
+template <class Model, template <class> class BouncePolicy = Bounce::Quartic>
+class TunnellingCalculator {
   BouncePolicy<Model> bounce_;
   Fieldspace::Point initialVac_;
 
@@ -35,18 +31,17 @@ public:
    * @param modelParams the model parameters
    */
   TunnellingCalculator(const std::vector<double> modelParams)
-      : OptimizationPolicy{}, bounce_{modelParams},
+      : bounce_{modelParams},
         initialVac_{Model::InitialVacuum(modelParams),
                     Model::V(modelParams, Model::InitialVacuum(modelParams))} {}
 
   /**
-   * Calculates the bounce according to BouncePolicy and OptimizationPolicy.
-   * Calls OptimizationPolicy::Run with the direction from the initial vacuuum
-   * to the target point and the BouncePolicy object as arguments.
-   * If the argument is the initial vacuum its bounce value is instead set to
-   * BounceCode::initial. If the target point is degenerate with the
-   * initial point it is set to BounceCode::initDegenerate. If it is not deeper
-   * it is set to BounceCode::notDeeper.
+   * Calculates the bounce according to BouncePolicy. Calculates the bounce
+   * action from the initial vacuuum to the target point. If the argument is the
+   * initial vacuum its bounce value is instead set to BounceCode::initial. If
+   * the target point is degenerate with the initial point it is set to
+   * BounceCode::initDegenerate. If it is not deeper it is set to
+   * BounceCode::notDeeper.
    * @param  toPoint the target point
    * @return         the optimized bounce action
    */
@@ -58,10 +53,9 @@ public:
     if (dir.Target().Degenerate(dir.Origin()))
       return TunnellingDir{BounceCode::initDegenerate, std::move(dir)};
     if (dir.Target().V() < dir.Origin().V()) {
-      double B = OptimizationPolicy::Run(dir.Dir(), bounce_);
+      double B = bounce_(dir.Dir());
       return TunnellingDir{B, std::move(dir)};
     }
-    // if(dir.Target().V() > dir.Origin().V())
     return TunnellingDir{BounceCode::notDeeper, std::move(dir)};
   }
 };

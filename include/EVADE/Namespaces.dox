@@ -22,10 +22,6 @@
  * A Model has to behave as documented for the Dummy model. The code for the
  * models is compiled in the
  *
- * @namespace EVADE::Optimization
- * Contains the methods for tunneling optimization.
- * Not currently implemented.
- *
  * @namespace EVADE::Scaling
  * Contains methods to precondition the system of stationarity
  * conditions. A scaling policy has to behave as the Unscaled example documents.

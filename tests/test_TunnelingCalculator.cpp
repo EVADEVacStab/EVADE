@@ -3,16 +3,13 @@
 #include "EVADE/Fieldspace/TunnellingDir.hpp"
 #include "EVADE/Models/Dummy.hpp"
 #include "EVADE/Models/MSSM.hpp"
-#include "EVADE/OptimizationPolicices/Unoptimized.hpp"
 #include "EVADE/TunnellingCalculator.hpp"
 #include "catch.hpp"
 
 using namespace EVADE;
 
 TEST_CASE("Calculate tunneling for Dummy", "[unit][tunneling]") {
-  TunnellingCalculator<Models::Dummy, Optimization::Unoptimized,
-                       Bounce::Quartic>
-      test({});
+  TunnellingCalculator<Models::Dummy, Bounce::Quartic> test({});
 
   std::vector<Fieldspace::Point> testpoints{
       Fieldspace::Point(
@@ -61,8 +58,7 @@ TEST_CASE("Calculate tunneling MSSM", "[unit][tunneling][MSSM]") {
       1349.148564788819,   // TD_3_3
       0.,                  // TE_3_3
   };
-  TunnellingCalculator<Models::MSSM, Optimization::Unoptimized, Bounce::Quartic>
-      test(testpars);
+  TunnellingCalculator<Models::MSSM, Bounce::Quartic> test(testpars);
   Fieldspace::Point testpoint1({36873.5, 0, 41169.1,  0, 0, 0, 0, 0, 0, 0, 0, 0,
                                 25374.8, 0, -25962.2, 0, 0, 0, 0, 0, 0, 0},
                                -1.03793e+16);
