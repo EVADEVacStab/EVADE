@@ -8,7 +8,7 @@ at [jonaswittbrodt.gitlab.io/EVADE][doc].
 
 EVADE was developed by Jonas Wittbrodt in collaboration with Georg Weiglein and
 Wolfgang G. Hollik. If you use EVADE for a publication please always cite
-[1812.04644] and [1908.08554] and give reference to this website. [1812.04644]
+[1812.04644] and [1905.10234] and give reference to this website. [1812.04644]
 contains a detailed explanation of the method used by EVADE to judge the
 stability of the EW vacuum. 
 
@@ -94,7 +94,7 @@ field names are required.
 <!-- Links -->
 
 [1812.04644]: https://arxiv.org/abs/1812.04644
-[1908.08554]: https://arxiv.org/abs/1908.08554
+[1905.10234]: https://arxiv.org/abs/1905.10234
 [hom4ps2]: http://www.math.nsysu.edu.tw/~leetsung/works/HOM4PS_soft_files/HOM4PS_Linux.htm
 [bertini]: https://bertini.nd.edu/
 [slhalib]: http://www.feynarts.de/slha/
