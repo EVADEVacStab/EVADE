@@ -8,10 +8,10 @@ add_library(
   Models/CDN2HDM.cpp
   Models/Dummy.cpp
   Models/MSSM.cpp
+  Models/MuNuSSM.cpp
   Models/N2HDM.cpp
   Models/NMSSM.cpp
   Models/TRSM.cpp
-  Models/MuNuSSM.cpp
   ScalingPolicies/Generic.cpp
   SolverPolicies/Bertini.cpp
   SolverPolicies/Hom4ps2.cpp
@@ -22,9 +22,13 @@ add_library(
 target_include_directories(
   ${PROJECT_NAME}
   PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/../../include"
-  PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/../../include" SYSTEM
-  PRIVATE ${EIGEN3_INCLUDE_DIR})
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_11 PRIVATE cxx_std_17)
+  PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/../../include")
+target_include_directories(${PROJECT_NAME} SYSTEM PRIVATE ${EIGEN3_INCLUDE_DIR})
+
+target_compile_features(
+  ${PROJECT_NAME}
+  PUBLIC cxx_std_11
+  PRIVATE cxx_std_17)
 if(SLHALib_FOUND)
   target_include_directories(EVADE PRIVATE ${SLHALib_INCLUDE_DIR})
 endif(SLHALib_FOUND)

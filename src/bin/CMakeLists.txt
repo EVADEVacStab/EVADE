@@ -26,6 +26,10 @@ add_executable(EVADE_NMSSM ConfigReader.cpp EVADE_NMSSM.cpp ParameterReader.cpp
                            StabilityOutput.cpp)
 target_link_libraries(EVADE_NMSSM ${PROJECT_NAME} ConfigXX)
 
+add_executable(EVADE_NMSSM_noscaling ConfigReader.cpp EVADE_NMSSM_noscaling.cpp ParameterReader.cpp
+                           StabilityOutput.cpp)
+target_link_libraries(EVADE_NMSSM_noscaling ${PROJECT_NAME} ConfigXX)
+
 add_executable(EVADE_TRSM ConfigReader.cpp EVADE_TRSM.cpp ParameterReader.cpp
                           StabilityOutput.cpp)
 target_link_libraries(EVADE_TRSM ${PROJECT_NAME} ConfigXX)
