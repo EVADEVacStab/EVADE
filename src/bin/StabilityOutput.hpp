@@ -28,8 +28,10 @@ class Point;
  * lowest value of the potential.
  * @elem vevs     Outputs all considered stationary points one per line, where
  * only the index in the first column specifies the related parameter point.
+ * @elem full   Same as vevs but additionally outputs lam, A, m^2 and the type
+ * of each stationary point obtained by the eigenvalues of the hessian.
  */
-enum class OutputType { stability, vevs };
+enum class OutputType { stability, vevs, full };
 
 /**
  * Prints the results of the stability calculations to a file.
@@ -66,6 +68,9 @@ private:
 
   void HeaderVevs(const std::vector<std::string> &fieldnames);
   void WriteVevs(const std::string &pointID,
+                 const std::vector<EVADE::Fieldspace::TunnellingDir> &results);
+  void HeaderFull(const std::vector<std::string> &fieldnames);
+  void WriteFull(const std::string &pointID,
                  const std::vector<EVADE::Fieldspace::TunnellingDir> &results);
 };
 

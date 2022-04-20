@@ -6,12 +6,13 @@
 #include <complex>
 #include <string>
 #include <vector>
+#include <eigen3/Eigen/Dense>
 
 namespace EVADE {
 namespace Models {
 
 class MSSM {
-  //////////////////////// Static member functions ///////////////////////////
+//////////////////////// Static member functions ///////////////////////////
 public:
   static const std::vector<std::string> &FieldNames();
 
@@ -22,18 +23,19 @@ public:
   static Utilities::Polynomial VPoly4(const std::vector<double> &parameters);
 
   static double V(const std::vector<double> &parameters,
-                  const std::vector<double> &fields);
+	                const std::vector<double> &fields);
 
   static double V4(const std::vector<double> &parameters,
-                   const std::vector<double> &fields);
+	                 const std::vector<double> &fields);
 
-  static std::vector<double>
-  InitialVacuum(const std::vector<double> &parameters);
+  static std::vector<double> InitialVacuum(const std::vector<double> &parameters);
 
-  static std::vector<double>
-  ParametersFromSLHA(std::complex<double> slhadata[]);
+  static Eigen::Matrix<double,22,22> Vhess(const std::vector<double> &parameters,
+	                const std::vector<double> &fields);
 
-  ////////////////////// Non-Static member functions ////////////////////////
+  static std::vector<double> ParametersFromSLHA(std::complex<double> slhadata[]);
+
+////////////////////// Non-Static member functions ////////////////////////
 public:
   explicit MSSM(const std::vector<double> &parameters);
   explicit MSSM(std::vector<double> &&parameters);
@@ -45,7 +47,8 @@ public:
   double Lam(const std::vector<double> &direction) const;
 
 private:
-  std::vector<double> p_;
+	std::vector<double> p_;
+
 };
 } // namespace Models
 } // namespace EVADE

@@ -31,6 +31,11 @@ double EVADE::Models::Dummy::V(const std::vector<double> &,
   return -1000.;
 }
 
+Eigen::Matrix<double, 1, 1> EVADE::Models::Dummy::Vhess(const std::vector<double> &parameters,
+                const std::vector<double> &fields) {
+  return Eigen::Matrix<double, 1, 1>::Identity();
+}
+
 std::vector<double>
 EVADE::Models::Dummy::InitialVacuum(const std::vector<double> &) {
   return {1, 1};

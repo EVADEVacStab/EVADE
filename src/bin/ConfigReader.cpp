@@ -104,6 +104,8 @@ bool ConfigReader::GetOutputType(OutputType &type) const {
     type = OutputType::stability;
   } else if (buffer == "vevs") {
     type = OutputType::vevs;
+} else if (buffer == "full") {
+    type = OutputType::full;
   } else {
     std::cerr << "Invalid output type " << buffer << " requested." << std::endl;
     return false;

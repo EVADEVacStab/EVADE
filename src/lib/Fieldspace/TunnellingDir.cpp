@@ -12,6 +12,10 @@ TunnellingDir::TunnellingDir(double bounce, Direction direction)
 TunnellingDir::TunnellingDir(BounceCode bounce, Direction direction)
     : Direction{std::move(direction)}, B_{static_cast<double>(bounce)} {}
 
+TunnellingDir::TunnellingDir(double bounce, Direction direction,
+                            double lam, double A, double Msq)
+    : Direction{std::move(direction)}, B_{bounce}, lam_{lam}, A_{A}, Msq_{Msq} {}
+
 double TunnellingDir::B() const { return B_; }
 
 bool operator==(const TunnellingDir &a, const TunnellingDir &b) {
@@ -37,7 +41,9 @@ bool operator<(const TunnellingDir &a, const TunnellingDir &b) {
 
 std::string TunnellingDir::ToString(IO::PrintInvalidBounces invalidB,
                                     IO::PrintOrigin origin,
-                                    IO::PrintLabels labels, int precision,
+                                    IO::PrintLabels labels,
+                                    IO::PrintAllParameters allParams,
+                                    int precision,
                                     const std::string &separator) const {
   std::stringstream ss;
   ss.precision(precision);
@@ -46,7 +52,18 @@ std::string TunnellingDir::ToString(IO::PrintInvalidBounces invalidB,
       ss << "B: ";
     ss << B_ << separator;
   }
-  ss << Direction::ToString(origin, labels, precision, separator);
+  if (allParams == IO::PrintAllParameters::yes){
+    if (labels == IO::PrintLabels::yes)
+      ss << "Lam: ";
+    ss << lam_ << separator;
+    if (labels == IO::PrintLabels::yes)
+      ss << "A: ";
+    ss << A_ << separator;
+    if (labels == IO::PrintLabels::yes)
+      ss << "Msq: ";
+    ss << Msq_ << separator;
+  }
+  ss << Direction::ToString(origin, labels, allParams, precision, separator);
   return ss.str();
 }
 

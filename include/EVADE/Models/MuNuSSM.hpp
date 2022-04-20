@@ -5,6 +5,7 @@
 #include "EVADE/Utilities/Polynomial.hpp"
 #include <string>
 #include <vector>
+#include <eigen3/Eigen/Dense>
 
 namespace EVADE {
 namespace Models {
@@ -27,6 +28,9 @@ public:
 	                 const std::vector<double> &fields);
 
   static std::vector<double> InitialVacuum(const std::vector<double> &parameters);
+
+  static Eigen::Matrix<double,11,11> Vhess(const std::vector<double> &parameters,
+	                const std::vector<double> &fields);
 
 ////////////////////// Non-Static member functions ////////////////////////
 public:

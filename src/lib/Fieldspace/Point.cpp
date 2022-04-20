@@ -12,6 +12,9 @@ using Utilities::Approx;
 Point::Point(std::vector<double> fields, double V)
     : fields_{std::move(fields)}, V_{V} {}
 
+Point::Point(std::vector<double> fields, double V, HessCode hessEigen)
+    : fields_{std::move(fields)}, V_{V}, hessEigen_{hessEigen} {}
+
 bool Point::Degenerate(const Point &comp) const {
   return Approx(V_).Rel(rtolV).Abs(atolV) == comp.V_;
 }
@@ -55,11 +58,19 @@ bool operator<(const Point &a, const Point &b) {
 }
 
 std::string Fieldspace::Point::ToString(IO::PrintLabels printLabels,
+                                        IO::PrintAllParameters allParams,
                                         int precision,
                                         const std::string &separator) const {
   std::stringstream ss;
 
   ss.precision(precision);
+
+  if (allParams == IO::PrintAllParameters::yes) {
+      if (printLabels == IO::PrintLabels::yes) {
+        ss << "hessEigen: ";
+      }
+      ss << static_cast<int>(hessEigen_) << separator;
+  }
   if (printLabels == IO::PrintLabels::yes) {
     ss << "V: ";
   }

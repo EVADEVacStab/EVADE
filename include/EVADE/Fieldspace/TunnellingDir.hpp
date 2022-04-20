@@ -43,6 +43,16 @@ public:
   TunnellingDir(BounceCode B, Direction dir);
 
   /**
+   * @brief Construct a new Tunnelling Dir object
+   * @param B valid (positive) value for the Bounce
+   * @param dir the direction
+   * @param lam Only used for output
+   * @param A Only used for output
+   * @param Msq Only used for output
+   */
+  TunnellingDir(double B, Direction dir, double lam, double A, double Msq);
+
+  /**
    * @brief Get the bounce.
    * @return double
    */
@@ -79,6 +89,7 @@ public:
    * @param  origin        Include the origin point.
    * @param  labels        Formats the output with labels and
    * braces around the field vector, else, simply outputs the values.
+   * @param allParams           Whether to output additional parameters
    * @param  precision          The floating point precision to use (matches
    * Point::rTolV).
    * @param  separator          The separator betweent the individual values.
@@ -87,11 +98,16 @@ public:
   std::string
   ToString(IO::PrintInvalidBounces invalidB = IO::PrintInvalidBounces::yes,
            IO::PrintOrigin origin = IO::PrintOrigin::no,
-           IO::PrintLabels labels = IO::PrintLabels::yes, int precision = 7,
+           IO::PrintLabels labels = IO::PrintLabels::yes,
+           IO::PrintAllParameters allParams = IO::PrintAllParameters::no,
+           int precision = 7,
            const std::string &separator = ", ") const;
 
 private:
   double B_;
+  double lam_ = 0;
+  double A_ = 0;
+  double Msq_ = 0;
 };
 
 /** @relates TunnellingDir

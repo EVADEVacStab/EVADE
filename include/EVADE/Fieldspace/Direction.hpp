@@ -80,6 +80,7 @@ public:
    * @param  printOrigin       Include the origin point.
    * @param  printLabels        If true, formats the output with labels and
    * braces around the field vector, else, simply outputs the values.
+   * @param allParams           Whether to output additional parameters
    * @param  precision          The floating point precision to use (matches
    * Point::rTolV).
    * @param  separator          The separator betweent the individual values.
@@ -87,6 +88,7 @@ public:
    */
   std::string ToString(IO::PrintOrigin printOrigin = IO::PrintOrigin::no,
                        IO::PrintLabels printLabels = IO::PrintLabels::yes,
+                       IO::PrintAllParameters allParams = IO::PrintAllParameters::no,
                        int precision = 7,
                        const std::string &separator = ", ") const;
 

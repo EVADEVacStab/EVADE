@@ -3,8 +3,22 @@
 #include <complex>
 #include <string>
 #include <vector>
+#include <eigen3/Eigen/Dense>
 
 namespace EVADE {
+
+enum class HessCode {
+  uncalculated = -1, //!< Not calculated yet, should not appear in output
+  minimum = 0, //!< All eigenvalues of the Hesse-matrix are positive
+  positivSemi = 1, //!< positive semi definit
+  maximum = 2, //!< All eigenvalues are negativ
+  negativSemi = 3,  //!< negativ semi definit
+  saddlePoint = 4,  //!< There are positiv and negativ eigenvalues
+  complex = 5   //!< There are complex eigenvalues, this should not happen
+                //! since the Hesse-matrix should be symmetric and
+                //! real and imaginary part of the fields are treated separately
+};
+
 namespace Utilities {
 
 /**
@@ -80,6 +94,13 @@ double Distance(const std::vector<double> &from, const std::vector<double> &to);
 std::vector<double> &
 ReinsertZeroFields(std::vector<double> &reducedFields,
                    const std::vector<size_t> &nonZeroFields, size_t nFields);
+
+/**
+* Calculates the type of minimum by calculating the eigenvalues of a given matrix
+* @param  hesseMatrix  the hesse matrix for the point
+* @return   the HessCode describing the minimum type
+*/
+HessCode hessEigen(const Eigen::MatrixXd& hesseMatrix);
 
 } // namespace Utilities
 } // namespace EVADE

@@ -35,18 +35,18 @@ bool operator<(const Direction &a, const Direction &b) {
 }
 
 std::string Direction::ToString(IO::PrintOrigin origin, IO::PrintLabels labels,
+                                IO::PrintAllParameters allParams,
                                 int precision,
                                 const std::string &separator) const {
   std::stringstream ss;
-
   if (origin == IO::PrintOrigin::yes) {
     if (labels == IO::PrintLabels::yes)
       ss << "origin: ";
-    ss << origin_.ToString(labels, precision, separator) << separator;
+    ss << origin_.ToString(labels, allParams, precision, separator) << separator;
   }
   if (labels == IO::PrintLabels::yes)
     ss << "target: ";
-  ss << target_.ToString(labels, precision, separator);
+  ss << target_.ToString(labels, allParams, precision, separator);
   return ss.str();
 }
 } // namespace Fieldspace

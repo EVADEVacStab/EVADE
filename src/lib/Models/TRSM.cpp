@@ -112,3 +112,19 @@ pow(d[2],2)*p_[7]) +
 pow(d[1],2)*pow(d[2],2)*p_[8])/4.;
 }
 
+#define List(...) __VA_ARGS__
+Eigen::Matrix<double,3,3> EVADE::Models::TRSM::Vhess(const std::vector<double> &p, const std::vector<double> &v) {
+  assert(p.size()==ParameterNames().size());
+	Eigen::Matrix<double,3,3> hessMatrix;
+	hessMatrix << List(List((2*p[0] +
+6*p[3]*pow(v[0],2) +
+p[6]*pow(v[1],2) +
+p[7]*pow(v[2],2))/2.,p[6]*v[0]*v[1],p[7]*v[0]*v[2]),List(p[6]*v[0]*v[1],(2*p[1] +
+p[6]*pow(v[0],2) +
+6*p[4]*pow(v[1],2) +
+p[8]*pow(v[2],2))/2.,p[8]*v[1]*v[2]),List(p[7]*v[0]*v[2],p[8]*v[1]*v[2],(2*p[2] +
+p[7]*pow(v[0],2) +
+p[8]*pow(v[1],2) +
+6*p[5]*pow(v[2],2))/2.));
+	return hessMatrix;
+}

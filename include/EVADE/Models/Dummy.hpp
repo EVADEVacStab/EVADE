@@ -3,6 +3,7 @@
 /** @file */
 #include <string>
 #include <vector>
+#include <eigen3/Eigen/Dense>
 
 #include "EVADE/Utilities/Polynomial.hpp"
 
@@ -57,6 +58,16 @@ public:
    */
   static std::vector<double>
   InitialVacuum(const std::vector<double> &parameters);
+
+
+  /**
+   * Get the Hesse-matrix of the potential at a fieldspace point.
+   * @param  parameters the model parameters
+   * @param  fields     the field values
+   * @return            the Hesse-matrix
+   */
+  static Eigen::Matrix<double, 1, 1> Vhess(const std::vector<double> &parameters,
+	                const std::vector<double> &fields);
 
   ////////////////////// Non-Static member functions ////////////////////////
 private:

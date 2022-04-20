@@ -3,6 +3,7 @@
 #include <iosfwd>
 #include <string>
 #include <vector>
+#include "EVADE/Utilities/Utilities.hpp"
 
 namespace EVADE {
 
@@ -11,6 +12,8 @@ namespace Fieldspace {
 namespace IO {
 //! @brief Include the FieldNames when printing a EVADE::Fieldspace::Point
 enum class PrintLabels { yes, no };
+//! Include additional parameters (lam, A, Msq, hess)
+enum class PrintAllParameters { yes, no };
 } // namespace IO
 
 /**
@@ -25,6 +28,17 @@ public:
    * @param potentialValue
    */
   Point(std::vector<double> fieldValues, double potentialValue);
+
+  /**
+   * @brief Construct a new Point object
+   *
+   * @param fieldValues
+   * @param potentialValue
+   * @param hessEigen HessCode describing the minimum type of this stationary
+   * point obtained from using Utilities::hessEigen()
+   */
+  Point(std::vector<double> fieldValues, double potentialValue,
+                                        HessCode hessEigen);
 
   /**
    * @brief Checks if the Potential at this Point is about as deep as at comp.
@@ -96,18 +110,21 @@ public:
    * Includes the potential value and field vector.
    * @param  printLabels        If true, formats the output with labels and
    * braces around the field vector, else, simply outputs the values.
+   * @param allParams           Whether to output additional parameters
    * @param  precision          The floating point precision to use (default
    * matches Point::rtolV).
    * @param  separator          The separator betweent the individual values.
    * @return                    A string representation of the FieldspacePoint.
    */
   std::string ToString(IO::PrintLabels printLabels = IO::PrintLabels::yes,
+                       IO::PrintAllParameters allParams = IO::PrintAllParameters::no,
                        int precision = 7,
                        const std::string &separator = ", ") const;
 
 private:
   std::vector<double> fields_;
   double V_;
+  HessCode hessEigen_ = HessCode::uncalculated;
 };
 
 /** @relates Point

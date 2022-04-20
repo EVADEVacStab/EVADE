@@ -5,12 +5,13 @@
 #include "EVADE/Utilities/Polynomial.hpp"
 #include <string>
 #include <vector>
+#include <eigen3/Eigen/Dense>
 
 namespace EVADE {
 namespace Models {
 
 class NMSSM {
-  //////////////////////// Static member functions ///////////////////////////
+//////////////////////// Static member functions ///////////////////////////
 public:
   static const std::vector<std::string> &FieldNames();
 
@@ -21,15 +22,17 @@ public:
   static Utilities::Polynomial VPoly4(const std::vector<double> &parameters);
 
   static double V(const std::vector<double> &parameters,
-                  const std::vector<double> &fields);
+	                const std::vector<double> &fields);
 
   static double V4(const std::vector<double> &parameters,
-                   const std::vector<double> &fields);
+	                 const std::vector<double> &fields);
 
-  static std::vector<double>
-  InitialVacuum(const std::vector<double> &parameters);
+  static std::vector<double> InitialVacuum(const std::vector<double> &parameters);
 
-  ////////////////////// Non-Static member functions ////////////////////////
+  static Eigen::Matrix<double,20,20> Vhess(const std::vector<double> &parameters,
+	                const std::vector<double> &fields);
+
+////////////////////// Non-Static member functions ////////////////////////
 public:
   explicit NMSSM(const std::vector<double> &parameters);
   explicit NMSSM(std::vector<double> &&parameters);
@@ -41,7 +44,8 @@ public:
   double Lam(const std::vector<double> &direction) const;
 
 private:
-  std::vector<double> p_;
+	std::vector<double> p_;
+
 };
 } // namespace Models
 } // namespace EVADE

@@ -54,7 +54,10 @@ public:
       return TunnellingDir{BounceCode::initDegenerate, std::move(dir)};
     if (dir.Target().V() < dir.Origin().V()) {
       double B = bounce_(dir.Dir());
-      return TunnellingDir{B, std::move(dir)};
+      double Lam = bounce_.Lam();
+      double A = bounce_.A();
+      double Msq = bounce_.Msq();
+      return TunnellingDir{B, std::move(dir), Lam, A, Msq};
     }
     return TunnellingDir{BounceCode::notDeeper, std::move(dir)};
   }

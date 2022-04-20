@@ -92,7 +92,8 @@ public:
     std::vector<Fieldspace::Point> result;
     for (auto &x : solutions) {
       double pot = Model::V(parameters,x);
-      result.emplace_back(std::move(x), pot);
+      HessCode hessEigen = Utilities::hessEigen(Model::Vhess(parameters,x));
+      result.emplace_back(std::move(x), pot, hessEigen);
     }
     return result;
   }

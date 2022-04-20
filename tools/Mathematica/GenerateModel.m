@@ -19,7 +19,7 @@ polyForm[equation_, nfield_] := StringJoin[
        Table[v[i], {i, 0, nfield - 1}]]]]
 
 Options[modelHeader]={slhalib -> False};
-modelHeader[name_String, OptionsPattern[]] := Module[
+modelHeader[name_String, OptionsPattern[],fields_List] := Module[
   {slhafun = If[OptionValue@slhalib,
 "
   static std::vector<double> ParametersFromSLHA(std::complex<double> slhadata[]);
@@ -34,6 +34,7 @@ modelHeader[name_String, OptionsPattern[]] := Module[
 #include \"EVADE/Utilities/Polynomial.hpp\"
 ",stdcomplex,"#include <string>
 #include <vector>
+#include <eigen3/Eigen/Dense>
 
 namespace EVADE {
 namespace Models {
@@ -56,6 +57,9 @@ public:
 	                 const std::vector<double> &fields);
 
   static std::vector<double> InitialVacuum(const std::vector<double> &parameters);
+
+  static Eigen::Matrix<double,",ToString[Length[fields]],",",ToString[Length[fields]],"> Vhess(const std::vector<double> &parameters,
+	                const std::vector<double> &fields);
 ",slhafun,"
 ////////////////////// Non-Static member functions ////////////////////////
 public:
@@ -165,6 +169,17 @@ double EVADE::Models::",name,"::Lam(const std::vector<double> &d) const {
 
 "]
 
+funVhess[name_String,Vhess_List,fields_List] := StringJoin["\
+#define List(...) __VA_ARGS__
+Eigen::Matrix<double,",ToString[Length[fields]],",",ToString[Length[fields]],"> EVADE::Models::",name,"::Vhess(const std::vector<double> &p, const std::vector<double> &v) {
+  assert(p.size()==ParameterNames().size());
+	Eigen::Matrix<double,",ToString[Length[fields]],",",ToString[Length[fields]],"> hessMatrix;
+	hessMatrix << ",splitCform[Vhess],";
+	return hessMatrix;
+}
+
+"]
+
 funSLHAPars[name_String, slhalibpars_] := StringJoin["\
 #include \"EVADE/config.h\"
 #ifdef SLHALIB_FOUND
@@ -200,6 +215,8 @@ generateModel[name_String, V_, fields_List, parameters_List, ewvacuum_List,Optio
 			stream},
 		Print["Simplifying Potential"];
     Vfull = Simplify[V /. fieldrules /. paramrules];
+    Print["Simplifying Hessematrix"];
+    Vhessfull = Simplify[D[V,{fields,2}] /.fieldrules /. paramrules];
     coeffs = Simplify[CoefficientList[
 			Vfull /. (ewvacuum /. fieldrules /. paramrules)
 						/. Table[v[i] -> v*d[i], {i, 0, Length[fields - 1]}],
@@ -219,11 +236,12 @@ generateModel[name_String, V_, fields_List, parameters_List, ewvacuum_List,Optio
 		WriteString[stream, funMsq[name,coeffs]];
 		WriteString[stream, funA[name,coeffs]];
 		WriteString[stream, funLam[name,coeffs]];
+		WriteString[stream,funVhess[name,Vhessfull,fields]];
     If[slhalibHere,WriteString[stream, funSLHAPars[name,OptionValue@slhalibpars]]]
 		Close[file];
     file = FileNameJoin[{ParentDirectory[ParentDirectory[NotebookDirectory[]]], "include","EVADE","Models", StringJoin[name, ".hpp"]}];
     Print[StringJoin["Writing ", name, ".hpp"]];
 		stream = OpenWrite[file];
-    WriteString[stream, modelHeader[name,slhalib->slhalibHere]];
+    WriteString[stream, modelHeader[name,slhalib->slhalibHere,fields]];
 		Close[file];
 		]

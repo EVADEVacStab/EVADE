@@ -5,6 +5,8 @@
 #include <cassert>
 #include <cmath>
 #include <numeric>
+#include <eigen3/Eigen/Eigenvalues>
+#include <iostream>
 
 namespace EVADE {
 namespace Utilities {
@@ -109,6 +111,51 @@ ReinsertZeroFields(std::vector<double> &reducedFields,
   }
   std::swap(result, reducedFields);
   return reducedFields;
+}
+
+HessCode hessEigen(const Eigen::MatrixXd& hesseMatrix){
+  const double tol = 1; // tolerance to consider an eigenvalue to be 0
+  Eigen::VectorXcd eigVals = hesseMatrix.eigenvalues();
+  Eigen::VectorXd realEigVals = eigVals.real();
+  if (!eigVals.isApprox(realEigVals,tol)) {
+    return HessCode::complex;
+  }
+  bool hasZero = false;
+  bool hasPositive = false;
+  bool hasNegative = false;
+  for (int i = 0; i < realEigVals.size(); i++) {
+    double eigValue = realEigVals[i];
+    if (abs(eigValue) < tol) {
+      hasZero = true;
+    }
+    else {
+      if (eigValue > 0) {
+        hasPositive = true;
+      }
+      else {
+        hasNegative = true;
+      }
+    }
+  }
+  if (hasPositive && hasNegative) {
+    return HessCode::saddlePoint;
+  }
+  if (hasZero) {
+    if (hasPositive) {
+      return HessCode::positivSemi;
+    }
+    else {
+      return HessCode::negativSemi;
+    }
+  }
+  else {
+    if (hasPositive) {
+      return HessCode::minimum;
+    }
+    else {
+      return HessCode::maximum;
+    }
+  }
 }
 
 } // namespace Utilities

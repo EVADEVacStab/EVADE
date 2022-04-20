@@ -19,6 +19,9 @@ StabilityOutput::StabilityOutput(const std::string &filepath, OutputType type,
   case OutputType::vevs:
     HeaderVevs(fieldnames);
     break;
+  case OutputType::full:
+    HeaderFull(fieldnames);
+    break;
   default:
     throw std::runtime_error("Invalid output type requested.");
   }
@@ -33,6 +36,9 @@ void StabilityOutput::Write(
     break;
   case OutputType::vevs:
     WriteVevs(pointID, results);
+    break;
+  case OutputType::full:
+    WriteFull(pointID, results);
     break;
   default:
     throw std::runtime_error("Invalid output type requested.");
@@ -67,6 +73,7 @@ void StabilityOutput::WriteStability(
   using EVADE::Fieldspace::IO::PrintInvalidBounces;
   using EVADE::Fieldspace::IO::PrintLabels;
   using EVADE::Fieldspace::IO::PrintOrigin;
+  using EVADE::Fieldspace::IO::PrintAllParameters;
 
   file_ << pointID << "\t";
   for (size_t x : CountStatistics(results)) {
@@ -74,10 +81,12 @@ void StabilityOutput::WriteStability(
   }
 
   file_ << GetFastest(results).ToString(
-      PrintInvalidBounces::yes, PrintOrigin::yes, PrintLabels::no, 7, "\t")
+      PrintInvalidBounces::yes, PrintOrigin::yes, PrintLabels::no,
+                                        PrintAllParameters::no, 7, "\t")
         << "\t"
         << GetDeepest(results).ToString(PrintInvalidBounces::yes,
-                                        PrintOrigin::no, PrintLabels::no, 7,
+                                        PrintOrigin::no, PrintLabels::no,
+                                        PrintAllParameters::no, 7,
                                         "\t")
         << std::endl;
 }
@@ -96,10 +105,35 @@ void StabilityOutput::WriteVevs(
   using EVADE::Fieldspace::IO::PrintInvalidBounces;
   using EVADE::Fieldspace::IO::PrintLabels;
   using EVADE::Fieldspace::IO::PrintOrigin;
+  using EVADE::Fieldspace::IO::PrintAllParameters;
   for (const auto &v : results) {
     file_ << pointID << "\t"
           << v.ToString(PrintInvalidBounces::yes, PrintOrigin::no,
-                        PrintLabels::no, 7, "\t")
+                        PrintLabels::no, PrintAllParameters::no, 7, "\t")
+          << "\n";
+  }
+  std::flush(file_);
+}
+
+void StabilityOutput::HeaderFull(const std::vector<std::string> &fieldnames) {
+  file_ << "index\tB\tlam\tA\tMsq\thessEigen\tV";
+  for (const auto &x : fieldnames) {
+    file_ << "\t" << x;
+  }
+  file_ << std::endl;
+}
+
+void StabilityOutput::WriteFull(
+    const std::string &pointID,
+    const std::vector<EVADE::Fieldspace::TunnellingDir> &results) {
+  using EVADE::Fieldspace::IO::PrintInvalidBounces;
+  using EVADE::Fieldspace::IO::PrintLabels;
+  using EVADE::Fieldspace::IO::PrintOrigin;
+  using EVADE::Fieldspace::IO::PrintAllParameters;
+  for (const auto &v : results) {
+    file_ << pointID << "\t"
+          << v.ToString(PrintInvalidBounces::yes, PrintOrigin::no,
+                        PrintLabels::no, PrintAllParameters::yes, 7, "\t")
           << "\n";
   }
   std::flush(file_);

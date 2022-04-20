@@ -38,10 +38,21 @@ public:
    * using the coefficients supplied by the Model.
    * @return the bounce
    */
-  double operator()(const std::vector<double> &direction) const {
-    return QuarticBounce(Model::Msq(direction), Model::A(direction),
-                         Model::Lam(direction));
+  double operator()(const std::vector<double> &direction) {
+    Lam_ = Model::Lam(direction);
+    A_ = Model::A(direction);
+    Msq_ = Model::Msq(direction);
+    return QuarticBounce(Msq_, A_, Lam_);
   }
+
+  double Lam() {return Lam_;}
+  double A() {return A_;}
+  double Msq() {return Msq_;}
+
+private:
+    double Lam_ = 0;
+    double A_ = 0;
+    double Msq_ = 0;
 };
 
 } // namespace Bounce
