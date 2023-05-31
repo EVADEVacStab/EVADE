@@ -27,7 +27,7 @@ target_include_directories(tests PRIVATE ${CMAKE_SOURCE_DIR}/src/bin/
                                          ${CMAKE_BINARY_DIR}/include)
 target_link_libraries(tests PRIVATE EVADE Catch)
 if(SLHALib_FOUND)
-  target_link_libraries(tests Catch ${PROJECT_NAME} SLHALib gfortran)
+  target_link_libraries(tests PRIVATE Catch ${PROJECT_NAME} SLHALib gfortran)
 endif()
 set(PARSE_CATCH_TESTS_ADD_TO_CONFIGURE_DEPENDS ON)
 set(PARSE_CATCH_TESTS_ADD_TARGET_IN_TEST_NAME OFF)
