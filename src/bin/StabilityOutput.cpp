@@ -116,7 +116,7 @@ void StabilityOutput::WriteVevs(
 }
 
 void StabilityOutput::HeaderFull(const std::vector<std::string> &fieldnames) {
-  file_ << "index\tB\tlam\tA\tMsq\thessEigen\tV";
+  file_ << "index\tB\tlam\tA\tMsq\thessEigenFull\thessEigenReduced\tV";
   for (const auto &x : fieldnames) {
     file_ << "\t" << x;
   }
