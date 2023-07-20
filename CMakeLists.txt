@@ -63,7 +63,7 @@ if(NOT BERTINI_EXECUTABLE)
   endif()
 endif()
 
-find_package(Config++ REQUIRED)
+find_package(ConfigXX REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(Doxygen)
 find_package(SLHALib)

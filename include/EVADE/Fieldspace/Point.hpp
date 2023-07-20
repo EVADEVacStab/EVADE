@@ -34,11 +34,12 @@ public:
    *
    * @param fieldValues
    * @param potentialValue
-   * @param hessEigen HessCode describing the minimum type of this stationary
-   * point obtained from using Utilities::hessEigen()
+   * @param hessEigenFull HessCode describing the minimum type of this stationary
+   * point obtained from using Utilities::hessEigen(), for all fields
+   * @param hessEigenReduced Same as hessEigenFull but only for non zero fields
    */
   Point(std::vector<double> fieldValues, double potentialValue,
-                                        HessCode hessEigen);
+                              HessCode hessEigenFull, HessCode hessEigenReduced);
 
   /**
    * @brief Checks if the Potential at this Point is about as deep as at comp.
@@ -124,7 +125,8 @@ public:
 private:
   std::vector<double> fields_;
   double V_;
-  HessCode hessEigen_ = HessCode::uncalculated;
+  HessCode hessEigenFull_ = HessCode::uncalculated;
+  HessCode hessEigenReduced_ = HessCode::uncalculated;
 };
 
 /** @relates Point

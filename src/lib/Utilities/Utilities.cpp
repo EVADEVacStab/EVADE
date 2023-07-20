@@ -114,7 +114,7 @@ ReinsertZeroFields(std::vector<double> &reducedFields,
 }
 
 HessCode hessEigen(const Eigen::MatrixXd& hesseMatrix){
-  const double tol = 1; // tolerance to consider an eigenvalue to be 0
+  const double tol = 1e-6; // tolerance to consider an eigenvalue to be 0
   Eigen::VectorXcd eigVals = hesseMatrix.eigenvalues();
   Eigen::VectorXd realEigVals = eigVals.real();
   if (!eigVals.isApprox(realEigVals,tol)) {

@@ -7,6 +7,8 @@
 #include <cstddef>
 #include <string>
 #include <vector>
+#include <eigen3/Eigen/Eigenvalues>
+#include <iostream>
 
 namespace EVADE {
 
@@ -92,8 +94,13 @@ public:
     std::vector<Fieldspace::Point> result;
     for (auto &x : solutions) {
       double pot = Model::V(parameters,x);
-      HessCode hessEigen = Utilities::hessEigen(Model::Vhess(parameters,x));
-      result.emplace_back(std::move(x), pot, hessEigen);
+      auto fullHesseMatrix = Model::Vhess(parameters,x);
+      HessCode hessEigenFull = Utilities::hessEigen(fullHesseMatrix);
+      auto reducedHesseMatrix = fullHesseMatrix(positions, Eigen::all)
+                                            (Eigen::all, positions);
+      HessCode hessEigenReduced = Utilities::hessEigen(reducedHesseMatrix);
+
+      result.emplace_back(std::move(x), pot, hessEigenFull, hessEigenReduced);
     }
     return result;
   }

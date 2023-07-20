@@ -12,8 +12,8 @@ using Utilities::Approx;
 Point::Point(std::vector<double> fields, double V)
     : fields_{std::move(fields)}, V_{V} {}
 
-Point::Point(std::vector<double> fields, double V, HessCode hessEigen)
-    : fields_{std::move(fields)}, V_{V}, hessEigen_{hessEigen} {}
+Point::Point(std::vector<double> fields, double V, HessCode hessEigenFull, HessCode hessEigenReduced)
+    : fields_{std::move(fields)}, V_{V}, hessEigenFull_{hessEigenFull}, hessEigenReduced_{hessEigenReduced} {}
 
 bool Point::Degenerate(const Point &comp) const {
   return Approx(V_).Rel(rtolV).Abs(atolV) == comp.V_;
@@ -67,9 +67,13 @@ std::string Fieldspace::Point::ToString(IO::PrintLabels printLabels,
 
   if (allParams == IO::PrintAllParameters::yes) {
       if (printLabels == IO::PrintLabels::yes) {
-        ss << "hessEigen: ";
+        ss << "hessEigenFull: ";
       }
-      ss << static_cast<int>(hessEigen_) << separator;
+      ss << static_cast<int>(hessEigenFull_) << separator;
+      if (printLabels == IO::PrintLabels::yes) {
+        ss << "hessEigenReduced: ";
+      }
+      ss << static_cast<int>(hessEigenReduced_) << separator;
   }
   if (printLabels == IO::PrintLabels::yes) {
     ss << "V: ";
