@@ -124,5 +124,17 @@ parameters = {yv1, yv2, yv3, lam, kap,
               vvlr1EW, vvlr2EW, vvlr3EW, 
               vvrr1EW
               };
+parameterMassDims = {0, 0, 0, 0, 0,
+                     0, 0,
+                     2, 2, 2,
+                     2, 2, 2,
+                     1, 1, 1,
+                     1, 1,
+                     0, 1,
+                     1, 1, 1,
+                     1
+                     }
+                     
 
 generatemunuSSM[] := generateModel[name, V, fields, parameters, ewvacuum]
+generatePythonmunuSSM[] := generatePythonModel[name, V, fields, parameters, parameterMassDims, ewvacuum]

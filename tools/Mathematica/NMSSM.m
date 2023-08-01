@@ -84,5 +84,7 @@ parameters = {SLHA::GAUGE[1], SLHA::GAUGE[2], SLHA::GAUGE[3],
   SLHA::MSQ2[3, 3], SLHA::MSU2[3, 3], SLHA::MSD2[3, 3],
   SLHA::MSL2[3, 3], SLHA::MSE2[3, 3], SLHA::TU[3, 3], SLHA::TD[3, 3],
    SLHA::TE[3, 3]};
+parameterMassDims = {0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 2, 2, 2, 2, 2, 1, 1, 1}
 
 generateNMSSM[]:= generateModel[name,V,fields,parameters,ewvacuum,parnameRules->SlhaVarnameRule]
+generatePythonNMSSM[]:= generatePythonModel[name,V,fields,parameters,parameterMassDims,ewvacuum,parnameRules->SlhaVarnameRule]

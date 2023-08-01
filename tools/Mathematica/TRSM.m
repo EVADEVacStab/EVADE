@@ -13,6 +13,8 @@ V = ComplexExpand[
 
 fields = {vhhr0, vhsr0, vhxr0};
 parameters = {muHsq, muSsq, muXsq, LH, LS, LX, LHS, LHX, LSX, vSM, vs, vx};
+parameterMassDims = {2, 2, 2, 0, 0, 0, 0, 0, 0, 1, 1, 1}
 ewvacuum = {vhhr0 -> vSM + vhhr0, vhsr0 -> vs + vhsr0, vhxr0 -> vx + vhxr0};
 
 generateTRSM[] := generateModel[name, V, fields, parameters, ewvacuum];
+generatePythonTRSM[] := generatePythonModel[name, V, fields, parameters, parameterMassDims, ewvacuum];

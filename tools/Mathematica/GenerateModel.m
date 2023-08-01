@@ -177,7 +177,7 @@ Eigen::Matrix<double,",ToString[Length[fields]],",",ToString[Length[fields]],"> 
 	hessMatrix << ",splitCform[Vhess],";
 	return hessMatrix;
 }
-
+#undef List
 "]
 
 funSLHAPars[name_String, slhalibpars_] := StringJoin["\

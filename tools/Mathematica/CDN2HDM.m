@@ -18,6 +18,8 @@ V = ComplexExpand[m11sq ConjugateTranspose[Phi1].Phi1
 
 fields = {vh1r0, vh1i0, vh2r0, vh2i0, vhsr0, vh1rp, vh1ip, vh2rp, vh2ip};
 parameters = {vSM, L1, L2, L3, L4, L5, L6, L7, L8, Tr, Ti, m11sq, m22sq, mssq};
+parameterMassDims = {1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2}
 ewvacuum = {vh1r0 -> vSM + vh1r0};
 
 generateCDN2HDM[]:= generateModel[name,V,fields,parameters,ewvacuum]
+generatePythonCDN2HDM[]:= generatePythonModel[name,V,fields,parameters,parameterMassDims,ewvacuum]

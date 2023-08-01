@@ -18,6 +18,8 @@ V = ComplexExpand[m11sq ConjugateTranspose[Phi1].Phi1
 
 fields = {vh1r0, vh1i0, vh2r0, vh2i0, vhsr0, vh1rp, vh1ip, vh2rp, vh2ip};
 parameters = {beta, vSM, vs, L1, L2, L3, L4, L5, L6, L7, L8, m12sq, m11sq, m22sq, mssq};
+parameterMassDims = {0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2};
 ewvacuum = {vh1r0 -> Cos[beta]*vSM + vh1r0, vh2r0 -> Sin[beta]*vSM + vh2r0, vhsr0 -> vs + vhsr0};
 
 generateN2HDM[]:= generateModel[name,V,fields,parameters,ewvacuum]
+generatePythonN2HDM[]:= generatePythonModel[name,V,fields,parameters,parameterMassDims,ewvacuum]
