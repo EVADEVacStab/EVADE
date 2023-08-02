@@ -29,6 +29,9 @@ class CosmoSolver():
 
         self._evadeBounce = outRows[outRows['B'] >= 0]['B'].min()
         initRow = outRows[outRows['B'] == -2]
+        if len(initRow) == 0:
+            self._evadeBounce = -6
+            return
         initPot = initRow['V'].values[0]*1e-12
         initVevs = initRow.loc[:,'V':].iloc[:,1:].to_numpy()[0]*1e-3
         targetRow = outRows[outRows['B'] == self._evadeBounce]
@@ -47,19 +50,21 @@ class CosmoSolver():
             return self._model.dV(self._p, v)[i]
         self._grad = np.array([partial(reducedGrad, i=i) for i in range(len(initVevs))])[self._relevantFields]
 
-        assert self._test(initVevs, targetVevs, initPot, targetPot)
-
+        if not self._test(initVevs, targetVevs, initPot, targetPot):
+            self._evadeBounce = -7
+            return
+        
         self._false_vacuum = initVevs[self._relevantFields]
         self._true_vacuum = targetVevs[self._relevantFields]
         self._initPot = initPot
         self._distance = np.sqrt(np.sum(np.square((self._false_vacuum - self._true_vacuum)), axis=-1))
         self._direction = (self._false_vacuum - self._true_vacuum)/self._distance
 
-    def _test(self, initVevs, targetVevs, initPot, targetPot):
+    def _test(self, initVevs, targetVevs, initPot, targetPot, atol=1e-6):
         # TODO expand tests and test gradient
-        result = np.allclose(initVevs[self._relevantFields], np.array(self._model.initialVacuum(self._p))[self._relevantFields])
-        result = result and np.isclose(self._reducedV(initVevs[self._relevantFields]), initPot)
-        result = result and np.isclose(self._reducedV(targetVevs[self._relevantFields]), targetPot)
+        result = np.allclose(initVevs[self._relevantFields], np.array(self._model.initialVacuum(self._p))[self._relevantFields], atol=atol)
+        result = result and np.isclose(self._reducedV(initVevs[self._relevantFields]), initPot, atol=atol)
+        result = result and np.isclose(self._reducedV(targetVevs[self._relevantFields]), targetPot, atol=atol)
         result = result and self._reducedV(targetVevs[self._relevantFields]) < self._reducedV(initVevs[self._relevantFields])
         return result
 
@@ -81,8 +86,12 @@ class CosmoSolver():
             extraParam = {'verbose': False}
         else:
             extraParam = {}
-        return ft([self._true_vacuum, self._false_vacuum], cosmoV, cosmodV, 
+        try: 
+            return ft([self._true_vacuum, self._false_vacuum], cosmoV, cosmodV, 
                     tunneling_init_params={'alpha':3}, deformation_deform_params=extraParam)
+        except:
+            print('Cosmo failed to run!')
+            return None
     
     def _solveCosmoStraight(self):
         def straightGrad(y_straight):
@@ -162,6 +171,14 @@ class CosmoSolver():
             if not silence:
                 print(f'Skipping {index}, stable')
             return self._evadeBounce
+        if self._evadeBounce == -6:
+            if not silence:
+                print(f'No EWV found for index {index}')
+            return self._evadeBounce
+        if self._evadeBounce == -7:
+            if not silence:
+                print(f'Tests failed for index {index}, falling back to evade.')
+            return self._evadeBounce
         if allowSkip and self._evadeBounce <= 390:
             if not silence: 
                 print(f'Skipping {index}, evade bounce is already {self._evadeBounce}')
@@ -172,7 +189,14 @@ class CosmoSolver():
             return self._evadeBounce
         if not silence:
             print(f'Running {index}, with {sum(self._relevantFields)} fields')    
-        return self._solveCosmo(silence=silence).action
+        cosmoResult = self._solveCosmo(silence=silence)
+        if cosmoResult is None:
+            print('Cosmo failed to run, falling back to evade bounce.')
+            return self._evadeBounce
+        if self._evadeBounce < cosmoResult.action:
+            print('Cosmo bounce was larger than evade, which should not happen. Falling back to evade.')
+            return self._evadeBounce
+        return cosmoResult.action
 
     def run(self, outPath):
         allIndices = np.unique(self._outputDf['index'].to_numpy())
@@ -184,6 +208,29 @@ class CosmoSolver():
             print(f'{progress}/{len(allIndices)}')
         resultDf.to_csv(outPath, sep='\t')
 
+    @staticmethod
+    def findAffectedParameterPoints(resultCsv):
+        resultDf = pd.read_csv(resultCsv, sep='\t')
+        allIndices = np.unique(resultDf['index'].to_numpy())
+        foundIndices = []
+        differences = []
+        for index in allIndices:
+            targetRows = resultDf[resultDf['index'] == index]
+            targetRows = targetRows[targetRows['B'] >= 0]
+            if len(targetRows) == 0:
+                continue
+            evadeBounce = targetRows['B'].min()
+            cosmoBounce = targetRows['cosmoBounce'].values[0]
+            if evadeBounce > 440 and cosmoBounce < 390:
+                foundIndices.append(index)
+                differences.append(evadeBounce-cosmoBounce)
+        return foundIndices, differences
+
+    def showWorstCase(self, resultCsv):
+        foundIndices, differences = self.findAffectedParameterPoints(resultCsv)
+        worstIndex = foundIndices[np.argmax(differences)]
+        self.solveAndPlot(worstIndex)
+
 # each process is calling this function on his own
 # and since it is cached every process then has its own solver object
 # without always creating new solvers
@@ -191,10 +238,10 @@ class CosmoSolver():
 def _getSolver(model, inputCsv, outputCsv):
     return CosmoSolver(model, inputCsv, outputCsv)
 
-def _worker_function(index, model, inputCsv, outputCsv, nIndices, worker, progress, totalTime, lock):
+def _worker_function(index, model, inputCsv, outputCsv, nIndices, worker, progress, totalTime, lock, silence):
     solver = _getSolver(model, inputCsv, outputCsv)
     start = time.time()
-    action = solver.runSinglePoint(index, allowSkip = True, silence = True)
+    action = solver.runSinglePoint(index, allowSkip = True, silence = silence)
     runtime = time.time() - start
     with lock:
         progress.value += 1
@@ -202,7 +249,7 @@ def _worker_function(index, model, inputCsv, outputCsv, nIndices, worker, progre
         print(f'{progress.value}/{nIndices}, estimated {str(timedelta(seconds=totalTime.value/worker/progress.value*(nIndices-progress.value))).split(".")[0]} remaining')
     return action
 
-def runWithMP(model, inputCsv, outputCsv, resultCsv, worker = os.cpu_count()):
+def runWithMP(model, inputCsv, outputCsv, resultCsv, worker = os.cpu_count(), silence = True):
     outputDf = pd.read_csv(outputCsv, sep='\t')
     allIndices = np.unique(outputDf['index'].to_numpy())
     # shuffle to avoid clumps of skipped parameter points (smoother time estimation)
@@ -215,7 +262,7 @@ def runWithMP(model, inputCsv, outputCsv, resultCsv, worker = os.cpu_count()):
     # run
     start = time.time()
     with multiprocessing.Pool(worker, initargs=progress) as p:
-        inputGenerator = ((allIndices[i], model, inputCsv, outputCsv, len(allIndices), worker, progress, totalTime, lock) for i in range(len(allIndices)))
+        inputGenerator = ((allIndices[i], model, inputCsv, outputCsv, len(allIndices), worker, progress, totalTime, lock, silence) for i in range(len(allIndices)))
         result = p.starmap_async(_worker_function, inputGenerator)
         result.wait()
     result = result.get()
