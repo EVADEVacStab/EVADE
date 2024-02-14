@@ -1,0 +1,2 @@
+#define N_THREADS_PER_BLOCK 128
+#define MIN_RHO 0.0001

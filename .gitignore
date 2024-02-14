@@ -61,15 +61,10 @@ Plots/*
 tools/python/*
 !tools/python/EVADEPlotting.py
 !tools/python/*_functions.py
-!tools/python/binding/
-!tools/python/cosmo/
 
-tools/python/binding/*
-!tools/python/binding/binding.cpp
-!tools/python/binding/CMakeLists.txt
-!tools/python/binding/setup.py
-!tools/python/binding/Models/
+tools/pythonBindings/test/*
+tools/pythonBindings/evade/models.py
+tools/pythonBindings/evade/nn/models.py
 
-tools/python/cosmo/*
-!tools/python/cosmo/evadeCosmo.py
-!tools/python/cosmo/example.py
+*.egg-info
+tools/pythonBindings/evade/__pycache__

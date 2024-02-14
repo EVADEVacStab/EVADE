@@ -1,0 +1,10 @@
+# model definitions
+hiddenLayers: 5
+hiddenUnits: 10
+activation: tanh
+
+# training parameters
+initEpochs: 1000
+initLr: 0.01
+mainEpochs: 20000
+mainLr: 0.0001
